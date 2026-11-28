@@ -36,15 +36,23 @@ const footerLinks = [
     <div class="lumi-hairline-accent mb-10"></div>
 
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-      <div class="space-y-1 text-xs leading-relaxed text-[var(--fg-muted)]">
-        <p class="font-medium text-[var(--fg)]">© 2026 Lumi Launcher · kokoa-77 &amp; Contributors</p>
+      <div class="space-y-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="font-semibold text-[var(--fg)]">© 2026 Lumi Launcher · kokoa-77 &amp; Contributors</p>
+          <span
+            class="lumi-pill inline-flex items-center gap-1.5 border border-[var(--line)] bg-[var(--surface-recessed)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--fg-muted)]"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            GPL-3.0-only
+          </span>
+        </div>
         <p>
           {isZh ? "Lumi 是基于 " : "Lumi is free software under "}
           <a
             href={LINKS.license}
             target="_blank"
             rel="noopener noreferrer"
-            class="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent)]"
+            class="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent-text)]"
           >
             GPL-3.0-only
           </a>
@@ -58,7 +66,7 @@ const footerLinks = [
           }
           <a
             href={LINKS.mailto}
-            class="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent)]"
+            class="underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--accent-text)]"
           >
             {LINKS.email}
           </a>
@@ -75,7 +83,7 @@ const footerLinks = [
               href={item.href}
               target={item.ext ? "_blank" : undefined}
               rel={item.ext ? "noopener noreferrer" : undefined}
-              class="no-underline transition-colors hover:text-[var(--accent)]"
+              class="no-underline transition-colors hover:text-[var(--accent-text)]"
             >
               {item.label}
             </a>

@@ -1,0 +1,115 @@
+---
+import type { HomeData } from "../../data/homeData";
+import type { Locale } from "../../data/site";
+
+interface Props {
+  locale: Locale;
+  data: HomeData;
+}
+
+const { data } = Astro.props;
+const { isZh, ecoRow1, ecoRow2, ecoRow3 } = data;
+---
+
+<section class="lumi-reveal overflow-x-clip py-16 sm:py-22">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div>
+        <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
+          {isZh ? "06 · 加载器与整合包" : "06 · LOADERS & MODPACKS"}
+        </p>
+        <h2 class="mt-2 text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
+          {isZh ? "从原版到大型整合包都能装" : "From vanilla worlds to large modpacks"}
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-[var(--fg-muted)]">
+        {
+          isZh
+            ? "覆盖正式、快照、愚人节与远古 Beta/Alpha，支持 Fabric、NeoForge、Forge（含怀旧版）、Quilt、Legacy Fabric、Babric 及 .mrpack / CurseForge / MultiMC 整合包与数据包。鼠标停上去会暂停滚动，点任意胶囊查看支持方式。"
+            : "Covers Release, Snapshot, April Fools, and Beta/Alpha across Fabric, NeoForge, Forge (including Legacy), Quilt, Legacy Fabric, Babric, and .mrpack / CurseForge / MultiMC modpacks and datapacks. Hover to pause, or click any pill for details."
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-10 space-y-3">
+    {/* 第一行：常用模组（向左） */}
+    <div class="lumi-marquee overflow-hidden py-1">
+      <div class="lumi-marquee-track" style="--marquee-dur: 46s">
+        {
+          [...ecoRow1, ...ecoRow1].map((item, idx) => (
+            <button
+              type="button"
+              aria-hidden={idx >= ecoRow1.length ? "true" : undefined}
+              tabindex={idx >= ecoRow1.length ? -1 : undefined}
+              data-eco-tip={`${item.name} — ${item.tip}`}
+              class="lumi-eco-pill lumi-pill inline-flex shrink-0 cursor-pointer items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[var(--fg)] hover:-translate-y-0.5 hover:border-[var(--accent)] sm:text-sm"
+            >
+              <span
+                class="h-2.5 w-2.5 shrink-0 rounded-full"
+                style={`background: oklch(64% 0.16 ${item.hue})`}
+                aria-hidden="true"
+              />
+              <span>{item.name}</span>
+              <span class="rounded-full bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-medium text-[var(--fg-muted)]">
+                {item.tag}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* 第二行：加载器、光影、整合包（向右） */}
+    <div class="lumi-marquee overflow-hidden py-1">
+      <div class="lumi-marquee-track lumi-marquee-reverse" style="--marquee-dur: 52s">
+        {
+          [...ecoRow2, ...ecoRow2].map((item, idx) => (
+            <button
+              type="button"
+              aria-hidden={idx >= ecoRow2.length ? "true" : undefined}
+              tabindex={idx >= ecoRow2.length ? -1 : undefined}
+              data-eco-tip={`${item.name} — ${item.tip}`}
+              class="lumi-eco-pill lumi-pill inline-flex shrink-0 cursor-pointer items-center gap-2.5 px-4 py-2 text-xs font-semibold text-[var(--fg)] hover:-translate-y-0.5 hover:border-[var(--accent)] sm:text-sm"
+            >
+              <span
+                class="h-2.5 w-2.5 shrink-0 rounded-full"
+                style={`background: oklch(64% 0.16 ${item.hue})`}
+                aria-hidden="true"
+              />
+              <span>{item.name}</span>
+              <span class="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-text)]">
+                {item.tag}
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* 第三行：Lumi 自身的特点（向左） */}
+    <div class="lumi-marquee overflow-hidden py-1">
+      <div class="lumi-marquee-track" style="--marquee-dur: 58s">
+        {
+          [...ecoRow3, ...ecoRow3].map((item, idx) => (
+            <button
+              type="button"
+              aria-hidden={idx >= ecoRow3.length ? "true" : undefined}
+              tabindex={idx >= ecoRow3.length ? -1 : undefined}
+              data-eco-tip={`${item.name} — ${item.tip}`}
+              class="lumi-pill inline-flex shrink-0 cursor-pointer items-center gap-2.5 border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--fg-muted)] hover:-translate-y-0.5 hover:border-[var(--accent)] sm:text-sm"
+            >
+              <span
+                class="h-2 w-2 shrink-0 rounded-full"
+                style={`background: oklch(64% 0.16 ${item.hue})`}
+                aria-hidden="true"
+              />
+              <span class="text-[var(--fg)]">{item.name}</span>
+              <span class="text-[10px] font-medium text-[var(--fg-muted)]">{item.tag}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

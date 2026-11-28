@@ -17,19 +17,26 @@ const TARGET_PATH = path.join(process.cwd(), "src", "styles", "tokens.css");
 const REQUIRED_TOKENS = [
   "--font-ui",
   "--font-code",
-  "--r-panel",
+  "--r-row",
   "--r-control",
+  "--r-panel",
+  "--r-badge",
   "--r-cta",
   "--accent-h",
   "--bg",
   "--surface",
+  "--surface-recessed",
   "--fg",
   "--fg-muted",
+  "--line-accent",
   "--accent",
+  "--accent-text",
   "--sky-top",
   "--sky-bottom",
   "--mote",
   "--glow",
+  "--z-sticky",
+  "--z-popover",
 ];
 
 function validateContract(css, sourceLabel) {

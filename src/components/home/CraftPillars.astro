@@ -1,0 +1,197 @@
+---
+import { Picture } from "astro:assets";
+import type { HomeData } from "../../data/homeData";
+import type { Locale } from "../../data/site";
+
+interface Props {
+  locale: Locale;
+  data: HomeData;
+}
+
+const { data } = Astro.props;
+const { isZh, shotInstanceSyncLight, shotInstanceSyncDark, interactiveSyncItems } = data;
+---
+
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
+  <div class="grid gap-6 lg:grid-cols-12">
+    {/* 格子 3（5 列）：账号安全与 SessionPipe */}
+    <article
+      class="lumi-bento-card lumi-reveal flex flex-col gap-4 p-6 sm:p-8 lg:col-span-5"
+      style="--reveal-delay: 40ms"
+    >
+      <div>
+        <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
+          {isZh ? "04 · 账号与隐私" : "04 · ACCOUNT & PRIVACY"}
+        </p>
+        <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-[var(--fg)]">
+          {isZh ? "登录凭据单独保管，源码全部公开" : "Credentials kept separate, source fully open"}
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
+          {
+            isZh
+              ? "自研 Rust 核心加 Tauri 2，没有遥测和广告；游戏本体、模组加载器与账号登录全部直连 Microsoft、Mojang 及内容平台官方接口。"
+              : "A self-developed Rust core on Tauri 2, with no telemetry or ads. Game files, loaders, mods, and sign-in all connect straight to official Microsoft, Mojang, and platform endpoints."
+          }
+        </p>
+      </div>
+
+      {/* 启动参数传递和日志脱敏示意 */}
+      <div class="rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] p-3.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-[var(--fg)]">
+            {isZh ? "Lumi 启动游戏时的进程示意" : "How Lumi launches the game"}
+          </span>
+          <button
+            type="button"
+            id="lumi-redact-btn"
+            data-mode="proc"
+            data-label-proc={isZh ? "查看匿名管道 & 脱敏" : "Inspect stdin & logs"}
+            data-label-pipe={isZh ? "返回进程命令行视角" : "Back to process argv"}
+            data-cmd-proc="javaw.exe -Xmx4G -cp %TEMP%\\lumi-game-xxxx;<cp> com.lumilauncher.bootstrap.SessionPipe"
+            data-cmd-pipe="stdin pipe → [mainClass, ...gameArgs] → shutdown() // one-shot handoff"
+            data-log-proc={isZh ? "[进程列表] 命令行里没有 --accessToken，也没有游戏参数" : "[Task Manager / argv] No --accessToken or game arguments on the command line"}
+            data-log-pipe={isZh ? "[本地日志脱敏] User: <redacted> · Bearer: <redacted> · Token: <redacted>" : "[Local log redaction] User: <redacted> · Bearer: <redacted> · Token: <redacted>"}
+            class="lumi-pill cursor-pointer bg-[var(--accent)] px-2.5 py-1 text-[11px] font-semibold text-[var(--on-accent)] hover:opacity-90"
+          >
+            {isZh ? "查看匿名管道 & 脱敏" : "Inspect stdin & logs"}
+          </button>
+        </div>
+        <code
+          id="lumi-redact-cmd"
+          class="mt-2.5 block overflow-x-auto rounded-xl bg-[var(--surface)] px-3 py-2 text-[11px] leading-relaxed text-[var(--accent-text)]"
+        >
+          javaw.exe -Xmx4G -cp %TEMP%\lumi-game-xxxx;&lt;cp&gt; com.lumilauncher.bootstrap.SessionPipe
+        </code>
+        <p id="lumi-redact-log" class="mt-2 font-mono text-[10.5px] leading-relaxed text-[var(--fg-muted)]">
+          {
+            isZh
+              ? "[进程列表] 命令行里没有 --accessToken，也没有游戏参数"
+              : "[Task Manager / argv] No --accessToken or game arguments on the command line"
+          }
+        </p>
+      </div>
+
+      <div class="grid flex-1 content-between gap-2.5 text-xs">
+        <div class="rounded-2xl bg-[var(--surface-recessed)] p-3.5">
+          <p class="font-bold text-[var(--fg)]">
+            {isZh ? "系统原生凭据管理器" : "OS Credential Manager"}
+          </p>
+          <p class="mt-1 leading-relaxed text-[var(--fg-muted)]">
+            {isZh ? "OAuth 2.1 PKCE 刷新令牌与可选 API Key 均按账号隔离存进系统凭据管理器（Win DPAPI），内置 3D 皮肤披风工坊。" : "Per-account OAuth 2.1 PKCE refresh tokens and optional API keys stay in Windows Credential Manager (DPAPI), paired with a 3D Skin & Cape Studio."}
+          </p>
+        </div>
+        <div class="rounded-2xl bg-[var(--surface-recessed)] p-3.5">
+          <p class="font-bold text-[var(--fg)]">
+            {isZh ? "通过标准输入传递会话" : "Java stdin Session Pipe"}
+          </p>
+          <p class="mt-1 leading-relaxed text-[var(--fg-muted)]">
+            {
+              isZh
+                ? "游戏参数和会话令牌通过标准输入一次性交给 SessionPipe 引导类，交付后立即关闭管道。"
+                : "Game arguments and session tokens stream once over stdin to SessionPipe and close immediately after handoff."
+            }
+          </p>
+        </div>
+        <div class="rounded-2xl bg-[var(--surface-recessed)] p-3.5">
+          <p class="font-bold text-[var(--fg)]">
+            {isZh ? "日志脱敏，更新验签，安全预审" : "Redacted Logs & Signed Updates"}
+          </p>
+          <p class="mt-1 leading-relaxed text-[var(--fg-muted)]">
+            {
+              isZh
+                ? "日志与手动 mclo.gs 分享会自动脱敏；整合包导入先检可疑覆盖，更新包安装前必验签名。"
+                : "Logs auto-redact secrets; modpack imports check risky overrides; signed updates verify before install."
+            }
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5 text-[11px] font-medium text-[var(--fg-muted)]">
+          <span class="lumi-pill bg-[var(--surface-2)] px-2.5 py-1">Tauri 2 + Rust</span>
+          <span class="lumi-pill bg-[var(--surface-2)] px-2.5 py-1">
+            {isZh ? "界面无文件权限" : "No UI File Access"}
+          </span>
+          <span class="lumi-pill bg-[var(--surface-2)] px-2.5 py-1">
+            {isZh ? "官方核心端点直连" : "Official Endpoints"}
+          </span>
+          <span class="lumi-pill bg-[var(--surface-2)] px-2.5 py-1">GPL-3.0-only</span>
+        </div>
+      </div>
+    </article>
+
+    {/* 格子 4（7 列）：跨实例同步与本地周报 */}
+    <article
+      class="lumi-bento-card lumi-reveal flex flex-col justify-between overflow-hidden p-6 sm:p-8 lg:col-span-7"
+      style="--reveal-delay: 100ms"
+    >
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
+            {isZh ? "05 · 纯本机跨实例同步" : "05 · LOCAL CROSS-INSTANCE SYNC"}
+          </p>
+          <span
+            id="lumi-sync-counter"
+            data-tpl-zh="已选 {n}/4 项 · 只在本机同步"
+            data-tpl-en="{n}/4 enabled · synced on this PC only"
+            class="lumi-tabular lumi-pill bg-[var(--accent-soft)] px-3 py-0.5 text-[11px] font-semibold text-[var(--accent-text)]"
+          >
+            {isZh ? "已选 3/4 项 · 只在本机同步" : "3/4 enabled · synced on this PC only"}
+          </span>
+        </div>
+        <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-[var(--fg)] sm:text-3xl">
+          {isZh ? "键位和音量改一次，所有实例都用上" : "Configure once. Stay comfortable everywhere."}
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
+          {
+            isZh
+              ? "只在本机合并，不经过云端，也不需要账号；每一类都能单独开关，某个整合包也可以单独排除："
+              : "Merged locally on your PC, with no cloud service or account. Toggle each category below; any modpack can opt out:"
+          }
+        </p>
+
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          {
+            interactiveSyncItems.map((item) => (
+              <button
+                type="button"
+                role="switch"
+                data-sync-toggle={item.id}
+                aria-checked={item.on ? "true" : "false"}
+                class="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2.5 text-left transition-colors hover:border-[var(--line-accent)]"
+              >
+                <span class="min-w-0">
+                  <span class="block truncate text-xs font-bold text-[var(--fg)]">{item.label}</span>
+                  <span class="block truncate text-[11px] text-[var(--fg-muted)]">{item.detail}</span>
+                </span>
+                <span class="lumi-switch" aria-checked={item.on ? "true" : "false"} aria-hidden="true">
+                  <span class="lumi-switch-thumb" />
+                </span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-5 overflow-hidden rounded-2xl border border-[var(--line)]">
+        <Picture
+          src={shotInstanceSyncLight}
+          alt={isZh ? "纯本机跨实例同步设置" : "Local Cross-Instance Sync"}
+          widths={[640, 1024, 1440, 1920]}
+          sizes="(max-width: 1024px) 100vw, 640px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="block h-auto w-full [html[data-theme='dark']_&]:hidden"
+        />
+        <Picture
+          src={shotInstanceSyncDark}
+          alt={isZh ? "纯本机跨实例同步设置（深色）" : "Local Cross-Instance Sync (Dark)"}
+          widths={[640, 1024, 1440, 1920]}
+          sizes="(max-width: 1024px) 100vw, 640px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="hidden h-auto w-full [html[data-theme='dark']_&]:block"
+        />
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./web-tokens.css";
 
 @layer base {
   html {

@@ -1,0 +1,84 @@
+---
+import type { HomeData } from "../../data/homeData";
+import type { Locale } from "../../data/site";
+
+interface Props {
+  locale: Locale;
+  data: HomeData;
+}
+
+const { data } = Astro.props;
+const { isZh, h } = data;
+---
+
+<section id="migration" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto max-w-2xl text-center">
+    <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
+      {h.migrationEyebrow}
+    </p>
+    <h2 class="mt-2 text-balance text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
+      {h.migrationTitle}
+    </h2>
+    <p class="mt-3 text-balance text-sm text-[var(--fg-muted)] sm:text-base">
+      {h.migrationSubtitle}
+    </p>
+  </div>
+
+  <div class="mt-12 grid items-center gap-6 lg:grid-cols-11">
+    {/* 左：只读关联 */}
+    <div class="lumi-bento-card p-6 sm:p-7 lg:col-span-4">
+      <span class="lumi-pill inline-block bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-text)]">
+        {h.migrationLinkTitle}
+      </span>
+      <p class="mt-3.5 text-sm leading-relaxed text-[var(--fg-muted)]">{h.migrationLinkDesc}</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {
+          h.migrationLinkList.map((name) => (
+            <span class="lumi-pill bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--fg)]">
+              {name}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    {/* 中：Lumi 图标 */}
+    <div class="flex flex-col items-center justify-center py-4 lg:col-span-3">
+      <div class="relative flex items-center justify-center">
+        <div
+          class="lumi-stage-glow pointer-events-none absolute h-36 w-36 rounded-full"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="lumi-glass relative flex h-24 w-24 items-center justify-center rounded-3xl p-4 shadow-xl"
+        >
+          <img src="/favicon.svg" alt="Lumi" width="64" height="64" class="h-16 w-16 rounded-2xl" />
+        </div>
+      </div>
+      <p class="mt-4 max-w-[220px] text-center text-xs font-semibold leading-relaxed text-[var(--fg)]">
+        {isZh ? "直接关联 · 不复制文件" : "Direct link · Nothing copied"}
+      </p>
+      <p class="mt-1 text-center text-[11px] text-[var(--fg-muted)]">
+        {isZh ? "可以和旧启动器一直同时使用" : "Keep using both launchers"}
+      </p>
+    </div>
+
+    {/* 右：复制导入 */}
+    <div class="lumi-bento-card p-6 sm:p-7 lg:col-span-4">
+      <span class="lumi-pill inline-block bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-text)]">
+        {h.migrationImportTitle}
+      </span>
+      <p class="mt-3.5 text-sm leading-relaxed text-[var(--fg-muted)]">{h.migrationImportDesc}</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        {
+          h.migrationImportList.map((name) => (
+            <span class="lumi-pill bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--fg)]">
+              {name}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

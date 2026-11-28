@@ -99,6 +99,16 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
           if (saved === "dark" || saved === "light") {
             document.documentElement.dataset.theme = saved;
           }
+          const savedAccent = sessionStorage.getItem("lumi-accent");
+          if (savedAccent) {
+            const a = JSON.parse(savedAccent);
+            const r = document.documentElement.style;
+            if (a.h) r.setProperty("--accent-h", String(a.h));
+            if (a.ll) r.setProperty("--accent-l-light", String(a.ll));
+            if (a.cl) r.setProperty("--accent-c-light", String(a.cl));
+            if (a.ld) r.setProperty("--accent-l-dark", String(a.ld));
+            if (a.cd) r.setProperty("--accent-c-dark", String(a.cd));
+          }
         } catch {
           // 读不到本地存储时保持默认的浅色主题
         }

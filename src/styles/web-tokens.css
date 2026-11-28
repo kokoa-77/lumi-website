@@ -1,0 +1,108 @@
+/* Website 2.0 扩展视觉令牌（零外部 CDN 与在线字体，纯系统字体与 OKLCH 光学变量） */
+
+@view-transition {
+  navigation: auto;
+}
+
+:root {
+  --r-badge: 6px;
+  --surface-recessed: oklch(94.5% 0.012 var(--accent-h));
+  --line-accent: oklch(54.5% 0.137 var(--accent-h) / 0.28);
+  --iris-x: 92vw;
+  --iris-y: 28px;
+}
+
+[data-theme="dark"] {
+  --surface-recessed: oklch(14% 0.02 var(--night-h));
+  --line-accent: oklch(76% 0.132 var(--accent-h) / 0.3);
+}
+
+/* 顶部玻璃岛滚动收束态 */
+#lumi-site-header {
+  transition:
+    max-width var(--motion-enter) var(--motion-ease-out),
+    padding-top var(--motion-toggle) var(--motion-ease-out);
+}
+
+#lumi-site-header[data-condensed="true"] {
+  max-width: 58rem;
+}
+
+#lumi-site-header[data-condensed="true"] .lumi-floating-nav {
+  height: 3.125rem;
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.72),
+    0 14px 36px -14px oklch(15% 0.04 var(--accent-h) / 0.24);
+}
+
+/* 原生 HTML popover 快速菜单 */
+.lumi-popover-menu {
+  margin: 0;
+  inset: auto;
+  position: fixed;
+  top: 4.5rem;
+  right: max(1rem, calc((100vw - 64rem) / 2 + 1rem));
+  border-radius: var(--r-panel);
+  border: 1px solid var(--line);
+  background-color: var(--overlay);
+  color: var(--fg);
+  box-shadow: var(--shadow-dialog);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition:
+    opacity var(--motion-overlay) var(--motion-ease-out),
+    transform var(--motion-overlay) var(--motion-ease-out),
+    display var(--motion-overlay) allow-discrete,
+    overlay var(--motion-overlay) allow-discrete;
+}
+
+.lumi-popover-menu:popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .lumi-popover-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+.lumi-badge-2 {
+  border-radius: var(--r-badge);
+}
+
+/* 光圈主题切换动画（仅在支持 ViewTransition 且未开启减少动效时启用） */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--motion-ease-out);
+}
+
+[data-iris-transition="true"]::view-transition-new(root) {
+  animation: lumi-iris-reveal 340ms var(--motion-ease-out) both;
+}
+
+[data-iris-transition="true"]::view-transition-old(root) {
+  animation: none;
+}
+
+@keyframes lumi-iris-reveal {
+  from {
+    clip-path: circle(0px at var(--iris-x, 50%) var(--iris-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--iris-x, 50%) var(--iris-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  [data-iris-transition="true"]::view-transition-new(root) {
+    animation: none;
+  }
+  .lumi-popover-menu {
+    transition: none;
+  }
+}

@@ -67,7 +67,11 @@ const navLinks = [
   )
 }
 
-<header class="sticky top-3 z-50 mx-auto w-full max-w-5xl px-3 sm:px-5">
+<header
+  id="lumi-site-header"
+  data-condensed="false"
+  class="sticky top-3 z-50 mx-auto w-full max-w-5xl px-3 sm:px-5"
+>
   <div class="lumi-floating-nav flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-4">
     <a
       href={homeHref}
@@ -183,6 +187,54 @@ const navLinks = [
       >
         <span>{isZh ? "电脑下载" : "PC Build"}</span>
       </a>
+      <button
+        type="button"
+        popovertarget="lumi-nav-popover"
+        aria-label={isZh ? "快速导航菜单" : "Quick menu"}
+        class="lumi-pill inline-flex h-8.5 w-8.5 cursor-pointer items-center justify-center text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="lumi-nav-popover" popover="auto" class="lumi-popover-menu w-60 p-2 text-xs">
+    <p class="px-2.5 py-1.5 font-semibold text-[var(--fg-muted)]">
+      {isZh ? "快速导航" : "Explore Lumi"}
+    </p>
+    <div class="flex flex-col gap-0.5">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+          >
+            <span>{item.label}</span>
+            <span class="text-[var(--fg-muted)]">→</span>
+          </a>
+        ))
+      }
+      <a
+        href={localizedPath(locale, "/press")}
+        class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+      >
+        <span>{isZh ? "媒体包与品牌资产" : "Press Kit & Assets"}</span>
+        <span class="text-[var(--fg-muted)]">→</span>
+      </a>
+      <a
+        href={localizedPath(locale, "/privacy")}
+        class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+      >
+        <span>{t.nav.privacy}</span>
+        <span class="text-[var(--fg-muted)]">→</span>
+      </a>
     </div>
   </div>
 
@@ -250,15 +302,49 @@ const navLinks = [
 
 <script is:inline>
   (() => {
+    const siteHeader = document.getElementById("lumi-site-header");
+    if (siteHeader) {
+      let raf = 0;
+      const syncScroll = () => {
+        raf = 0;
+        siteHeader.dataset.condensed = window.scrollY > 36 ? "true" : "false";
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!raf) raf = requestAnimationFrame(syncScroll);
+        },
+        { passive: true },
+      );
+      syncScroll();
+    }
+
     const toggle = document.getElementById("lumi-theme-toggle");
     if (toggle) {
-      toggle.addEventListener("click", () => {
+      toggle.addEventListener("click", (ev) => {
         const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        document.documentElement.dataset.theme = next;
-        try {
-          localStorage.setItem("lumi-theme", next);
-        } catch {
-          // 浏览器禁用本地存储时忽略
+        const applyTheme = () => {
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("lumi-theme", next);
+          } catch {}
+        };
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const startVt = document.startViewTransition?.bind(document);
+        if (startVt && !reduced) {
+          const r = toggle.getBoundingClientRect();
+          const x = Math.round(ev instanceof MouseEvent && ev.clientX ? ev.clientX : r.left + r.width / 2);
+          const y = Math.round(ev instanceof MouseEvent && ev.clientY ? ev.clientY : r.top + r.height / 2);
+          const root = document.documentElement;
+          root.style.setProperty("--iris-x", `${x}px`);
+          root.style.setProperty("--iris-y", `${y}px`);
+          root.dataset.irisTransition = "true";
+          const vt = startVt(applyTheme);
+          vt.finished.finally(() => {
+            delete root.dataset.irisTransition;
+          });
+        } else {
+          applyTheme();
         }
       });
     }
