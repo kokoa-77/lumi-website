@@ -3,7 +3,8 @@ import path from "node:path";
 import zlib from "node:zlib";
 
 const DIST = path.join(process.cwd(), "dist");
-const MAX_HOME_JS_GZIP_BYTES = 30 * 1024; // 首页 JS 预算 30 KiB（gzip 后）
+const MAX_HOME_JS_GZIP_BYTES = 30 * 1024; // 首页与各静态子页外壳 JS 预算 30 KiB（gzip 后）
+const MAX_SUBPAGE_JS_GZIP_BYTES = 30 * 1024;
 const FORBIDDEN_EXTERNAL_PATTERNS = [
   /fonts\.googleapis\.com/i,
   /fonts\.gstatic\.com/i,
@@ -12,6 +13,19 @@ const FORBIDDEN_EXTERNAL_PATTERNS = [
   /cdnjs\.cloudflare\.com/i,
   /googletagmanager\.com/i,
   /google-analytics\.com/i,
+];
+
+const HOME_PAGES = ["index.html", "zh/index.html"];
+const SUB_PAGES = [
+  "demo/index.html",
+  "zh/demo/index.html",
+  "privacy/index.html",
+  "zh/privacy/index.html",
+  "changelog/index.html",
+  "zh/changelog/index.html",
+  "press/index.html",
+  "zh/press/index.html",
+  "404.html",
 ];
 
 const REQUIRED_PAGES = [
@@ -89,11 +103,20 @@ function main() {
     }
   }
 
-  for (const page of ["index.html", "zh/index.html"]) {
+  for (const page of HOME_PAGES) {
     const gzipBytes = checkPageJsBudget(page);
     const kib = (gzipBytes / 1024).toFixed(2);
     console.log(`[check-budget] ${page} JS (gzip): ${kib} KiB / 30.00 KiB`);
     if (gzipBytes > MAX_HOME_JS_GZIP_BYTES) {
+      throw new Error(`${page} JS budget exceeded: ${kib} KiB > 30 KiB`);
+    }
+  }
+
+  for (const page of SUB_PAGES) {
+    const gzipBytes = checkPageJsBudget(page);
+    const kib = (gzipBytes / 1024).toFixed(2);
+    console.log(`[check-budget] ${page} JS (gzip): ${kib} KiB / 30.00 KiB`);
+    if (gzipBytes > MAX_SUBPAGE_JS_GZIP_BYTES) {
       throw new Error(`${page} JS budget exceeded: ${kib} KiB > 30 KiB`);
     }
   }

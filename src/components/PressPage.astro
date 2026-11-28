@@ -45,6 +45,60 @@ const shots = [
   },
   { src: isZh ? zhSyncLight : enSyncLight, label: isZh ? "本机跨实例同步" : "Local Instance Sync" },
 ];
+
+const paletteSwatches = isZh
+  ? [
+      {
+        name: "天际薄荷（默认微光）",
+        token: "--accent",
+        oklch: "oklch(62% 0.16 168)",
+        swatchStyle: "background: oklch(62% 0.16 168)",
+      },
+      {
+        name: "冰川极光（深色实例）",
+        token: "--accent · h=215",
+        oklch: "oklch(71% 0.14 215)",
+        swatchStyle: "background: oklch(71% 0.14 215)",
+      },
+      {
+        name: "暗夜琥珀（落日模式）",
+        token: "--accent · h=28",
+        oklch: "oklch(72% 0.15 28)",
+        swatchStyle: "background: oklch(72% 0.15 28)",
+      },
+      {
+        name: "极光微尘背景 / 夜空底色",
+        token: "--bg",
+        oklch: "98.5% / 14.5% 0.014 248",
+        swatchStyle: "background: var(--bg)",
+      },
+    ]
+  : [
+      {
+        name: "Aurora Mint (Default)",
+        token: "--accent",
+        oklch: "oklch(62% 0.16 168)",
+        swatchStyle: "background: oklch(62% 0.16 168)",
+      },
+      {
+        name: "Glacier Glow (Blue)",
+        token: "--accent · h=215",
+        oklch: "oklch(71% 0.14 215)",
+        swatchStyle: "background: oklch(71% 0.14 215)",
+      },
+      {
+        name: "Sunset Ember (Dusk)",
+        token: "--accent · h=28",
+        oklch: "oklch(72% 0.15 28)",
+        swatchStyle: "background: oklch(72% 0.15 28)",
+      },
+      {
+        name: "Sky Paper / Night Canvas",
+        token: "--bg",
+        oklch: "98.5% / 14.5% 0.014 248",
+        swatchStyle: "background: var(--bg)",
+      },
+    ];
 ---
 
 <section class="lumi-sky pb-10 pt-12 sm:pt-16">
@@ -102,6 +156,40 @@ const shots = [
       >
         {p.brandBtn} ↗
       </a>
+    </div>
+  </div>
+
+  {/* 光学 2.0 品牌色板 */}
+  <div class="lumi-panel p-6 sm:p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 class="text-xl font-bold text-[var(--fg)]">
+        {isZh ? "光学 2.0 品牌色板（OKLCH）" : "Optical 2.0 Brand Palette (OKLCH)"}
+      </h2>
+      <span class="text-xs text-[var(--fg-muted)]">
+        {isZh ? "随实例封面与主题自适应对比度" : "Adaptive perceptual contrast synced with app tokens"}
+      </span>
+    </div>
+    <div class="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        paletteSwatches.map((sw) => (
+          <div class="lumi-panel-soft flex items-center gap-3 p-3.5">
+            <span
+              class="h-10 w-10 shrink-0 rounded-xl border border-[var(--line)] shadow-xs"
+              style={sw.swatchStyle}
+              aria-hidden="true"
+            />
+            <div class="min-w-0">
+              <p class="truncate text-xs font-bold text-[var(--fg)]">{sw.name}</p>
+              <p class="lumi-tabular truncate font-mono text-[11px] text-[var(--accent-text)]">
+                {sw.token}
+              </p>
+              <p class="lumi-tabular truncate font-mono text-[10px] text-[var(--fg-muted)]">
+                {sw.oklch}
+              </p>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 

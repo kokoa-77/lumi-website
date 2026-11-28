@@ -19,6 +19,16 @@ import "../styles/global.css";
           if (saved === "dark" || saved === "light") {
             document.documentElement.dataset.theme = saved;
           }
+          const rawAccent = sessionStorage.getItem("lumi-accent");
+          if (rawAccent) {
+            const acc = JSON.parse(rawAccent);
+            const root = document.documentElement;
+            if (acc.h) root.style.setProperty("--accent-h", String(acc.h));
+            if (acc.ll) root.style.setProperty("--accent-l-light", String(acc.ll));
+            if (acc.lc) root.style.setProperty("--accent-c-light", String(acc.lc));
+            if (acc.dl) root.style.setProperty("--accent-l-dark", String(acc.dl));
+            if (acc.dc) root.style.setProperty("--accent-c-dark", String(acc.dc));
+          }
           const savedLang = localStorage.getItem("lumi-lang");
           const langs =
             navigator.languages && navigator.languages.length
