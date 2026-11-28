@@ -26,8 +26,13 @@ const REQUIRED_TOKENS = [
   "--bg",
   "--surface",
   "--surface-recessed",
+  "--control-track",
+  "--control-thumb-active",
+  "--surface-hud",
+  "--glass-hud",
   "--fg",
   "--fg-muted",
+  "--line-hairline",
   "--line-accent",
   "--accent",
   "--accent-text",
@@ -36,6 +41,7 @@ const REQUIRED_TOKENS = [
   "--mote",
   "--glow",
   "--z-sticky",
+  "--z-hud",
   "--z-popover",
 ];
 

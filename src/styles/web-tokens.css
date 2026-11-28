@@ -1,20 +1,12 @@
-/* Website 2.0 扩展视觉令牌（零外部 CDN 与在线字体，纯系统字体与 OKLCH 光学变量） */
+/* Website 3.0 扩展视觉令牌（零外部 CDN 与在线字体，纯系统字体与 OKLCH 光学变量） */
 
 @view-transition {
   navigation: auto;
 }
 
 :root {
-  --r-badge: 6px;
-  --surface-recessed: oklch(94.5% 0.012 var(--accent-h));
-  --line-accent: oklch(54.5% 0.137 var(--accent-h) / 0.28);
   --iris-x: 92vw;
   --iris-y: 28px;
-}
-
-[data-theme="dark"] {
-  --surface-recessed: oklch(14% 0.02 var(--night-h));
-  --line-accent: oklch(76% 0.132 var(--accent-h) / 0.3);
 }
 
 /* 顶部玻璃岛滚动收束态 */
