@@ -66,7 +66,7 @@ const isZh = locale === "zh";
               <strong class="text-[var(--fg)]">认证凭据与可选密钥</strong>：OAuth 2.1 刷新令牌及用户可选自填的 CurseForge API Key 按项隔离存放在 <strong class="text-[var(--fg)]">Windows 凭据管理器</strong>（DPAPI 用户隔离）；若系统凭据库不可用，仅暂存于本次运行内存，退出即销毁。
             </li>
             <li>
-              <strong class="text-[var(--fg)]">启动器与游戏数据</strong>：实例、世界存档、世界成长相册截图、备份、纯本地 7 日游玩时长记录（<code>play-stats.json</code>）、本地偏好设置（<code>settings.json</code>）以及按天滚动的本地日志（保留 7 天，写入前自动脱敏为 <code>&lt;redacted&gt;</code>）。
+              <strong class="text-[var(--fg)]">启动器与游戏数据</strong>：实例、世界存档、世界成长相册快照（严格受「外观 → 自动封面」总开关控制，关闭即停拍；支持多日成长长图导出）、世界备份、纯本地 7 日游玩时长记录（<code>play-stats.json</code>，仅统计游戏进程实际运行时间）、本地偏好设置（<code>settings.json</code>）以及按天滚动的本地日志（保留 7 天，写入前自动脱敏为 <code>&lt;redacted&gt;</code>）。
             </li>
           </ul>
         </section>
@@ -78,7 +78,7 @@ const isZh = locale === "zh";
             <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang 官方服务</strong>：用于系统浏览器 OAuth 2.1 授权码 + PKCE（S256）+ <code>form_post</code> 登录、Java 版游玩权核验、官方皮肤与披风档案管理及官方游戏资产下载。</li>
             <li><strong class="text-[var(--fg)]">模组加载器官方源</strong>（Fabric、Quilt、Forge、NeoForge、Legacy Fabric、Babric）：用于直接从各项目官方仓库与官方 CDN 列出加载器版本并下载加载器文件。</li>
             <li><strong class="text-[var(--fg)]">Modrinth 与 CurseForge</strong>：直接通过官方平台接口搜索、安装与更新模组、整合包、材质包、光影、世界数据包、地图与服务器。</li>
-            <li><strong class="text-[var(--fg)]">可选自定义下载端点（默认完全留空）</strong>：高级设置允许用户自行填写个人受信任的 <code>https://</code> 下载源（禁止私有/回环 IP 与非 HTTPS）；下载文件必须通过官方清单 SHA-1/SHA-256 与大小校验，否则自动删除并回退官方源。Microsoft 登录凭据与 CurseForge API Key 始终锁定官方域名白名单，绝不发送给自定义端点。</li>
+            <li><strong class="text-[var(--fg)]">可选自定义下载端点（默认完全留空）</strong>：高级设置允许用户自行填写个人受信任的 <code>https://</code> 下载端点（路径格式 <code>&lt;root&gt;/&lt;official-host&gt;/&lt;path&gt;</code>，禁止私有/回环 IP 与非 HTTPS）；下载文件必须通过官方清单 SHA-1/SHA-256 与大小校验，否则自动删除并回退官方源。Microsoft 登录凭据与 CurseForge API Key 始终锁定官方域名白名单，绝不发送给自定义端点。</li>
             <li><strong class="text-[var(--fg)]">DNS over HTTPS（默认开启）</strong>：通过 Cloudflare（<code>1.1.1.1</code>）与阿里公共 DNS（<code>223.5.5.5</code>）的 RFC 8484 二进制 HTTPS 接口解析下载源域名，不可用时自动回退系统 DNS，可在设置中关闭。</li>
             <li><strong class="text-[var(--fg)]">连通性检测与 Minecraft 服务器列表查询</strong>：仅在手动点击网络诊断时向官方认证、游戏源与模组平台发送不带凭据的轻量探测；向首页或列表里的服务器发送标准状态查询以显示在线人数与延迟。</li>
             <li><strong class="text-[var(--fg)]">可选手动日志分享（<code>mclo.gs</code>）</strong>：不会自动上传，只有在你手动点击并再次确认后，才会先脱敏再上传。</li>
@@ -165,7 +165,7 @@ const isZh = locale === "zh";
               <strong class="text-[var(--fg)]">Authentication tokens &amp; optional API key</strong>: OAuth 2.1 refresh tokens and an optional user-supplied CurseForge API key are stored isolated in <strong class="text-[var(--fg)]">Windows Credential Manager</strong> (DPAPI user isolation; or volatile session memory only if the OS vault is unavailable).
             </li>
             <li>
-              <strong class="text-[var(--fg)]">Game &amp; launcher files</strong>: Instances, world saves, World Growth Album snapshots, backups, pure-local 7-day play duration logs (<code>play-stats.json</code>), local preferences (<code>settings.json</code>), and rolling 7-day local logs automatically redacted to <code>&lt;redacted&gt;</code>.
+              <strong class="text-[var(--fg)]">Game &amp; launcher files</strong>: Instances, world saves, World Growth Album snapshots (only captured while auto cover is enabled; supports multi-day growth strip export), world backups, pure-local 7-day play duration logs (<code>play-stats.json</code>, counting actual spawned game process time), local preferences (<code>settings.json</code>), and rolling 7-day local logs automatically redacted to <code>&lt;redacted&gt;</code>.
             </li>
           </ul>
         </section>
@@ -177,7 +177,7 @@ const isZh = locale === "zh";
             <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang Official Services</strong>: Used for OAuth 2.1 Authorization Code + PKCE (S256) + <code>form_post</code> sign-in, Java Edition play entitlement verification, official skin/cape profile management, and official asset/runtime downloads.</li>
             <li><strong class="text-[var(--fg)]">Mod loader sources</strong> (Fabric, Quilt, Forge, NeoForge, Legacy Fabric, Babric): To list and install loader files directly from each project's official repository and CDN.</li>
             <li><strong class="text-[var(--fg)]">Modrinth &amp; CurseForge</strong>: To browse, install, and update mods, modpacks, shaders, resource packs, datapacks, worlds, and servers directly from official platform endpoints.</li>
-            <li><strong class="text-[var(--fg)]">Optional custom HTTPS endpoint (blank by default)</strong>: Advanced Settings allows configuring a personal trusted <code>https://</code> download endpoint (rejects non-HTTPS and private/loopback IPs). Every downloaded artifact is verified against the official SHA-1/SHA-256 and byte size and falls back to official sources on mismatch; Microsoft auth and CurseForge API keys remain strictly locked to official domains.</li>
+            <li><strong class="text-[var(--fg)]">Optional custom HTTPS endpoint (blank by default)</strong>: Advanced Settings allows configuring a personal trusted <code>https://</code> download endpoint (layout <code>&lt;root&gt;/&lt;official-host&gt;/&lt;path&gt;</code>, rejecting non-HTTPS and private/loopback IPs). Every downloaded artifact is verified against the official SHA-1/SHA-256 and byte size and falls back to official sources on mismatch; Microsoft auth and CurseForge API keys remain strictly locked to official domains.</li>
             <li><strong class="text-[var(--fg)]">DNS-over-HTTPS (on by default)</strong>: Resolves download source domains via RFC 8484 binary queries to Cloudflare (<code>1.1.1.1</code>) and AliDNS (<code>223.5.5.5</code>), falling back to system DNS automatically. Can be turned off in Settings.</li>
             <li><strong class="text-[var(--fg)]">Connectivity diagnostics &amp; Minecraft server pings</strong>: Lightweight credential-free reachability checks to official endpoints only when you click Run check; standard server list status pings to servers you display.</li>
             <li><strong class="text-[var(--fg)]">Optional Manual Log Sharing (<code>mclo.gs</code>)</strong>: Triggered only after clicking upload and confirming a second dialog, with automatic secret redaction beforehand.</li>

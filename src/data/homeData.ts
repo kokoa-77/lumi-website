@@ -466,7 +466,7 @@ export function getHomeData(locale: Locale) {
             name: "世界成长相册 & 周报卡片",
             tag: "纪念",
             hue: 350,
-            tip: "纯本地按游戏日存档成长快照并对比，本地生成 7 日游玩周报 PNG",
+            tip: "纯本地按游戏日存档成长快照，支持滑块对比、多日成长长图与 7 日游玩周报 PNG 导出",
           },
           {
             name: "GPL-3.0 开源 · 不收集遥测",
@@ -516,7 +516,7 @@ export function getHomeData(locale: Locale) {
             name: "World Growth Album & Local Report",
             tag: "Memories",
             hue: 350,
-            tip: "Daily in-game day snapshots with slider compare & local 7-day PNG play report",
+            tip: "Daily in-game day snapshots with slider compare, multi-day growth strip & local 7-day PNG play report",
           },
           {
             name: "GPL-3.0 · No Telemetry",
