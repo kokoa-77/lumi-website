@@ -7,6 +7,9 @@
 :root {
   --iris-x: 92vw;
   --iris-y: 28px;
+  /* 官网专用（桌面端 3.4 起没有这两个）：弹层的进出时长、弹窗投影跟面板材质走 */
+  --web-motion-overlay: 220ms;
+  --web-shadow-dialog: var(--mat-panel-shadow);
 }
 
 /* 顶部玻璃岛滚动收束态 */
@@ -38,14 +41,14 @@
   border: 1px solid var(--line);
   background-color: var(--overlay);
   color: var(--fg);
-  box-shadow: var(--shadow-dialog);
+  box-shadow: var(--web-shadow-dialog);
   opacity: 0;
   transform: translateY(-6px) scale(0.97);
   transition:
-    opacity var(--motion-overlay) var(--motion-ease-out),
-    transform var(--motion-overlay) var(--motion-ease-out),
-    display var(--motion-overlay) allow-discrete,
-    overlay var(--motion-overlay) allow-discrete;
+    opacity var(--web-motion-overlay) var(--motion-ease-out),
+    transform var(--web-motion-overlay) var(--motion-ease-out),
+    display var(--web-motion-overlay) allow-discrete,
+    overlay var(--web-motion-overlay) allow-discrete;
 }
 
 .lumi-popover-menu:popover-open {

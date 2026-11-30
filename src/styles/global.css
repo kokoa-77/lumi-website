@@ -393,14 +393,14 @@
 .lumi-window-frame {
   border-radius: var(--r-dialog);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-dialog);
+  box-shadow: var(--web-shadow-dialog);
   background-color: var(--surface);
   overflow: hidden;
 }
 
 /* ===== 3. 控件、胶囊、主按钮和分隔线 ===== */
 .lumi-pill {
-  border-radius: var(--r-control);
+  border-radius: var(--r-pill);
   transition:
     transform var(--motion-press) var(--motion-ease-out),
     opacity var(--motion-toggle) var(--motion-ease-out),
@@ -416,7 +416,7 @@
 .lumi-cta {
   background-color: var(--accent);
   color: var(--on-accent);
-  border-radius: var(--r-cta);
+  border-radius: var(--r-pill);
   box-shadow: var(--shadow-cta);
   transition:
     transform var(--motion-press) var(--motion-ease-out),
