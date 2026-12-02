@@ -109,13 +109,13 @@ jobs:
 
     steps:
       - name: Checkout lumi-website
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
@@ -124,7 +124,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Cache Astro image optimization output
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: node_modules/.astro/assets
           key: astro-assets-${{ runner.os }}-${{ hashFiles('src/assets/**') }}
@@ -140,9 +140,15 @@ jobs:
       - name: Sync upstream tokens.css & build live /demo from latest release tag
         run: |
           TAG=$(node -e "const d=require('./src/data/releases.generated.json'); console.log(d.latest.tag)")
-          echo "Syncing tokens.css & building /demo from tag: $TAG"
-          UPSTREAM_REF="$TAG" pnpm run sync:tokens
-          git clone --depth 1 --branch "$TAG" "https://github.com/${UPSTREAM_REPO}.git" .tmp-upstream
+          UI_REF="$TAG"
+          echo "Syncing tokens.css from release tag: $TAG"
+          if ! UPSTREAM_REF="$TAG" pnpm run sync:tokens; then
+            echo "::warning::Release tag $TAG predates Lumi 3.4 layered tokens; falling back to main for tokens.css & /demo."
+            UI_REF="main"
+            UPSTREAM_REF="main" pnpm run sync:tokens
+          fi
+          echo "Building /demo from upstream ref: $UI_REF"
+          git clone --depth 1 --branch "$UI_REF" "https://github.com/${UPSTREAM_REPO}.git" .tmp-upstream
           pnpm --dir .tmp-upstream install --frozen-lockfile
           UPSTREAM_APP_DIR="$PWD/.tmp-upstream/app" pnpm run build:demo
           rm -rf .tmp-upstream
