@@ -54,7 +54,7 @@ const {
 
     <div class="lumi-bento-card mt-10 overflow-hidden p-2 sm:p-3">
       <div class="relative overflow-hidden rounded-[18px] bg-[var(--surface-2)]">
-        <div class="relative aspect-[32/19] w-full">
+        <div class="relative aspect-[3/2] w-full">
           <div data-spot-theme="light" class="absolute inset-0 transition-opacity duration-300 opacity-100">
             <Picture
               src={shotSpotlightLight}
@@ -64,7 +64,7 @@ const {
               formats={["avif", "webp"]}
               fallbackFormat="webp"
               loading="lazy"
-              class="h-full w-full object-contain"
+              class="h-full w-full object-cover"
             />
           </div>
           <div data-spot-theme="dark" class="pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-0">
@@ -76,7 +76,7 @@ const {
               formats={["avif", "webp"]}
               fallbackFormat="webp"
               loading="lazy"
-              class="h-full w-full object-contain"
+              class="h-full w-full object-cover"
             />
           </div>
         </div>

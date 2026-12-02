@@ -293,7 +293,7 @@ const {
 
         <div id="lumi-3d-stage" class="lumi-3d-stage relative">
           <div class="lumi-stage-sheen" aria-hidden="true"></div>
-          <div class="relative aspect-[32/19] w-full bg-[var(--surface-2)]">
+          <div class="relative aspect-[3/2] w-full bg-[var(--surface-2)]">
             {
               showcaseMedia.map((media, idx) => (
                 <div
@@ -313,7 +313,7 @@ const {
                     loading={idx === 0 ? "eager" : "lazy"}
                     fetchpriority={idx === 0 ? "high" : "auto"}
                     class:list={[
-                      "h-full w-full object-contain",
+                      "h-full w-full object-cover",
                       media.darkImg !== media.lightImg && "[html[data-theme='dark']_&]:hidden",
                     ]}
                   />
@@ -326,7 +326,7 @@ const {
                       formats={["avif", "webp"]}
                       fallbackFormat="webp"
                       loading="lazy"
-                      class="hidden h-full w-full object-contain [html[data-theme='dark']_&]:block"
+                      class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
                     />
                   )}
                 </div>
@@ -341,15 +341,15 @@ const {
             <span class="[html[data-theme='dark']_&]:hidden">
               {
                 isZh
-                  ? "点击上方「浅色微光首页 / 浅色实例库 / 本机跨实例同步 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
-                  : "Click the Light World Home / Library / Instance Sync / Night Glow tabs above to switch the page and screenshot colors together"
+                  ? "点击上方「浅色微光首页 / 浅色实例库 / 本机跨实例同步 / 微光实验室 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
+                  : "Click the Light World Home / Library / Instance Sync / Lumi Lab / Night Glow tabs above to switch the page and screenshot colors together"
               }
             </span>
             <span class="hidden [html[data-theme='dark']_&]:inline">
               {
                 isZh
-                  ? "点击上方「深色世界首页 / 深色实例库 / 本机跨实例同步 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
-                  : "Click the Dark World Home / Library / Instance Sync / Sunset Glow tabs above to switch the page and screenshot colors together"
+                  ? "点击上方「深色世界首页 / 深色实例库 / 本机跨实例同步 / 微光实验室 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
+                  : "Click the Dark World Home / Library / Instance Sync / Lumi Lab / Sunset Glow tabs above to switch the page and screenshot colors together"
               }
             </span>
           </span>
