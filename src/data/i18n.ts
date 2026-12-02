@@ -257,6 +257,20 @@ const EN: Dict = {
         darkC: 0.138,
       },
       {
+        id: "lab",
+        label: "Lumi Lab (Beta)",
+        labelDark: "Lumi Lab (Beta)",
+        caption:
+          "5 native offline studios: dependency-aware mod bisect, instance mod diff, keybind heatmap, seed & coord atlas, and shader/pack inspector.",
+        captionDark:
+          "5 native offline studios in dark mode: mod bisect, instance diff, keybind conflict radar, coord atlas, and pack inspector.",
+        hue: 206,
+        lightL: "52%",
+        lightC: 0.145,
+        darkL: "76%",
+        darkC: 0.138,
+      },
+      {
         id: "home-dark",
         label: "Night Glow",
         labelDark: "Sunset Glow",
@@ -645,6 +659,19 @@ const ZH: Dict = {
         lightL: "54%",
         lightC: 0.15,
         darkL: "77%",
+        darkC: 0.138,
+      },
+      {
+        id: "lab",
+        label: "微光实验室",
+        labelDark: "微光实验室",
+        caption:
+          "内置 5 大离线原生工坊：冲突外科二分排错、进服模组比对与预设、键位冲突雷达、坐标与种子图谱、光影与资源包透视。",
+        captionDark: "深色模式下的微光实验室（Beta），离线可控、随时可回退，直击整合包与联机痛点。",
+        hue: 206,
+        lightL: "52%",
+        lightC: 0.145,
+        darkL: "76%",
         darkC: 0.138,
       },
       {

@@ -12,6 +12,18 @@ export interface ReleaseBinary {
   sitePath: string | null;
 }
 
+export interface MultiPlatformBinaries {
+  windowsArm64Installer: ReleaseBinary | null;
+  windowsArm64Portable: ReleaseBinary | null;
+  macosUniversal: ReleaseBinary | null;
+  linuxX64AppImage: ReleaseBinary | null;
+  linuxX64Deb: ReleaseBinary | null;
+  linuxX64Rpm: ReleaseBinary | null;
+  linuxArm64AppImage: ReleaseBinary | null;
+  linuxArm64Deb: ReleaseBinary | null;
+  linuxArm64Rpm: ReleaseBinary | null;
+}
+
 export interface LatestRelease {
   tag: string;
   version: string;
@@ -26,6 +38,7 @@ export interface LatestRelease {
   checksumsSitePath: string | null;
   installer: ReleaseBinary | null;
   portable: ReleaseBinary | null;
+  platforms?: MultiPlatformBinaries;
 }
 
 export interface ReleaseEntry {

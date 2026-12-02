@@ -102,8 +102,25 @@ async function main() {
   const assets = latest.assets || [];
 
   const checksumAsset = assets.find((a) => a.name === "SHA256SUMS.txt");
-  const installerAsset = assets.find((a) => /setup\.exe$/i.test(a.name));
-  const portableAsset = assets.find((a) => /portable\.zip$/i.test(a.name));
+  // 严格优先匹配 x64，防止按字母排序误将 arm64-setup.exe 当成 Windows 默认下载
+  const installerAsset =
+    assets.find((a) => /_x64-setup\.exe$/i.test(a.name)) ||
+    assets.find((a) => /setup\.exe$/i.test(a.name) && !/arm64/i.test(a.name));
+  const portableAsset =
+    assets.find((a) => /_x64-portable\.zip$/i.test(a.name)) ||
+    assets.find((a) => /portable\.zip$/i.test(a.name) && !/arm64/i.test(a.name));
+
+  const extraAssets = {
+    windowsArm64Installer: assets.find((a) => /_arm64-setup\.exe$/i.test(a.name)) || null,
+    windowsArm64Portable: assets.find((a) => /_arm64-portable\.zip$/i.test(a.name)) || null,
+    macosUniversal: assets.find((a) => /_universal\.dmg$/i.test(a.name)) || null,
+    linuxX64AppImage: assets.find((a) => /_(x64|amd64)\.AppImage$/i.test(a.name)) || null,
+    linuxX64Deb: assets.find((a) => /_amd64\.deb$/i.test(a.name)) || null,
+    linuxX64Rpm: assets.find((a) => /_x86_64\.rpm$/i.test(a.name)) || null,
+    linuxArm64AppImage: assets.find((a) => /_(arm64|aarch64)\.AppImage$/i.test(a.name)) || null,
+    linuxArm64Deb: assets.find((a) => /_arm64\.deb$/i.test(a.name)) || null,
+    linuxArm64Rpm: assets.find((a) => /_aarch64\.rpm$/i.test(a.name)) || null,
+  };
 
   let checksumMap = new Map();
   let checksumText = "";
@@ -173,8 +190,31 @@ async function main() {
     };
   }
 
+  function registerRemoteBinary(asset) {
+    if (!asset) return null;
+    const expectedSha = checksumMap.get(asset.name) || "";
+    return {
+      name: asset.name,
+      size: asset.size,
+      sha256: expectedSha,
+      githubUrl: asset.browser_download_url,
+      sitePath: null,
+    };
+  }
+
   const installer = await processBinary(installerAsset, "installer");
   const portable = await processBinary(portableAsset, "portable");
+  const platforms = {
+    windowsArm64Installer: registerRemoteBinary(extraAssets.windowsArm64Installer),
+    windowsArm64Portable: registerRemoteBinary(extraAssets.windowsArm64Portable),
+    macosUniversal: registerRemoteBinary(extraAssets.macosUniversal),
+    linuxX64AppImage: registerRemoteBinary(extraAssets.linuxX64AppImage),
+    linuxX64Deb: registerRemoteBinary(extraAssets.linuxX64Deb),
+    linuxX64Rpm: registerRemoteBinary(extraAssets.linuxX64Rpm),
+    linuxArm64AppImage: registerRemoteBinary(extraAssets.linuxArm64AppImage),
+    linuxArm64Deb: registerRemoteBinary(extraAssets.linuxArm64Deb),
+    linuxArm64Rpm: registerRemoteBinary(extraAssets.linuxArm64Rpm),
+  };
 
   const payload = {
     generatedAt: new Date().toISOString(),
@@ -193,6 +233,7 @@ async function main() {
       checksumsSitePath: DOWNLOAD_ASSETS ? `/download/${versionDirName}/SHA256SUMS.txt` : null,
       installer,
       portable,
+      platforms,
     },
     releases: published.map((r) => ({
       tag: r.tag_name,

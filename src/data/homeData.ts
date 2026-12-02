@@ -11,6 +11,8 @@ import enDiscoverDark from "../assets/screenshots/en/04-discover-dark.png";
 import enDiscoverLight from "../assets/screenshots/en/04-discover-light.png";
 import enSyncDark from "../assets/screenshots/en/05-sync-dark.png";
 import enSyncLight from "../assets/screenshots/en/05-sync-light.png";
+import enLabDark from "../assets/screenshots/en/06-lab-dark.png";
+import enLabLight from "../assets/screenshots/en/06-lab-light.png";
 import zhHomeDark from "../assets/screenshots/zh/01-home-dark.png";
 import zhHomeDarkBlue from "../assets/screenshots/zh/01-home-dark-blue.png";
 import zhHomeLight from "../assets/screenshots/zh/01-home-light.png";
@@ -24,6 +26,8 @@ import zhDiscoverDark from "../assets/screenshots/zh/04-discover-dark.png";
 import zhDiscoverLight from "../assets/screenshots/zh/04-discover-light.png";
 import zhSyncDark from "../assets/screenshots/zh/05-sync-dark.png";
 import zhSyncLight from "../assets/screenshots/zh/05-sync-light.png";
+import zhLabDark from "../assets/screenshots/zh/06-lab-dark.png";
+import zhLabLight from "../assets/screenshots/zh/06-lab-light.png";
 import { getDict } from "./i18n";
 import type { Locale } from "./site";
 import { formatBytes, getReleases, localizedPath, primaryDownloadHref } from "./site";
@@ -48,6 +52,8 @@ export function getHomeData(locale: Locale) {
   const shotDiscoverDark = isZh ? zhDiscoverDark : enDiscoverDark;
   const shotInstanceSyncLight = isZh ? zhSyncLight : enSyncLight;
   const shotInstanceSyncDark = isZh ? zhSyncDark : enSyncDark;
+  const shotLabLight = isZh ? zhLabLight : enLabLight;
+  const shotLabDark = isZh ? zhLabDark : enLabDark;
 
   const installerHref = primaryDownloadHref(latest.installer, latest.htmlUrl);
   const portableHref = primaryDownloadHref(latest.portable, latest.htmlUrl);
@@ -113,6 +119,12 @@ export function getHomeData(locale: Locale) {
         lightImg: shotInstanceSyncLight,
         darkImg: shotInstanceSyncDark,
         alt: h.showcases[2].label,
+      },
+      {
+        id: "lab",
+        lightImg: shotLabLight,
+        darkImg: shotLabDark,
+        alt: isZh ? "微光实验室（Beta）与五大原生工坊" : "Lumi Lab (Beta) with 5 native studios",
       },
       { id: "home-dark", lightImg: shotHomeDark, darkImg: shotHomeDark, alt: h.showcases[3].label },
     ],

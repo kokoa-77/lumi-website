@@ -1,7 +1,7 @@
 ---
 import type { HomeData } from "../../data/homeData";
-import type { Locale } from "../../data/site";
-import { formatDate, LINKS } from "../../data/site";
+import type { Locale, ReleaseBinary } from "../../data/site";
+import { formatBytes, formatDate, LINKS } from "../../data/site";
 
 interface Props {
   locale: Locale;
@@ -26,6 +26,48 @@ const {
   portableSize,
   checksumsHref,
 } = data;
+
+const p = latest.platforms;
+const otherDownloads: Array<{
+  group: string;
+  items: Array<{ label: string; bin: ReleaseBinary }>;
+}> = [
+  {
+    group: isZh
+      ? "macOS（Apple Silicon M1–M4 + Intel 通用版）"
+      : "macOS (Apple Silicon & Intel Universal)",
+    items: [p?.macosUniversal ? { label: "Universal .dmg", bin: p.macosUniversal } : null].filter(
+      (x): x is { label: string; bin: ReleaseBinary } => Boolean(x),
+    ),
+  },
+  {
+    group: "Linux x64",
+    items: [
+      p?.linuxX64AppImage ? { label: "AppImage", bin: p.linuxX64AppImage } : null,
+      p?.linuxX64Deb ? { label: "DEB (Ubuntu/Debian)", bin: p.linuxX64Deb } : null,
+      p?.linuxX64Rpm ? { label: "RPM (Fedora/openSUSE)", bin: p.linuxX64Rpm } : null,
+    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
+  },
+  {
+    group: "Linux ARM64",
+    items: [
+      p?.linuxArm64AppImage ? { label: "AppImage (ARM64)", bin: p.linuxArm64AppImage } : null,
+      p?.linuxArm64Deb ? { label: "DEB (ARM64)", bin: p.linuxArm64Deb } : null,
+      p?.linuxArm64Rpm ? { label: "RPM (ARM64)", bin: p.linuxArm64Rpm } : null,
+    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
+  },
+  {
+    group: "Windows ARM64",
+    items: [
+      p?.windowsArm64Installer
+        ? { label: isZh ? "安装版 (.exe)" : "Installer (.exe)", bin: p.windowsArm64Installer }
+        : null,
+      p?.windowsArm64Portable
+        ? { label: isZh ? "便携版 (.zip)" : "Portable (.zip)", bin: p.windowsArm64Portable }
+        : null,
+    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
+  },
+].filter((group) => group.items.length > 0);
 ---
 
 <section id="download" class="lumi-reveal relative scroll-mt-24 py-20 sm:py-28">
@@ -159,6 +201,47 @@ const {
         }
       </div>
     </div>
+
+    {/* macOS / Linux / Windows ARM64 全平台下载 */}
+    {
+      otherDownloads.length > 0 && (
+        <div class="mx-auto mt-10 max-w-3xl rounded-2xl bg-[var(--surface)] p-5 text-left shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--fg)]">
+              {isZh ? "macOS · Linux · Windows ARM64 全平台下载" : "macOS · Linux · Windows ARM64 Downloads"}
+            </h3>
+            <span class="text-[11px] text-[var(--fg-muted)]">
+              {isZh ? "均附 SHA-256 校验与 SLSA 官方构建出处证明" : "All verified with SHA-256 & SLSA provenance"}
+            </span>
+          </div>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            {otherDownloads.map((group) => (
+              <div class="rounded-xl border border-[var(--line)] px-4 py-3">
+                <div class="text-xs font-semibold text-[var(--fg)]">{group.group}</div>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {group.items.map(({ label, bin }) => (
+                    <a
+                      href={bin.sitePath || bin.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1 text-xs font-medium text-[var(--accent-text)] no-underline transition-opacity hover:opacity-80"
+                    >
+                      <span>{label}</span>
+                      <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{formatBytes(bin.size)}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="mt-3 text-[11px] leading-relaxed text-[var(--fg-muted)]">
+            {isZh
+              ? "macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统拦截，可在终端运行：xattr -cr /Applications/Lumi.app"
+              : "macOS preview builds are not notarized yet. After dragging Lumi into Applications, run in Terminal: xattr -cr /Applications/Lumi.app"}
+          </p>
+        </div>
+      )
+    }
 
     {/* SmartScreen 说明 */}
     <div class="mx-auto mt-10 max-w-2xl text-left">
