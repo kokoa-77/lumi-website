@@ -126,9 +126,9 @@ html[data-fx="lite"] .lumi-mat-float {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 50%),
-    var(--ambient-bleed) 0%,
-    transparent 65%
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--accent) 13%, transparent) 0%,
+    transparent 66%
   );
   transition: opacity 240ms var(--motion-ease-out);
 }
@@ -415,11 +415,17 @@ html[data-fx="lite"] .lumi-mote {
   inset: 0;
   z-index: 15;
   opacity: 0;
-  background: radial-gradient(
-    520px circle at var(--sx, 50%) var(--sy, 35%),
-    var(--mat-panel-specular) 0%,
-    transparent 62%
-  );
+  background:
+    radial-gradient(
+      480px circle at var(--sx, 50%) var(--sy, 35%),
+      color-mix(in oklab, var(--accent) 16%, transparent) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      360px circle at var(--sx, 50%) var(--sy, 35%),
+      var(--mat-panel-specular) 0%,
+      transparent 55%
+    );
   transition: opacity 260ms var(--motion-ease-out);
 }
 
