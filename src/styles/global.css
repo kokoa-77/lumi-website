@@ -98,7 +98,7 @@ html[data-fx="lite"] .lumi-mat-float {
     var(--mat-panel-shadow);
 }
 
-/* 卡片：功能卡、架构卡、社区卡、FAQ 项 */
+/* 卡片：功能卡、架构卡、社区卡、FAQ 项（带光标微光追光） */
 .lumi-mat-card {
   position: relative;
   color: var(--fg);
@@ -116,6 +116,25 @@ html[data-fx="lite"] .lumi-mat-float {
     border-color var(--motion-toggle) var(--motion-ease-out),
     box-shadow var(--motion-enter) var(--motion-ease-out),
     transform var(--motion-enter) var(--motion-ease-out);
+}
+
+.lumi-mat-card[data-lift]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    var(--ambient-bleed) 0%,
+    transparent 65%
+  );
+  transition: opacity 240ms var(--motion-ease-out);
+}
+
+.lumi-mat-card[data-lift]:hover::before {
+  opacity: 1;
 }
 
 .lumi-mat-card[data-lift]:hover,
@@ -316,16 +335,109 @@ html[data-fx="lite"] .lumi-mat-float {
     var(--mat-card-shadow);
 }
 
-/* ===== 3. 展示台、柔和环境光晕与子页页头 ===== */
+/* ===== 3. 微光氛围、展示台 3D 微倾与光标追光 ===== */
+.lumi-hero-canvas {
+  position: relative;
+  background:
+    radial-gradient(68% 42% at 50% 6%, var(--glow) 0%, transparent 72%),
+    radial-gradient(48% 36% at 84% 18%, var(--ambient-bleed) 0%, transparent 74%),
+    radial-gradient(44% 34% at 16% 24%, var(--ambient-bleed) 0%, transparent 74%), var(--bg);
+  transition: background var(--motion-page) var(--motion-ease-in-out);
+}
+
+/* 轻盈星尘微光粒子（仅动 transform 与 opacity，低配和减少动效自动关闭） */
+.lumi-mote {
+  position: absolute;
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  background: radial-gradient(circle, var(--mote) 0%, var(--mote-core) 48%, transparent 74%);
+  will-change: transform, opacity;
+  animation: lumi-float var(--dur, 13s) var(--motion-ease-in-out) infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes lumi-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(var(--dx, 10px), var(--dy, -16px), 0) scale(1.18);
+    opacity: 0.88;
+  }
+}
+
+html[data-fx="lite"] .lumi-mote {
+  display: none;
+}
+
 .lumi-hero-ambient {
   pointer-events: none;
   background: radial-gradient(
-    64% 52% at 50% 42%,
+    72% 60% at 50% 48%,
     var(--glow) 0%,
-    var(--ambient-bleed) 48%,
+    var(--ambient-bleed) 52%,
     transparent 76%
   );
   transition: background var(--motion-page) var(--motion-ease-in-out);
+}
+
+.lumi-stage-perspective {
+  perspective: 1600px;
+}
+
+.lumi-3d-stage {
+  border-radius: var(--r-dialog);
+  border: 1px solid var(--mat-panel-edge);
+  border-top-color: var(--mat-panel-edge-top);
+  border-bottom-color: var(--mat-panel-edge-bottom);
+  box-shadow:
+    inset 0 1px 0 var(--mat-panel-sheen),
+    var(--mat-panel-shadow);
+  background-color: var(--mat-panel-solid);
+  overflow: hidden;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 240ms var(--motion-ease-out),
+    border-color var(--motion-toggle) var(--motion-ease-out),
+    box-shadow var(--motion-enter) var(--motion-ease-out);
+  will-change: transform;
+}
+
+.lumi-3d-stage:hover {
+  border-color: var(--mat-card-edge-hover);
+}
+
+.lumi-stage-sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  opacity: 0;
+  background: radial-gradient(
+    520px circle at var(--sx, 50%) var(--sy, 35%),
+    var(--mat-panel-specular) 0%,
+    transparent 62%
+  );
+  transition: opacity 260ms var(--motion-ease-out);
+}
+
+.lumi-3d-stage:hover .lumi-stage-sheen {
+  opacity: 1;
+}
+
+/* 展示台分段页签的世界色相微光点 */
+.lumi-tab-dot {
+  background: oklch(64% 0.16 var(--dot-hue, 245));
+  transition:
+    transform var(--motion-toggle) var(--motion-ease-out),
+    box-shadow var(--motion-toggle) var(--motion-ease-out);
+}
+
+[data-showcase-tab][aria-selected="true"] .lumi-tab-dot {
+  transform: scale(1.18);
+  box-shadow: 0 0 8px oklch(64% 0.16 var(--dot-hue, 245) / 0.72);
 }
 
 .lumi-stage-frame {
@@ -539,10 +651,12 @@ html[data-fx="lite"].lumi-js .lumi-reveal {
 
 /* ===== 6. 减少动效 ===== */
 @media (prefers-reduced-motion: reduce) {
+  .lumi-mote,
   .lumi-marquee-track {
     animation: none;
   }
 
+  .lumi-3d-stage,
   html.lumi-js .lumi-reveal {
     transform: none;
     opacity: 1;

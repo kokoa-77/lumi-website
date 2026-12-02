@@ -24,9 +24,31 @@ const {
 
 const heroLines = h.heroHeadline.split("\n");
 const osDownloadsJson = JSON.stringify(osDownloadMap);
+const motes = [
+  { top: "8%", left: "10%", size: 11, dur: "12s", delay: "-1s", dx: "12px", dy: "-15px" },
+  { top: "16%", left: "24%", size: 7, dur: "14s", delay: "-4s", dx: "-9px", dy: "-13px" },
+  { top: "10%", left: "78%", size: 13, dur: "13s", delay: "-2s", dx: "-12px", dy: "-18px" },
+  { top: "24%", left: "89%", size: 8, dur: "11s", delay: "-5s", dx: "8px", dy: "-14px" },
+  { top: "38%", left: "6%", size: 8, dur: "15s", delay: "-3s", dx: "11px", dy: "-11px" },
+  { top: "44%", left: "92%", size: 10, dur: "12s", delay: "-6s", dx: "-10px", dy: "-16px" },
+  { top: "20%", left: "52%", size: 6, dur: "14s", delay: "-7s", dx: "8px", dy: "-12px" },
+  { top: "52%", left: "14%", size: 7, dur: "16s", delay: "-2s", dx: "9px", dy: "-12px" },
+];
 ---
 
-<section class="relative overflow-x-clip pb-16 pt-12 sm:pb-24 sm:pt-18">
+<section class="lumi-hero-canvas overflow-x-clip pb-16 pt-12 sm:pb-24 sm:pt-18">
+  {/* 轻盈星尘微光层 */}
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    {
+      motes.map((m) => (
+        <span
+          class="lumi-mote"
+          style={`top:${m.top};left:${m.left};width:${m.size}px;height:${m.size}px;--dur:${m.dur};--delay:${m.delay};--dx:${m.dx};--dy:${m.dy}`}
+        />
+      ))
+    }
+  </div>
+
   <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
     {/* 顶部双微章（桌面端 3.4 卡片质感） */}
     <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -198,7 +220,7 @@ const osDownloadsJson = JSON.stringify(osDownloadMap);
       >
       </div>
 
-      {/* 场景切换分段栏 */}
+      {/* 场景切换分段栏（带对应世界色相微光点） */}
       <div class="mb-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div
           role="tablist"
@@ -219,8 +241,13 @@ const osDownloadsJson = JSON.stringify(osDownloadMap);
                 data-caption={sc.caption}
                 data-caption-dark={sc.captionDark || sc.caption}
                 aria-selected={idx === 0 ? "true" : "false"}
-                class="lumi-seg-item inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold"
+                class="lumi-seg-item inline-flex shrink-0 cursor-pointer items-center gap-2 px-3.5 py-1.5 text-xs font-semibold"
               >
+                <span
+                  class="lumi-tab-dot h-2 w-2 shrink-0 rounded-full"
+                  style={`--dot-hue: ${sc.hue}`}
+                  aria-hidden="true"
+                />
                 <span class="[html[data-theme='dark']_&]:hidden">{sc.label}</span>
                 <span class="hidden [html[data-theme='dark']_&]:inline">
                   {sc.labelDark || sc.label}
@@ -238,42 +265,84 @@ const osDownloadsJson = JSON.stringify(osDownloadMap);
         </p>
       </div>
 
-      {/* 实机 3:2 窗口舞台 */}
-      <div class="lumi-stage-frame relative aspect-[3/2] w-full">
-        {
-          showcaseMedia.map((item, idx) => (
-            <div
-              data-showcase-panel={item.id}
-              class:list={[
-                "absolute inset-0 transition-opacity duration-300",
-                idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
-              ]}
+      {/* 实机 3:2 窗口舞台：3D 微倾 + 玻璃追光 + 点击封面直进在线试玩 */}
+      <div class="lumi-stage-perspective relative">
+        <a
+          id="lumi-3d-stage"
+          href={demoHref}
+          aria-label={isZh ? "点击封面进入 Lumi 浏览器在线试玩" : "Click preview to open Lumi interactive demo"}
+          class="lumi-3d-stage group relative block aspect-[3/2] w-full no-underline"
+        >
+          <div class="lumi-stage-sheen" aria-hidden="true"></div>
+          {
+            showcaseMedia.map((item, idx) => (
+              <div
+                data-showcase-panel={item.id}
+                class:list={[
+                  "absolute inset-0 transition-opacity duration-300",
+                  idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
+                ]}
+              >
+                <Picture
+                  src={item.lightImg}
+                  alt={item.alt}
+                  widths={[640, 960, 1200]}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchpriority={idx === 0 ? "high" : undefined}
+                  class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+                />
+                <Picture
+                  src={item.darkImg}
+                  alt={item.alt}
+                  widths={[640, 960, 1200]}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchpriority={idx === 0 ? "high" : undefined}
+                  class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+                />
+              </div>
+            ))
+          }
+
+          {/* 悬停悬浮引导胶囊：点击封面即可进入实时试玩 */}
+          <div class="pointer-events-none absolute inset-x-0 bottom-4 z-20 hidden justify-center md:flex">
+            <span
+              class="lumi-mat-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--fg)] opacity-0 translate-y-1.5 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
             >
-              <Picture
-                src={item.lightImg}
-                alt={item.alt}
-                widths={[640, 960, 1200]}
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                formats={["avif", "webp"]}
-                fallbackFormat="webp"
-                loading={idx === 0 ? "eager" : "lazy"}
-                fetchpriority={idx === 0 ? "high" : undefined}
-                class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
-              />
-              <Picture
-                src={item.darkImg}
-                alt={item.alt}
-                widths={[640, 960, 1200]}
-                sizes="(max-width: 1024px) 100vw, 1024px"
-                formats={["avif", "webp"]}
-                fallbackFormat="webp"
-                loading={idx === 0 ? "eager" : "lazy"}
-                fetchpriority={idx === 0 ? "high" : undefined}
-                class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-              />
-            </div>
-          ))
-        }
+              <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span>
+                {isZh ? "点击画面，立即在浏览器里在线试玩" : "Click preview to launch interactive demo"}
+              </span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </div>
+        </a>
+
+        {/* 展示台下方双栏引导提示条 */}
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--fg-muted)]">
+          <span class="inline-flex items-center gap-2">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            <span>
+              {
+                isZh
+                  ? "点击上方不同世界标签，整页与启动器画面会同步变换主色；点击画面可直接在线试玩"
+                  : "Switch world tabs above to shift the page glow together, or click the preview to try the live demo"
+              }
+            </span>
+          </span>
+          <a
+            href={demoHref}
+            class="lumi-btn-line hidden items-center gap-2 px-4 py-1.5 text-xs font-semibold no-underline md:inline-flex"
+          >
+            <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            <span>{isZh ? "想亲手点一遍？进入浏览器实时试玩 →" : "Click around yourself → Launch Live Demo"}</span>
+          </a>
+        </div>
       </div>
 
       {/* 首屏 4 项玩家亮点卡（3.4 白瓷/黑曜石卡片） */}

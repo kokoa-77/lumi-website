@@ -1,4 +1,5 @@
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = window.matchMedia("(pointer: fine)").matches;
 
 type OsKey = "windows" | "macos" | "linux";
 
@@ -437,4 +438,32 @@ for (const trigger of document.querySelectorAll<HTMLElement>("[data-acc-trigger]
     item.setAttribute("data-open", next ? "true" : "false");
     trigger.setAttribute("aria-expanded", next ? "true" : "false");
   });
+}
+
+// 15. 展示台 3D 微倾 + 玻璃追光反光 & 卡片光标微光引导
+const stage = document.getElementById("lumi-3d-stage");
+if (stage && !reduced && fine) {
+  stage.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const rxPct = (e.clientX - r.left) / r.width;
+    const ryPct = (e.clientY - r.top) / r.height;
+    stage.style.setProperty("--ry", `${((rxPct - 0.5) * 4.2).toFixed(2)}deg`);
+    stage.style.setProperty("--rx", `${(-(ryPct - 0.5) * 3.2).toFixed(2)}deg`);
+    stage.style.setProperty("--sx", `${(rxPct * 100).toFixed(1)}%`);
+    stage.style.setProperty("--sy", `${(ryPct * 100).toFixed(1)}%`);
+  });
+  stage.addEventListener("pointerleave", () => {
+    stage.style.setProperty("--ry", "0deg");
+    stage.style.setProperty("--rx", "0deg");
+  });
+}
+
+if (!reduced && fine) {
+  for (const card of document.querySelectorAll<HTMLElement>(".lumi-mat-card[data-lift]")) {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+      card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+    });
+  }
 }
