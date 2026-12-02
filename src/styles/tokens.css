@@ -1,5 +1,5 @@
 /*
- * Lumi 设计令牌（3.4，唯一来源）。从底到顶四层，上层只引用下层：
+ * Lumi 设计令牌唯一来源。从底到顶四层，上层只引用下层：
  *   1. 基础层（:root）：字体、圆角、层级、动效时长与弹簧、图标尺寸、控件高度、按下缩放、
  *      主色的色相 / 亮度 / 彩度、昼夜底色色相。和主题无关。
  *   2. 语义层（[data-theme] 两块）：表面层级、文字、边线与高光、状态色、阴影、首页与氛围、插画与导出配色。
@@ -111,8 +111,13 @@
   --motion-toggle: 180ms;
   --motion-enter: 260ms;
   --motion-page: 340ms;
-  /* 按下：宿主元素统一缩到 0.97（CSS scale 过渡 100 毫秒），不在图标上另压 */
+  /*
+   * 按下：只由宿主元素上的 lumi-press / lumi-press-wide 负责（CSS scale 跟着元素自己的过渡走，100 毫秒），
+   * 不在图标上另压。两档：按钮、芯片、开关这类控件 0.97；整行和大卡片 0.985（0.97 在 600px 宽的行上
+   * 边缘会往里缩 9px，看起来像塌下去）
+   */
   --press-scale: 0.97;
+  --press-scale-wide: 0.985;
 
   /* 图标四档：12 只给角标，16 行内 / 列表 / 菜单，20 侧栏 / 标题栏 / 工具栏 / 按钮主图标，24 大入口 / 空状态 */
   --icon-badge: 12px;
@@ -156,14 +161,28 @@
   --light-dawn: oklch(0.84 0.09 350);
 }
 
-/* 画面效果「流畅」（低配电脑）：过渡缩到 120 毫秒 */
+/* 画面效果「流畅」（低配电脑）：过渡缩到 120 毫秒，按下不缩放（位移缩放关掉，只留淡入淡出） */
 :root[data-fx="lite"] {
   --motion-toggle: 120ms;
   --motion-enter: 120ms;
   --motion-page: 120ms;
+  --press-scale: 1;
+  --press-scale-wide: 1;
 }
 
-/* 主色的五个数注册成可过渡的属性：精美模式下换主色时整套界面 340 毫秒平滑换色（招牌 2） */
+/* 减少动效（应用设置或系统设置）：按下也不缩放 */
+:root[data-reduce-motion="true"] {
+  --press-scale: 1;
+  --press-scale-wide: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --press-scale-wide: 1;
+  }
+}
+
+/* 注册主色相关自定义属性，使主题主色切换可平滑过渡 */
 @property --accent-h {
   syntax: "<number>";
   inherits: true;
@@ -298,7 +317,7 @@
   --report-muted: #5e6879;
 
   /*
-   * 材质层 · 白瓷（3.4）：更通透的亮白半透 + 冷灰发丝边（上沿是白的「受光边」、下沿略深）+ 柔和冷调投影。
+   * 材质层 · 白瓷（浅色）：高通透亮白半透 + 冷灰发丝边 + 柔和冷调投影。
    * 悬停时由材质类自己把变量换成 *-hover，组件里不写底色和阴影。
    */
   --mat-float-bg: oklch(99% 0.003 var(--day-h) / 0.97);
@@ -345,7 +364,7 @@
   --mat-well-edge-top: oklch(30% 0.024 var(--day-h) / 0.16);
   --mat-well-edge-bottom: oklch(100% 0 0 / 0.9);
   --mat-well-shadow: inset 0 1px 2px oklch(26% 0.03 var(--day-h) / 0.1);
-  /* 按钮质感（3.4）：实心类釉面 = 顶部 1px 高光 + 极淡上亮下暗渐变 + 着色投影（主色投影在主色派生块） */
+  /* 按钮质感：实心按钮采用顶部高光、微渐变与着色投影 */
   --btn-solid-ridge: oklch(100% 0 0 / 0.42);
   --btn-solid-floor: oklch(0% 0 0 / 0.12);
   --btn-solid-gloss: oklch(100% 0 0 / 0.16);
@@ -392,10 +411,11 @@
 }
 
 /*
- * 浅色主题里首页铺着世界截图（亮图、暗图都一样，3.4）：字后面是一小团局部暗纱 + 浅色字，
- * 不再给亮图盖一层白雾（白雾会把整张图洗灰）。只在首页舞台挂；截图上的白瓷胶囊里照旧是正文颜色（下面那条）。
+ * 浅色主题配暗的截图（首页舞台局部去雾）：字后面是一小团局部暗纱 + 浅色字，暗图上白光会发脏。
+ * 浅色配亮图不走这里：默认的白瓷纱（--hero-scrim 是亮白）+ 正文颜色的字，纱只在左下角和两条窄边（lumi-hero-scrim），
+ * 不会回到整片白雾；这样首页一眼分得出浅色和深色。只在首页舞台挂；截图上的白瓷胶囊里照旧是正文颜色（下面那条）。
  */
-[data-theme="light"] [data-hero-tone] {
+[data-theme="light"] [data-hero-tone="dark-photo"] {
   --hero-scrim: oklch(14% 0.022 var(--night-h));
   --on-hero: oklch(96.5% 0.006 var(--night-h));
   --on-hero-muted: oklch(82% 0.012 var(--night-h));
@@ -417,6 +437,11 @@
 [data-theme] [data-hero-tone="bright-photo"] {
   --hero-scrim-text: 78%;
   --hero-scrim-edge: 40%;
+}
+/* 浅色配亮图是白瓷微光托深色字：亮图上深色字本来就看得清，纱轻一点，画面不发灰 */
+[data-theme="light"] [data-hero-tone="bright-photo"] {
+  --hero-scrim-text: 62%;
+  --hero-scrim-edge: 30%;
 }
 
 /* 侧栏、标题栏右上那一块截图太亮或太花（lib/cover.ts 的 HeroChrome）：那一小块的暗角压重一点，不加底 */
@@ -500,7 +525,7 @@
   --report-muted: #98a2b3;
 
   /*
-   * 材质层 · 黑曜石（3.4，以首页「资讯与灵感」胶囊为母本）：近黑、低彩度的半透玻璃（亮度 13–15%），
+   * 材质层 · 黑曜石（深色）：近黑低彩度半透玻璃，保持对比度与层次感。
    * 1px 发丝边上亮（白 0.16–0.2）下暗（黑 0.3），顶部 1px 高光 + 极淡斜向光泽，深投影；
    * 卡片不再用石板蓝填充，只比面板亮 2%，靠亮边和光泽分层；凹槽是更深的井，上沿压暗、下沿受光。
    */
@@ -540,7 +565,7 @@
   --mat-well-edge-top: oklch(0% 0 0 / 0.45);
   --mat-well-edge-bottom: oklch(100% 0 0 / 0.08);
   --mat-well-shadow: inset 0 2px 4px oklch(0% 0 0 / 0.5);
-  /* 按钮质感（3.4）：实心类釉面，深色下高光收一点、底边压得更深 */
+  /* 深色模式按钮质感：收紧顶部高光并加深底边层次 */
   --btn-solid-ridge: oklch(100% 0 0 / 0.3);
   --btn-solid-floor: oklch(0% 0 0 / 0.22);
   --btn-solid-gloss: oklch(100% 0 0 / 0.12);

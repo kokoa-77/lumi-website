@@ -1,7 +1,7 @@
 ---
 import { getDict } from "../data/i18n";
 import type { Locale } from "../data/site";
-import { getReleases, localizedPath, primaryDownloadHref } from "../data/site";
+import { localizedPath } from "../data/site";
 
 interface Props {
   locale: Locale;
@@ -17,10 +17,6 @@ const zhHref = localizedPath("zh", routePath);
 const homeHref = localizedPath(locale, "/");
 const demoHref = localizedPath(locale, "/demo");
 const changelogHref = localizedPath(locale, "/changelog");
-
-const { latest } = getReleases();
-const directInstallerHref = primaryDownloadHref(latest.installer, latest.htmlUrl);
-const installerName = latest.installer?.name || "LumiLauncher_0.7.0_x64-setup.exe";
 
 const isHome = routePath === "/";
 const featuresHref = isHome ? "#features" : `${homeHref}#features`;
@@ -41,7 +37,7 @@ const navLinks = [
     <div
       id="lumi-zh-banner"
       hidden
-      class="relative z-[60] border-b border-[var(--line)] bg-[var(--surface-2)] text-xs text-[var(--fg)]"
+      class="relative z-[60] border-b border-[var(--line-hairline)] bg-[var(--surface-2)] text-xs text-[var(--fg)]"
     >
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
         <div class="flex flex-wrap items-center gap-2.5">
@@ -49,7 +45,7 @@ const navLinks = [
           <a
             href={zhHref}
             data-lang-switch="zh"
-            class="lumi-pill inline-flex items-center bg-[var(--accent)] px-3 py-0.5 text-xs font-semibold text-[var(--on-accent)] no-underline hover:bg-[var(--accent-hover)]"
+            class="lumi-btn-solid inline-flex items-center px-3 py-0.5 text-xs font-semibold no-underline"
           >
             {t.nav.zhBannerAction}
           </a>
@@ -72,7 +68,7 @@ const navLinks = [
   data-condensed="false"
   class="sticky top-3 z-50 mx-auto w-full max-w-5xl px-3 sm:px-5"
 >
-  <div class="lumi-floating-nav flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-4">
+  <div class="lumi-floating-nav lumi-mat-float flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-4">
     <a
       href={homeHref}
       class="group inline-flex shrink-0 items-center gap-2.5 pl-1 text-[var(--fg)] no-underline"
@@ -96,7 +92,7 @@ const navLinks = [
             class:list={[
               "lumi-pill px-3.5 py-1.5 text-[13px] font-medium no-underline",
               item.active
-                ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
                 : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
             ]}
           >
@@ -153,39 +149,26 @@ const navLinks = [
         </svg>
       </button>
 
-      {
-        latest.kind === "prereview" ? (
-          <a
-            href={downloadAnchorHref}
-            class="lumi-pill hidden h-8.5 items-center gap-1.5 bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--on-accent)] no-underline hover:bg-[var(--accent-hover)] md:inline-flex"
-          >
-            <span>{isZh ? "预审下载" : "Pre-review"}</span>
-          </a>
-        ) : (
-          <a
-            href={directInstallerHref}
-            download={installerName}
-            data-direct-download={installerName}
-            class="lumi-pill hidden h-8.5 items-center gap-1.5 bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--on-accent)] no-underline hover:bg-[var(--accent-hover)] md:inline-flex"
-          >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>{isZh ? "立即下载" : "Download"}</span>
-          </a>
-        )
-      }
       <a
         href={downloadAnchorHref}
-        class="lumi-pill inline-flex h-8.5 items-center gap-1 bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--on-accent)] no-underline hover:bg-[var(--accent-hover)] md:hidden"
+        class="lumi-btn-solid hidden h-8.5 items-center gap-1.5 px-3.5 text-xs font-semibold no-underline md:inline-flex"
       >
-        <span>{isZh ? "电脑下载" : "PC Build"}</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{isZh ? "立即下载" : "Download"}</span>
+      </a>
+      <a
+        href={downloadAnchorHref}
+        class="lumi-btn-solid inline-flex h-8.5 items-center gap-1 px-3 text-xs font-semibold no-underline md:hidden"
+      >
+        <span>{isZh ? "下载" : "Get App"}</span>
       </a>
       <button
         type="button"
@@ -214,7 +197,7 @@ const navLinks = [
         navLinks.map((item) => (
           <a
             href={item.href}
-            class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+            class="flex items-center justify-between rounded-[var(--r-row)] px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
           >
             <span>{item.label}</span>
             <span class="text-[var(--fg-muted)]">→</span>
@@ -223,14 +206,14 @@ const navLinks = [
       }
       <a
         href={localizedPath(locale, "/press")}
-        class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+        class="flex items-center justify-between rounded-[var(--r-row)] px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
       >
         <span>{isZh ? "媒体包与品牌资产" : "Press Kit & Assets"}</span>
         <span class="text-[var(--fg-muted)]">→</span>
       </a>
       <a
         href={localizedPath(locale, "/privacy")}
-        class="flex items-center justify-between rounded-xl px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+        class="flex items-center justify-between rounded-[var(--r-row)] px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
       >
         <span>{t.nav.privacy}</span>
         <span class="text-[var(--fg-muted)]">→</span>
@@ -238,10 +221,10 @@ const navLinks = [
     </div>
   </div>
 
-  {/* 手机端导航胶囊 */}
+  {/* 手机端导航条 */}
   <nav
     aria-label="Mobile"
-    class="lumi-floating-nav lumi-no-scrollbar mt-2 flex items-center justify-between gap-1 overflow-x-auto rounded-full px-2 py-1 text-xs font-medium md:hidden"
+    class="lumi-mat-card lumi-no-scrollbar mt-2 flex items-center justify-between gap-1 overflow-x-auto rounded-full px-2 py-1 text-xs font-medium md:hidden"
   >
     {
       navLinks.map((item) => (
@@ -250,7 +233,7 @@ const navLinks = [
           class:list={[
             "lumi-pill shrink-0 px-3 py-1 no-underline",
             item.active
-              ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+              ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
               : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
           ]}
         >
@@ -261,32 +244,41 @@ const navLinks = [
   </nav>
 </header>
 
-{/* 开始下载时的提示 */}
+{/* 开始下载时的提示（按平台显示对应提示） */}
 <div
   id="lumi-download-toast"
   hidden
   role="status"
   aria-live="polite"
-  class="lumi-glass fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl p-4 text-xs shadow-xl"
+  data-tip-win={isZh
+    ? "首次打开如遇 SmartScreen 提醒，点「更多信息 → 仍要运行」即可。"
+    : "If SmartScreen prompts on first run, click More info → Run anyway."}
+  data-tip-mac={isZh
+    ? "拖入「应用程序」后若系统拦截，在终端运行：xattr -cr /Applications/Lumi.app"
+    : "After dragging into Applications, run in Terminal if blocked: xattr -cr /Applications/Lumi.app"}
+  data-tip-linux={isZh
+    ? "AppImage 下载后赋予执行权限即可直接双击或运行：chmod +x Lumi*.AppImage"
+    : "Make AppImage executable and run: chmod +x Lumi*.AppImage"}
+  class="lumi-mat-panel fixed bottom-5 right-5 z-50 max-w-sm p-4 text-xs"
 >
   <div class="flex items-start justify-between gap-3">
     <div class="space-y-1">
       <p class="font-bold text-[var(--fg)]">
-        {isZh ? "已开始下载 Lumi 安装程序" : "Downloading Lumi Installer"}
+        {isZh ? "已开始下载 Lumi 安装包" : "Downloading Lumi Launcher"}
       </p>
-      <p class="leading-relaxed text-[var(--fg-muted)]">
+      <p id="lumi-download-toast-body" class="leading-relaxed text-[var(--fg-muted)]">
         {
           isZh
-            ? "首次打开如遇 SmartScreen 提醒，点「更多信息 → 仍要运行」即可。"
-            : "If SmartScreen prompts on first run, click More info → Run anyway."
+            ? "下载完成后可在下方下载区查看安装指引与 SHA-256 指纹校验。"
+            : "Check the Download section below for install tips and SHA-256 checksums."
         }
       </p>
       <a
         href={downloadAnchorHref}
         data-toast-close
-        class="inline-block pt-1 font-semibold text-[var(--accent)] no-underline hover:underline"
+        class="inline-block pt-1 font-semibold text-[var(--accent-text)] no-underline hover:underline"
       >
-        {isZh ? "查看 SmartScreen 两步安装指引 →" : "SmartScreen 2-step guide →"}
+        {isZh ? "查看安装说明与校验 →" : "Install guide & checksums →"}
       </a>
     </div>
     <button
@@ -383,17 +375,28 @@ const navLinks = [
     }
 
     const toast = document.getElementById("lumi-download-toast");
+    const toastBody = document.getElementById("lumi-download-toast-body");
     let toastTimer = null;
     if (toast) {
-      for (const el of document.querySelectorAll("[data-direct-download]")) {
-        el.addEventListener("click", () => {
-          toast.hidden = false;
-          if (toastTimer) clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toast.hidden = true;
-          }, 9000);
-        });
-      }
+      document.addEventListener("click", (e) => {
+        const target = e.target instanceof Element ? e.target.closest("[data-direct-download]") : null;
+        if (!target) return;
+        const fname = (target.getAttribute("data-direct-download") || "").toLowerCase();
+        if (toastBody) {
+          if (fname.endsWith(".dmg")) {
+            toastBody.textContent = toast.dataset.tipMac || toastBody.textContent;
+          } else if (fname.endsWith(".appimage") || fname.endsWith(".deb") || fname.endsWith(".rpm")) {
+            toastBody.textContent = toast.dataset.tipLinux || toastBody.textContent;
+          } else {
+            toastBody.textContent = toast.dataset.tipWin || toastBody.textContent;
+          }
+        }
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.hidden = true;
+        }, 9000);
+      });
       for (const btn of toast.querySelectorAll("[data-toast-close]")) {
         btn.addEventListener("click", () => {
           toast.hidden = true;

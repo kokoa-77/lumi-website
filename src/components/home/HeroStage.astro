@@ -15,372 +15,281 @@ const {
   h,
   latest,
   kindLabel,
-  heroNote,
+  osDownloadMap,
   demoHref,
   changelogHref,
-  installerHref,
-  installerName,
-  installerSize,
   showcaseMedia,
   heroStats,
-  motes,
 } = data;
+
+const heroLines = h.heroHeadline.split("\n");
+const osDownloadsJson = JSON.stringify(osDownloadMap);
 ---
 
-<section class="lumi-sky -mt-[68px] overflow-x-clip pb-16 pt-28 sm:pb-24 sm:pt-32">
-  <div class="lumi-aurora-orb lumi-aurora-a" aria-hidden="true"></div>
-  <div class="lumi-aurora-orb lumi-aurora-b" aria-hidden="true"></div>
-  <div class="lumi-dot-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    {
-      motes.map((m) => (
-        <span
-          class="lumi-mote"
-          style={`top:${m.top};left:${m.left};width:${m.size}px;height:${m.size}px;--dur:${m.dur};--delay:${m.delay};--dx:${m.dx};--dy:${m.dy};`}
-        />
-      ))
-    }
-  </div>
-
-  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="mx-auto max-w-3xl text-center">
-      {/* 状态胶囊 */}
-      <div class="inline-flex flex-wrap items-center justify-center gap-2">
-        <span
-          class="lumi-glass lumi-pill inline-flex items-center gap-2 px-3.5 py-1 text-xs font-medium text-[var(--fg-muted)]"
-        >
-          <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
-          {h.heroBadge}
-        </span>
-        <a
-          href={changelogHref}
-          class="lumi-glass lumi-pill lumi-tabular inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-[var(--accent-text)] no-underline hover:opacity-90"
-        >
-          {latest.tag} · {kindLabel} ↗
-        </a>
-      </div>
-
-      {/* 主标题 */}
-      <h1
-        class="mt-7 text-balance text-4xl font-black tracking-[-0.035em] text-[var(--fg)] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]"
+<section class="relative overflow-x-clip pb-16 pt-12 sm:pb-24 sm:pt-18">
+  <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+    {/* 顶部双微章（桌面端 3.4 卡片质感） */}
+    <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+      <span
+        class="lumi-mat-card lumi-pill inline-flex items-center gap-2 px-3.5 py-1.5 font-medium text-[var(--fg)]"
       >
-        {
-          isZh ? (
-            <>
-              点亮你的世界
-              <br />
-              <span class="lumi-gradient-word">打开就有游戏可以点</span>
-            </>
-          ) : (
-            <>
-              Open the launcher.
-              <br />
-              <span class="lumi-gradient-word">Jump straight into your world.</span>
-            </>
-          )
-        }
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        {h.heroBadge}
+      </span>
+      <a
+        href={changelogHref}
+        class="lumi-mat-card lumi-pill lumi-tabular inline-flex items-center gap-1.5 px-3.5 py-1.5 font-semibold text-[var(--accent-text)] no-underline"
+        data-lift
+      >
+        <span>{latest.tag}</span>
+        <span class="text-[var(--fg-muted)]">·</span>
+        <span>{kindLabel}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    {/* 克制凝练的主标题（对齐 3.4 排版，无花哨渐变字） */}
+    <div class="mx-auto mt-7 max-w-4xl text-center">
+      <h1
+        class="lumi-balance text-[2.35rem] leading-[1.08] font-black tracking-[-0.035em] text-[var(--fg)] sm:text-[3.5rem] lg:text-[4.25rem]"
+      >
+        <span class="block">{heroLines[0]}</span>
+        {heroLines[1] && <span class="mt-1 block text-[var(--accent-text)]">{heroLines[1]}</span>}
       </h1>
 
       <p
-        class="mx-auto mt-6 max-w-2xl text-balance text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg"
+        class="lumi-balance mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[var(--fg-muted)] sm:text-[17px]"
       >
         {h.heroSubtitle}
       </p>
 
-      {/* 桌面端主按钮 */}
-      <div class="mt-9 hidden flex-wrap items-center justify-center gap-3.5 md:flex">
-        {
-          latest.kind === "prereview" ? (
-            <>
-              <a
-                href={demoHref}
-                class="lumi-cta inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold no-underline sm:px-8 sm:py-4 sm:text-base"
-              >
-                <span class="relative flex h-2.5 w-2.5">
-                  <span
-                    class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--on-accent)] opacity-65"
-                  />
-                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--on-accent)]" />
-                </span>
-                <span>{isZh ? "在浏览器里试玩" : "Try Live in Browser"}</span>
-              </a>
+      {/* 电脑端主按钮组：客户端按访客系统自动匹配对应平台安装包 */}
+      <div class="mt-8 hidden flex-wrap items-center justify-center gap-3 md:flex">
+        <a
+          id="lumi-hero-download-btn"
+          href="#download"
+          data-os-downloads={osDownloadsJson}
+          data-version={latest.tag}
+          data-label-default={isZh ? `立即下载 Lumi` : `Download Lumi`}
+          data-label-win={isZh ? `下载 Windows 版` : `Download for Windows`}
+          data-label-win-arm={isZh ? `下载 Windows (ARM64)` : `Download for Windows (ARM64)`}
+          data-label-mac={isZh ? `下载 macOS 通用版` : `Download for macOS`}
+          data-label-linux={isZh ? `下载 Linux AppImage` : `Download for Linux`}
+          data-label-linux-arm={isZh ? `下载 Linux (ARM64)` : `Download for Linux (ARM64)`}
+          class="lumi-btn-solid inline-flex h-12 items-center gap-2.5 px-7 text-[15px] font-bold no-underline"
+        >
+          <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span data-hero-dl-label>{isZh ? "立即下载 Lumi" : "Download Lumi"}</span>
+          <span
+            data-hero-dl-meta
+            class="lumi-tabular text-xs font-medium opacity-85"
+          >
+            {latest.tag}
+          </span>
+        </a>
 
-              <a
-                href={isZh ? LINKS.qqGroup : LINKS.discord}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="lumi-glass lumi-pill inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)] sm:py-4 sm:text-base"
-              >
-                <span class="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                <span>{isZh ? "加入内测 QQ 群" : "Join Beta Discord"} ↗</span>
-              </a>
-            </>
-          ) : (
-            <>
-              <a
-                href={installerHref}
-                download={installerName}
-                data-direct-download={installerName}
-                class="lumi-cta lumi-tabular inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-semibold no-underline sm:px-8 sm:py-4 sm:text-base"
-              >
-                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"
-                    stroke="currentColor"
-                    stroke-width="2.1"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-                <span class="flex flex-wrap items-center justify-center gap-x-2">
-                  <span>{isZh ? "立即下载 Windows 版" : "Download for Windows"}</span>
-                  {
-                    installerSize && (
-                      <span class="text-xs font-medium sm:text-sm">
-                        {latest.tag} · {installerSize}
-                      </span>
-                    )
-                  }
-                </span>
-              </a>
-
-              <a
-                href={demoHref}
-                class="lumi-glass lumi-pill inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)] sm:py-4 sm:text-base"
-              >
-                <span class="relative flex h-2.5 w-2.5">
-                  <span
-                    class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-65"
-                  />
-                  <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent)]" />
-                </span>
-                <span>{isZh ? "在浏览器里试玩" : "Try Live in Browser"}</span>
-              </a>
-            </>
-          )
-        }
+        <a
+          href={demoHref}
+          class="lumi-btn-line inline-flex h-12 items-center gap-2 px-6 text-[15px] font-semibold no-underline"
+        >
+          <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>{isZh ? "在浏览器里试玩" : "Try Live UI Demo"}</span>
+        </a>
       </div>
 
-      {/* 手机端主按钮 */}
-      <div class="mt-8 flex flex-col items-center justify-center gap-3 md:hidden">
+      {/* 手机端按钮组 */}
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3 md:hidden">
         <button
           type="button"
           id="lumi-mobile-copy-link"
-          data-copied-label={isZh ? "已复制网址，发到电脑打开吧" : "Link copied — open on your PC"}
-          class="lumi-cta inline-flex w-full max-w-xs cursor-pointer items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold"
+          data-copied-label={isZh ? "已复制链接，去电脑打开" : "Link copied for desktop"}
+          class="lumi-btn-solid inline-flex h-12 cursor-pointer items-center gap-2 px-6 text-sm font-bold"
         >
-          <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="2" />
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2.2" stroke="currentColor" stroke-width="2" />
             <path
-              d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"
+              d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
             />
           </svg>
-          <span>{isZh ? "复制链接，到电脑上打开" : "Copy link to open on PC"}</span>
+          <span>{isZh ? "复制官网链接到电脑下载" : "Copy Link for Desktop"}</span>
         </button>
 
-        <div
-          id="lumi-mobile-copy-fallback"
-          hidden
-          class="w-full max-w-xs rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-3 text-left text-xs shadow-sm"
-        >
-          <p class="font-semibold text-[var(--fg)]">
-            {isZh ? "自动复制受限，请长按下方网址复制：" : "Clipboard unavailable — press & hold to copy:"}
-          </p>
-          <input
-            id="lumi-mobile-copy-input"
-            type="text"
-            readonly
-            aria-label={isZh ? "官网链接" : "Website URL"}
-            class="mt-1.5 w-full rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-1.5 font-mono text-[11px] text-[var(--fg)] select-all"
-          />
-        </div>
-
         <a
-          href={isZh ? LINKS.qqGroup : LINKS.discord}
+          href={isZh ? LINKS.qqGroup : LINKS.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="lumi-glass lumi-pill inline-flex w-full max-w-xs items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)]"
+          class="lumi-btn-line inline-flex h-12 items-center gap-1.5 px-5 text-sm font-semibold no-underline"
         >
-          <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
-          <span>{isZh ? "加入官方 QQ 群" : "Join Discord Community"} ↗</span>
+          <span>{isZh ? "加入官方 QQ 群" : "View on GitHub"}</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
 
+      {/* 手机端剪贴板降级输入框 */}
       <div
-        class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[var(--fg-muted)]"
+        id="lumi-mobile-copy-fallback"
+        hidden
+        class="lumi-mat-card mx-auto mt-3 max-w-xs p-3 text-left text-xs md:hidden"
       >
-        <span>{heroNote}</span>
-        {
-          latest.kind === "prereview" && (
-            <a
-              href={installerHref}
-              download={installerName}
-              data-direct-download={installerName}
-              class="hidden font-semibold text-[var(--accent-text)] no-underline hover:underline md:inline"
-            >
-              {isZh
-                ? `下载预审安装版 (${latest.tag} · ${installerSize})`
-                : `Download pre-review (${latest.tag} · ${installerSize})`}
-            </a>
-          )
-        }
+        <p class="font-semibold text-[var(--fg)]">
+          {isZh ? "自动复制受限，请长按下方网址复制：" : "Clipboard unavailable — press & hold to copy:"}
+        </p>
+        <input
+          id="lumi-mobile-copy-input"
+          type="text"
+          readonly
+          aria-label={isZh ? "Lumi 官网地址" : "Lumi website URL"}
+          class="lumi-mat-well mt-1.5 w-full px-3 py-1.5 font-mono text-[11px] text-[var(--fg)] select-all"
+        />
+      </div>
+
+      {/* 极简三端入口（去掉过时的白名单与仅 Windows 说明） */}
+      <div class="mt-4 hidden items-center justify-center gap-2 text-xs text-[var(--fg-muted)] md:flex">
+        <span>{isZh ? "支持" : "Available for"}</span>
+        <a
+          href="#download"
+          data-jump-os="windows"
+          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
+        >
+          Windows
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="#download"
+          data-jump-os="macos"
+          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
+        >
+          macOS
+        </a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="#download"
+          data-jump-os="linux"
+          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
+        >
+          Linux
+        </a>
+        <span aria-hidden="true">·</span>
         <a
           href="#download"
           class="font-semibold text-[var(--accent-text)] no-underline hover:underline"
         >
-          {isZh ? "macOS · Linux · 便携版与安装说明 ↓" : "macOS · Linux · Portable & install guide ↓"}
+          {isZh ? "全部安装包与说明 ↓" : "All builds & guides ↓"}
         </a>
       </div>
     </div>
 
-    {/* 界面展示台：跟随浅色 / 深色与微光强调色联动切换 */}
-    <div id="preview" class="mt-14 sm:mt-16">
-      <div class="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
+    {/* 实机展示台：桌面端 3.4 凹井分段控制器 + 3:2 精准比例窗口 */}
+    <div class="relative mx-auto mt-10 max-w-5xl sm:mt-13">
+      <div
+        class="lumi-hero-ambient absolute -inset-x-10 -inset-y-8 -z-10"
+        aria-hidden="true"
+      >
+      </div>
+
+      {/* 场景切换分段栏 */}
+      <div class="mb-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div
           role="tablist"
           aria-label={h.previewTitle}
-          class="lumi-glass inline-flex shrink-0 flex-wrap items-center justify-center gap-1 rounded-full p-1.5"
+          class="lumi-seg-well max-w-full overflow-x-auto lumi-no-scrollbar"
         >
           {
-            h.showcases.map((scene, idx) => (
+            h.showcases.map((sc, idx) => (
               <button
                 type="button"
                 role="tab"
-                data-showcase-tab={scene.id}
-                data-caption={scene.caption}
-                data-caption-dark={scene.captionDark ?? scene.caption}
-                data-hue={scene.hue}
-                data-light-l={scene.lightL}
-                data-light-c={scene.lightC}
-                data-dark-l={scene.darkL}
-                data-dark-c={scene.darkC}
+                data-showcase-tab={sc.id}
+                data-hue={sc.hue}
+                data-light-l={sc.lightL}
+                data-light-c={sc.lightC}
+                data-dark-l={sc.darkL}
+                data-dark-c={sc.darkC}
+                data-caption={sc.caption}
+                data-caption-dark={sc.captionDark || sc.caption}
                 aria-selected={idx === 0 ? "true" : "false"}
-                class:list={[
-                  "lumi-pill inline-flex cursor-pointer items-center gap-2 px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:text-sm",
-                  idx === 0
-                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
-                    : "text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]",
-                ]}
+                class="lumi-seg-item inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold"
               >
-                <span
-                  class="lumi-tab-dot h-2.5 w-2.5 rounded-full ring-1 ring-white/50"
-                  style={`--dot-hue: ${scene.hue}`}
-                  aria-hidden="true"
-                />
-                <span class="[html[data-theme='dark']_&]:hidden">{scene.label}</span>
+                <span class="[html[data-theme='dark']_&]:hidden">{sc.label}</span>
                 <span class="hidden [html[data-theme='dark']_&]:inline">
-                  {scene.labelDark ?? scene.label}
+                  {sc.labelDark || sc.label}
                 </span>
               </button>
             ))
           }
         </div>
 
-        <p id="lumi-showcase-caption" class="text-center text-xs text-[var(--fg-muted)] sm:text-right sm:text-sm">
+        <p
+          id="lumi-showcase-caption"
+          class="max-w-md text-center text-xs leading-relaxed text-[var(--fg-muted)] sm:text-right"
+        >
           {h.showcases[0].caption}
         </p>
       </div>
 
-      <div class="lumi-stage-perspective relative">
-        <div
-          class="lumi-stage-glow pointer-events-none absolute -inset-8 -z-10 rounded-[36px]"
-          aria-hidden="true"
-        >
-        </div>
-
-        <div id="lumi-3d-stage" class="lumi-3d-stage relative">
-          <div class="lumi-stage-sheen" aria-hidden="true"></div>
-          <div class="relative aspect-[3/2] w-full bg-[var(--surface-2)]">
-            {
-              showcaseMedia.map((media, idx) => (
-                <div
-                  data-showcase-panel={media.id}
-                  class:list={[
-                    "absolute inset-0 transition-opacity duration-300",
-                    idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
-                  ]}
-                >
-                  <Picture
-                    src={media.lightImg}
-                    alt={media.alt}
-                    widths={[640, 1024, 1440, 1920, 2560]}
-                    sizes="(max-width: 768px) 100vw, 1152px"
-                    formats={["avif", "webp"]}
-                    fallbackFormat="webp"
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    fetchpriority={idx === 0 ? "high" : "auto"}
-                    class:list={[
-                      "h-full w-full object-cover",
-                      media.darkImg !== media.lightImg && "[html[data-theme='dark']_&]:hidden",
-                    ]}
-                  />
-                  {media.darkImg !== media.lightImg && (
-                    <Picture
-                      src={media.darkImg}
-                      alt={`${media.alt} (Dark)`}
-                      widths={[640, 1024, 1440, 1920, 2560]}
-                      sizes="(max-width: 768px) 100vw, 1152px"
-                      formats={["avif", "webp"]}
-                      fallbackFormat="webp"
-                      loading="lazy"
-                      class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-                    />
-                  )}
-                </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--fg-muted)]">
-          <span class="inline-flex items-center gap-2">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"></span>
-            <span class="[html[data-theme='dark']_&]:hidden">
-              {
-                isZh
-                  ? "点击上方「浅色微光首页 / 浅色实例库 / 本机跨实例同步 / 微光实验室 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
-                  : "Click the Light World Home / Library / Instance Sync / Lumi Lab / Night Glow tabs above to switch the page and screenshot colors together"
-              }
-            </span>
-            <span class="hidden [html[data-theme='dark']_&]:inline">
-              {
-                isZh
-                  ? "点击上方「深色世界首页 / 深色实例库 / 本机跨实例同步 / 微光实验室 / 暗夜落日模式」标签，页面和启动器截图会一起换颜色"
-                  : "Click the Dark World Home / Library / Instance Sync / Lumi Lab / Sunset Glow tabs above to switch the page and screenshot colors together"
-              }
-            </span>
-          </span>
-          <a
-            href={demoHref}
-            class="lumi-glass lumi-pill hidden items-center gap-2 px-4 py-1.5 text-xs font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface)] hover:text-[var(--accent-text)] md:inline-flex"
-          >
-            <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
-            {isZh ? "想亲手点一遍？进入浏览器实时试玩 →" : "Click around yourself → Launch Live Demo"}
-          </a>
-        </div>
-      </div>
-
-      {/* 四个数据条 */}
-      <div class="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-3.5 lg:grid-cols-4">
+      {/* 实机 3:2 窗口舞台 */}
+      <div class="lumi-stage-frame relative aspect-[3/2] w-full">
         {
-          heroStats.map((stat) => (
-            <div class="lumi-bento-card flex flex-col justify-between p-4 sm:p-5">
-              <p class="lumi-tabular text-xl font-black tracking-tight text-[var(--accent)] sm:text-3xl">
-                {stat.value}
-              </p>
-              <div class="mt-2 sm:mt-2.5">
-                <p class="text-xs font-bold text-[var(--fg)] sm:text-sm">{stat.label}</p>
-                <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)] sm:text-xs">
-                  {stat.sub}
-                </p>
-              </div>
+          showcaseMedia.map((item, idx) => (
+            <div
+              data-showcase-panel={item.id}
+              class:list={[
+                "absolute inset-0 transition-opacity duration-300",
+                idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
+              ]}
+            >
+              <Picture
+                src={item.lightImg}
+                alt={item.alt}
+                widths={[640, 960, 1200]}
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchpriority={idx === 0 ? "high" : undefined}
+                class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+              />
+              <Picture
+                src={item.darkImg}
+                alt={item.alt}
+                widths={[640, 960, 1200]}
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchpriority={idx === 0 ? "high" : undefined}
+                class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+              />
             </div>
           ))
         }
       </div>
+
+      {/* 首屏 4 项玩家亮点卡（3.4 白瓷/黑曜石卡片） */}
+      <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {
+          heroStats.map((st) => (
+            <div class="lumi-mat-card px-4 py-3.5 text-left" data-lift>
+              <dt class="lumi-tabular text-base font-black tracking-tight text-[var(--fg)] sm:text-lg">
+                {st.value}
+              </dt>
+              <dd class="mt-0.5 text-xs font-semibold text-[var(--accent-text)]">{st.label}</dd>
+              <dd class="mt-0.5 text-[11px] leading-snug text-[var(--fg-muted)]">{st.sub}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 </section>

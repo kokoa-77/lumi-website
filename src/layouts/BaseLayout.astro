@@ -105,9 +105,9 @@ const ogImageUrl = `${siteOrigin}/og-card.png`;
             const r = document.documentElement.style;
             if (a.h) r.setProperty("--accent-h", String(a.h));
             if (a.ll) r.setProperty("--accent-l-light", String(a.ll));
-            if (a.cl) r.setProperty("--accent-c-light", String(a.cl));
-            if (a.ld) r.setProperty("--accent-l-dark", String(a.ld));
-            if (a.cd) r.setProperty("--accent-c-dark", String(a.cd));
+            if (a.lc) r.setProperty("--accent-c-light", String(a.lc));
+            if (a.dl) r.setProperty("--accent-l-dark", String(a.dl));
+            if (a.dc) r.setProperty("--accent-c-dark", String(a.dc));
           }
         } catch {
           // 读不到本地存储时保持默认的浅色主题

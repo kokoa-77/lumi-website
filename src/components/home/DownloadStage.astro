@@ -1,7 +1,7 @@
 ---
 import type { HomeData } from "../../data/homeData";
 import type { Locale, ReleaseBinary } from "../../data/site";
-import { formatBytes, formatDate, LINKS } from "../../data/site";
+import { formatBytes, formatDate, LINKS, primaryDownloadHref } from "../../data/site";
 
 interface Props {
   locale: Locale;
@@ -15,315 +15,316 @@ const {
   d,
   latest,
   kindLabel,
-  privacyHref,
   installerHref,
   portableHref,
-  installerUsesSite,
-  portableUsesSite,
   installerName,
   portableName,
   installerSize,
   portableSize,
   checksumsHref,
+  privacyHref,
 } = data;
 
-const p = latest.platforms;
-const otherDownloads: Array<{
-  group: string;
-  items: Array<{ label: string; bin: ReleaseBinary }>;
-}> = [
-  {
-    group: isZh
-      ? "macOS（Apple Silicon M1–M4 + Intel 通用版）"
-      : "macOS (Apple Silicon & Intel Universal)",
-    items: [p?.macosUniversal ? { label: "Universal .dmg", bin: p.macosUniversal } : null].filter(
-      (x): x is { label: string; bin: ReleaseBinary } => Boolean(x),
-    ),
-  },
-  {
-    group: "Linux x64",
-    items: [
-      p?.linuxX64AppImage ? { label: "AppImage", bin: p.linuxX64AppImage } : null,
-      p?.linuxX64Deb ? { label: "DEB (Ubuntu/Debian)", bin: p.linuxX64Deb } : null,
-      p?.linuxX64Rpm ? { label: "RPM (Fedora/openSUSE)", bin: p.linuxX64Rpm } : null,
-    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
-  },
-  {
-    group: "Linux ARM64",
-    items: [
-      p?.linuxArm64AppImage ? { label: "AppImage (ARM64)", bin: p.linuxArm64AppImage } : null,
-      p?.linuxArm64Deb ? { label: "DEB (ARM64)", bin: p.linuxArm64Deb } : null,
-      p?.linuxArm64Rpm ? { label: "RPM (ARM64)", bin: p.linuxArm64Rpm } : null,
-    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
-  },
-  {
-    group: "Windows ARM64",
-    items: [
-      p?.windowsArm64Installer
-        ? { label: isZh ? "安装版 (.exe)" : "Installer (.exe)", bin: p.windowsArm64Installer }
-        : null,
-      p?.windowsArm64Portable
-        ? { label: isZh ? "便携版 (.zip)" : "Portable (.zip)", bin: p.windowsArm64Portable }
-        : null,
-    ].filter((x): x is { label: string; bin: ReleaseBinary } => Boolean(x)),
-  },
-].filter((group) => group.items.length > 0);
+const platforms = latest.platforms;
+const winArmInst = platforms?.windowsArm64Installer || null;
+const winArmPort = platforms?.windowsArm64Portable || null;
+const macUniversal = platforms?.macosUniversal || null;
+const linuxX64App = platforms?.linuxX64AppImage || null;
+const linuxArmApp = platforms?.linuxArm64AppImage || null;
+const linuxX64Deb = platforms?.linuxX64Deb || null;
+const linuxArmDeb = platforms?.linuxArm64Deb || null;
+const linuxX64Rpm = platforms?.linuxX64Rpm || null;
+const linuxArmRpm = platforms?.linuxArm64Rpm || null;
+
+const binHref = (bin: ReleaseBinary | null) => primaryDownloadHref(bin, latest.htmlUrl);
+const macXattrCmd = "xattr -cr /Applications/Lumi.app";
+const winVerifyCmd = `Get-FileHash .\\${installerName} -Algorithm SHA256`;
+const macVerifyCmd = macUniversal
+  ? `shasum -a 256 ~/Downloads/${macUniversal.name}`
+  : `shasum -a 256 ~/Downloads/Lumi_${latest.version}_universal.dmg`;
+const linuxChmodCmd = linuxX64App
+  ? `chmod +x ./${linuxX64App.name} && ./${linuxX64App.name}`
+  : `chmod +x ./Lumi_*.AppImage && ./Lumi_*.AppImage`;
 ---
 
-<section id="download" class="lumi-reveal relative scroll-mt-24 py-20 sm:py-28">
-  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
-    <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
-      {isZh ? "下载选项" : "DOWNLOAD"}
-    </p>
-    <h2 class="mt-3 text-4xl font-black tracking-[-0.035em] text-[var(--fg)] sm:text-5xl">
-      {d.title}
-    </h2>
-    <p class="mt-3 text-sm text-[var(--fg-muted)] sm:text-base">{d.subtitle}</p>
-
-    {/* 发布渠道胶囊 */}
-    <div class="mt-7 flex flex-col items-center gap-2">
-      <div
-        class="lumi-glass lumi-pill lumi-tabular inline-flex items-center gap-2.5 px-5 py-2 text-xs font-semibold text-[var(--fg)] sm:text-sm"
-      >
-        <span>{latest.tag}</span>
-        <span class="opacity-30">|</span>
-        <span class="text-[var(--accent-text)]">{kindLabel}</span>
-        <span class="opacity-30">|</span>
-        <span class="font-normal text-[var(--fg-muted)]">{formatDate(latest.publishedAt, locale)}</span>
+<section
+  id="download"
+  class="lumi-reveal relative mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24"
+>
+  <div class="lumi-mat-panel p-6 sm:p-10 lg:p-12">
+    {/* 顶部标题与版本状态 */}
+    <div class="mx-auto max-w-2xl text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="lumi-tabular rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-1 font-bold text-[var(--accent-text)]">
+          {latest.tag} · {kindLabel}
+        </span>
+        <span class="text-[var(--fg-muted)]">
+          {d.publishedLabel} {formatDate(latest.publishedAt, locale)}
+        </span>
       </div>
-      {
-        latest.kind === "prereview" && (
-          <p class="mt-2 max-w-xl text-xs leading-relaxed text-[var(--warning)]">
-            {d.prereviewNoticeBody}
-          </p>
-        )
-      }
-    </div>
 
-    {/* 两列 */}
-    <div
-      class="mt-12 grid divide-y divide-[var(--line)] sm:grid-cols-2 sm:divide-x sm:divide-y-0"
-    >
-      {/* 安装版 */}
-      <div class="flex flex-col items-center px-6 py-8 sm:py-4">
-        <svg class="h-10 w-10 text-[var(--fg)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.7-1.3L21 3v8.5h-9.3V4.2ZM3 12.6h7.5v7.1L3 18.6v-6Zm8.7 0H21V21l-9.3-1.3v-7.1Z" />
-        </svg>
-        <h3 class="mt-4 text-2xl font-bold text-[var(--fg)]">{d.installerTitle}</h3>
-        <p class="lumi-tabular mt-1.5 text-xs text-[var(--fg-muted)]">
-          {installerName} · {installerSize}
-        </p>
+      <h2 class="lumi-balance mt-4 text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-5xl">
+        {isZh ? "选好你的系统，马上开玩" : "Pick your platform and start playing"}
+      </h2>
+      <p class="lumi-balance mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+        {d.subtitle}
+      </p>
 
-        <a
-          href={installerHref}
-          download={installerName}
-          data-direct-download={installerName}
-          class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-text)] no-underline transition-opacity hover:opacity-80 sm:text-base"
+      {/* 三端分页切换栏（桌面端 3.4 凹井分段控件） */}
+      <div class="mt-7 flex justify-center">
+        <div
+          role="tablist"
+          aria-label={isZh ? "选择操作系统" : "Choose operating system"}
+          class="lumi-seg-well"
         >
-          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          {isZh ? "下载安装程序（推荐）" : "Download Installer (Recommended)"}
-        </a>
-
-        <p class="mt-2 text-xs text-[var(--fg-muted)]">
-          {isZh ? "支持签名自动更新与 .mrpack 整合包关联" : "Signed auto-updates & .mrpack file association"}
-        </p>
-
-        {
-          latest.installer && installerUsesSite && (
-            <a
-              href={latest.installer.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-2 text-[11px] text-[var(--fg-muted)] underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--fg)]"
-            >
-              {d.btnFallbackGithub} ↗
-            </a>
-          )
-        }
-      </div>
-
-      {/* 便携版 */}
-      <div class="flex flex-col items-center px-6 py-8 sm:py-4">
-        <svg class="h-10 w-10 text-[var(--fg)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M4 7.5A2.5 2.5 0 0 1 6.5 5h4l2 2h5A2.5 2.5 0 0 1 20 9.5v7A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-          />
-          <path d="M12 10v5m0 0 2.5-2.5M12 15l-2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        <h3 class="mt-4 text-2xl font-bold text-[var(--fg)]">{d.portableTitle}</h3>
-        <p class="lumi-tabular mt-1.5 text-xs text-[var(--fg-muted)]">
-          {portableName} · {portableSize}
-        </p>
-
-        <a
-          href={portableHref}
-          download={portableName}
-          class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--accent-text)] no-underline transition-opacity hover:opacity-80 sm:text-base"
-        >
-          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          {isZh ? "下载便携压缩包" : "Download Portable .zip"}
-        </a>
-
-        <p class="mt-2 text-xs text-[var(--fg-muted)]">
-          {isZh ? "绿色免安装，数据独立存放在 LumiData/" : "Extract & run · stores data beside Lumi.exe"}
-        </p>
-
-        {
-          latest.portable && portableUsesSite && (
-            <a
-              href={latest.portable.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-2 text-[11px] text-[var(--fg-muted)] underline decoration-[var(--line)] underline-offset-4 hover:text-[var(--fg)]"
-            >
-              {d.btnFallbackGithub} ↗
-            </a>
-          )
-        }
-      </div>
-    </div>
-
-    {/* macOS / Linux / Windows ARM64 全平台下载 */}
-    {
-      otherDownloads.length > 0 && (
-        <div class="mx-auto mt-10 max-w-3xl rounded-2xl bg-[var(--surface)] p-5 text-left shadow-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-[var(--fg)]">
-              {isZh ? "macOS · Linux · Windows ARM64 全平台下载" : "macOS · Linux · Windows ARM64 Downloads"}
-            </h3>
-            <span class="text-[11px] text-[var(--fg-muted)]">
-              {isZh ? "均附 SHA-256 校验与 SLSA 官方构建出处证明" : "All verified with SHA-256 & SLSA provenance"}
-            </span>
-          </div>
-          <div class="mt-4 grid gap-3 sm:grid-cols-2">
-            {otherDownloads.map((group) => (
-              <div class="rounded-xl border border-[var(--line)] px-4 py-3">
-                <div class="text-xs font-semibold text-[var(--fg)]">{group.group}</div>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {group.items.map(({ label, bin }) => (
-                    <a
-                      href={bin.sitePath || bin.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1 text-xs font-medium text-[var(--accent-text)] no-underline transition-opacity hover:opacity-80"
-                    >
-                      <span>{label}</span>
-                      <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{formatBytes(bin.size)}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p class="mt-3 text-[11px] leading-relaxed text-[var(--fg-muted)]">
-            {isZh
-              ? "macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统拦截，可在终端运行：xattr -cr /Applications/Lumi.app"
-              : "macOS preview builds are not notarized yet. After dragging Lumi into Applications, run in Terminal: xattr -cr /Applications/Lumi.app"}
-          </p>
+          <button
+            type="button"
+            role="tab"
+            data-dl-os-tab="windows"
+            aria-selected="true"
+            class="lumi-seg-item inline-flex cursor-pointer items-center gap-2 px-5 py-2 text-xs font-bold sm:text-sm"
+          >
+            <span>Windows</span>
+            <span class="hidden text-[11px] font-medium text-[var(--fg-muted)] sm:inline">x64 / ARM64</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-dl-os-tab="macos"
+            aria-selected="false"
+            class="lumi-seg-item inline-flex cursor-pointer items-center gap-2 px-5 py-2 text-xs font-bold sm:text-sm"
+          >
+            <span>macOS</span>
+            <span class="hidden text-[11px] font-medium text-[var(--fg-muted)] sm:inline">Universal</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-dl-os-tab="linux"
+            aria-selected="false"
+            class="lumi-seg-item inline-flex cursor-pointer items-center gap-2 px-5 py-2 text-xs font-bold sm:text-sm"
+          >
+            <span>Linux</span>
+            <span class="hidden text-[11px] font-medium text-[var(--fg-muted)] sm:inline">AppImage / DEB / RPM</span>
+          </button>
         </div>
-      )
-    }
+      </div>
+    </div>
 
-    {/* SmartScreen 说明 */}
-    <div class="mx-auto mt-10 max-w-2xl text-left">
-      <div
-        id="smartscreen"
-        class="lumi-acc-item rounded-2xl bg-[var(--surface)] px-5 py-3.5 shadow-xs"
-        data-open="false"
-      >
-        <button
-          type="button"
-          data-acc-trigger
-          aria-expanded="false"
-          class="flex w-full cursor-pointer items-center justify-between gap-3 text-left text-xs font-semibold text-[var(--fg)] sm:text-sm"
-        >
-          <span class="flex items-center gap-2.5">
-            <span class="lumi-acc-arrow inline-block text-[10px] text-[var(--accent-text)]">▶</span>
-            {d.smartScreenTitle}
-          </span>
-          <span class="text-[11px] font-normal text-[var(--fg-muted)]">
-            {isZh ? "两步图解" : "2-step guide"}
-          </span>
-        </button>
+    {/* ========== Panel 1: Windows ========== */}
+    <div data-dl-os-panel="windows" class="mx-auto mt-9 max-w-4xl">
+      <div class="grid gap-4 text-left sm:grid-cols-2">
+        {/* Windows 安装版 */}
+        <div class="lumi-mat-card flex flex-col justify-between p-6" data-lift>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]">
+                {d.installerBadge}
+              </span>
+              {installerSize && (
+                <span class="lumi-tabular text-xs font-medium text-[var(--fg-muted)]">
+                  {installerSize}
+                </span>
+              )}
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--fg)]">{d.installerTitle}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">{d.installerDesc}</p>
+          </div>
 
-        <div class="lumi-acc-body">
-          <div class="lumi-acc-inner">
-            <div class="mt-3.5 grid items-center gap-5 border-t border-[var(--line)] pt-4 sm:grid-cols-12">
-              <div class="sm:col-span-6">
-                <svg
-                  viewBox="0 0 540 310"
-                  class="w-full rounded-xl border border-[var(--line)] shadow-sm"
-                  role="img"
-                  aria-label={d.smartScreenTitle}
+          <div class="mt-5 space-y-2.5">
+            <a
+              href={installerHref}
+              download={installerName}
+              data-direct-download={installerName}
+              class="lumi-btn-solid inline-flex h-11 w-full items-center justify-center gap-2 px-5 text-sm font-bold no-underline"
+            >
+              <span>↓ {isZh ? "下载安装版 (x64)" : "Download Installer (x64)"}</span>
+            </a>
+
+            {winArmInst && (
+              <a
+                href={binHref(winArmInst)}
+                download={winArmInst.name}
+                data-direct-download={winArmInst.name}
+                class="lumi-btn-line inline-flex h-9 w-full items-center justify-center gap-2 px-4 text-xs font-semibold no-underline"
+              >
+                <span>{isZh ? "ARM64 处理器安装版" : "Windows ARM64 Installer"}</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(winArmInst.size)}
+                </span>
+              </a>
+            )}
+
+            {latest.installer?.sha256 && (
+              <div class="lumi-mat-well flex items-center justify-between gap-2 px-3 py-1.5 text-[11px]">
+                <code class="truncate text-[var(--fg-muted)]" title={latest.installer.sha256}>
+                  SHA-256: {latest.installer.sha256.slice(0, 16)}…
+                </code>
+                <button
+                  type="button"
+                  data-copy-value={latest.installer.sha256}
+                  data-copy-label={d.copyBtn}
+                  data-copied-label={d.copiedBtn}
+                  class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
                 >
-                  <rect width="540" height="310" rx="10" fill="#005A9E" />
-                  <rect x="0" y="0" width="540" height="36" fill="#004578" />
-                  <text x="20" y="23" fill="#DCEEFF" font-size="13" font-family="system-ui, sans-serif">
-                    Microsoft Defender SmartScreen
-                  </text>
-                  <text x="28" y="78" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, sans-serif">
-                    {isZh ? "Windows 已保护你的电脑" : "Windows protected your PC"}
-                  </text>
-                  <text x="28" y="110" fill="#E3F2FD" font-size="13" font-family="system-ui, sans-serif">
-                    {isZh
-                      ? "Microsoft Defender SmartScreen 阻止了无法识别的应用启动。"
-                      : "Microsoft Defender SmartScreen prevented an unrecognized app."}
-                  </text>
-                  <rect x="22" y="128" width="104" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFD54F" stroke-width="2" />
-                  <text x="34" y="148" fill="#FFFFFF" font-size="14" font-weight="700" text-decoration="underline" font-family="system-ui, sans-serif">
-                    {isZh ? "更多信息" : "More info"}
-                  </text>
-                  <circle cx="144" cy="143" r="12" fill="#FFD54F" />
-                  <text x="144" y="148" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">1</text>
-                  <text x="28" y="186" fill="#CFE8FF" font-size="12" font-family="monospace">
-                    {isZh ? `应用: ${installerName}` : `App: ${installerName}`}
-                  </text>
-                  <text x="28" y="206" fill="#CFE8FF" font-size="12" font-family="system-ui, sans-serif">
-                    {isZh ? "发布者: 未知发布者" : "Publisher: Unknown publisher"}
-                  </text>
-                  <rect x="230" y="246" width="136" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFD54F" stroke-width="2.2" />
-                  <text x="298" y="270" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" font-family="system-ui, sans-serif">
-                    {isZh ? "仍要运行" : "Run anyway"}
-                  </text>
-                  <circle cx="212" cy="265" r="12" fill="#FFD54F" />
-                  <text x="212" y="270" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">2</text>
-                  <rect x="382" y="246" width="130" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.45" />
-                  <text x="447" y="270" text-anchor="middle" fill="#DCEEFF" font-size="14" font-family="system-ui, sans-serif">
-                    {isZh ? "不运行" : "Don't run"}
-                  </text>
-                </svg>
+                  {d.copyBtn}
+                </button>
               </div>
-              <div class="space-y-2.5 text-xs leading-relaxed text-[var(--fg-muted)] sm:col-span-6">
-                <p class="font-semibold text-[var(--fg)]">{d.smartScreenStep1}</p>
-                <p class="font-semibold text-[var(--fg)]">{d.smartScreenStep2}</p>
-                <p>{d.smartScreenWhyBody}</p>
-                <a
-                  href={LINKS.issues}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block font-semibold text-[var(--accent-text)] hover:underline"
+            )}
+          </div>
+        </div>
+
+        {/* Windows 便携版 */}
+        <div class="lumi-mat-card flex flex-col justify-between p-6" data-lift>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-[var(--r-badge)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--fg-muted)]">
+                {d.portableBadge}
+              </span>
+              {portableSize && (
+                <span class="lumi-tabular text-xs font-medium text-[var(--fg-muted)]">
+                  {portableSize}
+                </span>
+              )}
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--fg)]">{d.portableTitle}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">{d.portableDesc}</p>
+          </div>
+
+          <div class="mt-5 space-y-2.5">
+            <a
+              href={portableHref}
+              download={portableName}
+              data-direct-download={portableName}
+              class="lumi-btn-line inline-flex h-11 w-full items-center justify-center gap-2 px-5 text-sm font-bold no-underline"
+            >
+              <span>↓ {isZh ? "下载便携版 (x64 .zip)" : "Download Portable (x64 .zip)"}</span>
+            </a>
+
+            {winArmPort && (
+              <a
+                href={binHref(winArmPort)}
+                download={winArmPort.name}
+                data-direct-download={winArmPort.name}
+                class="lumi-btn-line inline-flex h-9 w-full items-center justify-center gap-2 px-4 text-xs font-semibold no-underline"
+              >
+                <span>{isZh ? "ARM64 处理器便携版" : "Windows ARM64 Portable"}</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(winArmPort.size)}
+                </span>
+              </a>
+            )}
+
+            {latest.portable?.sha256 && (
+              <div class="lumi-mat-well flex items-center justify-between gap-2 px-3 py-1.5 text-[11px]">
+                <code class="truncate text-[var(--fg-muted)]" title={latest.portable.sha256}>
+                  SHA-256: {latest.portable.sha256.slice(0, 16)}…
+                </code>
+                <button
+                  type="button"
+                  data-copy-value={latest.portable.sha256}
+                  data-copy-label={d.copyBtn}
+                  data-copied-label={d.copiedBtn}
+                  class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
                 >
-                  {d.smartScreenFalsePositive} ↗
-                </a>
+                  {d.copyBtn}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Windows SmartScreen 两步指引（可折叠） */}
+      <div class="mt-5">
+        <div id="smartscreen" class="lumi-acc-item lumi-mat-card px-5 py-3.5" data-open="false">
+          <button
+            type="button"
+            data-acc-trigger
+            aria-expanded="false"
+            class="flex w-full cursor-pointer items-center justify-between gap-3 text-left text-xs font-semibold text-[var(--fg)] sm:text-sm"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class="lumi-acc-arrow inline-block text-[10px] text-[var(--accent-text)]">▶</span>
+              {d.smartScreenTitle}
+            </span>
+            <span class="text-[11px] font-normal text-[var(--fg-muted)]">
+              {isZh ? "两步图解" : "2-step guide"}
+            </span>
+          </button>
+
+          <div class="lumi-acc-body">
+            <div class="lumi-acc-inner">
+              <div class="mt-3.5 grid items-center gap-5 border-t border-[var(--line-hairline)] pt-4 sm:grid-cols-12">
+                <div class="sm:col-span-6">
+                  <svg
+                    viewBox="0 0 540 310"
+                    class="w-full rounded-[var(--r-row)] border border-[var(--line-hairline)]"
+                    role="img"
+                    aria-label={d.smartScreenTitle}
+                  >
+                    <rect width="540" height="310" rx="10" fill="#005A9E" />
+                    <rect x="0" y="0" width="540" height="36" fill="#004578" />
+                    <text x="20" y="23" fill="#DCEEFF" font-size="13" font-family="system-ui, sans-serif">
+                      Microsoft Defender SmartScreen
+                    </text>
+                    <text x="28" y="78" fill="#FFFFFF" font-size="22" font-weight="700" font-family="system-ui, sans-serif">
+                      {isZh ? "Windows 已保护你的电脑" : "Windows protected your PC"}
+                    </text>
+                    <text x="28" y="110" fill="#E3F2FD" font-size="13" font-family="system-ui, sans-serif">
+                      {isZh
+                        ? "Microsoft Defender SmartScreen 阻止了无法识别的应用启动。"
+                        : "Microsoft Defender SmartScreen prevented an unrecognized app."}
+                    </text>
+                    <rect x="22" y="128" width="104" height="30" rx="6" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFD54F" stroke-width="2" />
+                    <text x="34" y="148" fill="#FFFFFF" font-size="14" font-weight="700" text-decoration="underline" font-family="system-ui, sans-serif">
+                      {isZh ? "更多信息" : "More info"}
+                    </text>
+                    <circle cx="144" cy="143" r="12" fill="#FFD54F" />
+                    <text x="144" y="148" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">1</text>
+                    <text x="28" y="186" fill="#CFE8FF" font-size="12" font-family="monospace">
+                      {isZh ? `应用: ${installerName}` : `App: ${installerName}`}
+                    </text>
+                    <text x="28" y="206" fill="#CFE8FF" font-size="12" font-family="system-ui, sans-serif">
+                      {isZh ? "发布者: 未知发布者" : "Publisher: Unknown publisher"}
+                    </text>
+                    <rect x="230" y="246" width="136" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFD54F" stroke-width="2.2" />
+                    <text x="298" y="270" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" font-family="system-ui, sans-serif">
+                      {isZh ? "仍要运行" : "Run anyway"}
+                    </text>
+                    <circle cx="212" cy="265" r="12" fill="#FFD54F" />
+                    <text x="212" y="270" text-anchor="middle" fill="#1B2A4A" font-size="13" font-weight="800" font-family="system-ui, sans-serif">2</text>
+                    <rect x="382" y="246" width="130" height="38" rx="4" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.45" />
+                    <text x="447" y="270" text-anchor="middle" fill="#DCEEFF" font-size="14" font-family="system-ui, sans-serif">
+                      {isZh ? "不运行" : "Don't run"}
+                    </text>
+                  </svg>
+                </div>
+                <div class="space-y-2.5 text-xs leading-relaxed text-[var(--fg-muted)] sm:col-span-6">
+                  <p class="font-semibold text-[var(--fg)]">{d.smartScreenStep1}</p>
+                  <p class="font-semibold text-[var(--fg)]">{d.smartScreenStep2}</p>
+                  <p>{d.smartScreenWhyBody}</p>
+                  <div class="lumi-mat-well flex items-center justify-between gap-2 px-3 py-2 text-[11px]">
+                    <code class="truncate text-[var(--fg)]">{winVerifyCmd}</code>
+                    <button
+                      type="button"
+                      data-copy-value={winVerifyCmd}
+                      data-copy-label={d.copyBtn}
+                      data-copied-label={d.copiedBtn}
+                      class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+                    >
+                      {d.copyBtn}
+                    </button>
+                  </div>
+                  <a
+                    href={LINKS.issues}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block font-semibold text-[var(--accent-text)] hover:underline"
+                  >
+                    {d.smartScreenFalsePositive} ↗
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -331,13 +332,325 @@ const otherDownloads: Array<{
       </div>
     </div>
 
-    <p class="mt-9 text-xs leading-relaxed text-[var(--fg-muted)]">
+    {/* ========== Panel 2: macOS ========== */}
+    <div data-dl-os-panel="macos" hidden class="mx-auto mt-9 max-w-4xl text-left">
+      <div class="grid gap-4 sm:grid-cols-12">
+        <div class="lumi-mat-card flex flex-col justify-between p-6 sm:col-span-7" data-lift>
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]">
+                {isZh ? "通用包 · Apple Silicon + Intel" : "Universal · Apple Silicon & Intel"}
+              </span>
+              {macUniversal && (
+                <span class="lumi-tabular text-xs font-medium text-[var(--fg-muted)]">
+                  {formatBytes(macUniversal.size)}
+                </span>
+              )}
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[var(--fg)]">
+              {isZh ? "macOS 通用安装包（.dmg）" : "macOS Universal Disk Image (.dmg)"}
+            </h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {
+                isZh
+                  ? "单包原生兼容 M1 / M2 / M3 / M4 芯片与 Intel Mac，打开后把 Lumi 拖进「应用程序」即可使用，登录凭证交给系统钥匙串保管。"
+                  : "Runs natively on Apple Silicon (M1–M4) and Intel Macs. Drag Lumi into Applications to install; login stays safely in macOS Keychain."
+              }
+            </p>
+          </div>
+
+          <div class="mt-5 space-y-2.5">
+            {macUniversal ? (
+              <a
+                href={binHref(macUniversal)}
+                download={macUniversal.name}
+                data-direct-download={macUniversal.name}
+                class="lumi-btn-solid inline-flex h-11 w-full items-center justify-center gap-2 px-5 text-sm font-bold no-underline"
+              >
+                <span>↓ {isZh ? "下载 macOS 通用版 (.dmg)" : "Download macOS Universal (.dmg)"}</span>
+              </a>
+            ) : (
+              <a
+                href={latest.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lumi-btn-solid inline-flex h-11 w-full items-center justify-center gap-2 px-5 text-sm font-bold no-underline"
+              >
+                <span>{isZh ? "前往 GitHub Releases 下载 macOS 版 ↗" : "Download macOS on GitHub Releases ↗"}</span>
+              </a>
+            )}
+
+            {macUniversal?.sha256 && (
+              <div class="lumi-mat-well flex items-center justify-between gap-2 px-3 py-1.5 text-[11px]">
+                <code class="truncate text-[var(--fg-muted)]" title={macUniversal.sha256}>
+                  SHA-256: {macUniversal.sha256.slice(0, 16)}…
+                </code>
+                <button
+                  type="button"
+                  data-copy-value={macUniversal.sha256}
+                  data-copy-label={d.copyBtn}
+                  data-copied-label={d.copiedBtn}
+                  class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+                >
+                  {d.copyBtn}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="lumi-mat-card flex flex-col justify-between p-6 sm:col-span-5">
+          <div>
+            <p class="text-xs font-bold text-[var(--accent-text)]">
+              {isZh ? "首次打开提示「已损坏 / 无法验证」？" : "Blocked by macOS Gatekeeper?"}
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {
+                isZh
+                  ? "开源预览版尚未接入苹果付费公证。把 Lumi 拖进「应用程序」后，打开「终端」粘贴运行下面一行即可正常打开："
+                  : "Community builds are not Apple-notarized yet. After dragging Lumi to Applications, run this one line in Terminal:"
+              }
+            </p>
+            <div class="lumi-mat-well mt-3 flex items-center justify-between gap-2 px-3 py-2 text-[11px]">
+              <code class="truncate text-[var(--fg)]">{macXattrCmd}</code>
+              <button
+                type="button"
+                data-copy-value={macXattrCmd}
+                data-copy-label={d.copyBtn}
+                data-copied-label={d.copiedBtn}
+                class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+              >
+                {d.copyBtn}
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-[var(--line-hairline)] pt-3">
+            <p class="text-[11px] font-semibold text-[var(--fg)]">
+              {isZh ? "终端核对文件指纹：" : "Verify checksum in Terminal:"}
+            </p>
+            <div class="lumi-mat-well mt-1.5 flex items-center justify-between gap-2 px-3 py-1.5 text-[11px]">
+              <code class="truncate text-[var(--fg-muted)]">{macVerifyCmd}</code>
+              <button
+                type="button"
+                data-copy-value={macVerifyCmd}
+                data-copy-label={d.copyBtn}
+                data-copied-label={d.copiedBtn}
+                class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+              >
+                {d.copyBtn}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* ========== Panel 3: Linux ========== */}
+    <div data-dl-os-panel="linux" hidden class="mx-auto mt-9 max-w-4xl text-left">
+      <div class="grid gap-4 sm:grid-cols-3">
+        {/* AppImage */}
+        <div class="lumi-mat-card flex flex-col justify-between p-5" data-lift>
+          <div>
+            <span class="rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]">
+              {isZh ? "推荐 · 全发行版通用" : "Recommended · Any Distro"}
+            </span>
+            <h3 class="mt-3 text-base font-bold text-[var(--fg)]">AppImage</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {
+                isZh
+                  ? "免安装、全发行版通用，Arch / Manjaro / Ubuntu / Fedora / NixOS 都能直接运行。"
+                  : "Portable single file that runs on Arch, Manjaro, Ubuntu, Fedora, NixOS, and more."
+              }
+            </p>
+          </div>
+          <div class="mt-4 space-y-2">
+            {linuxX64App ? (
+              <a
+                href={binHref(linuxX64App)}
+                download={linuxX64App.name}
+                data-direct-download={linuxX64App.name}
+                class="lumi-btn-solid inline-flex h-10 w-full items-center justify-center gap-1.5 px-4 text-xs font-bold no-underline"
+              >
+                <span>↓ x64 AppImage</span>
+                <span class="lumi-tabular opacity-85">{formatBytes(linuxX64App.size)}</span>
+              </a>
+            ) : (
+              <a
+                href={latest.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lumi-btn-solid inline-flex h-10 w-full items-center justify-center px-4 text-xs font-bold no-underline"
+              >
+                GitHub Releases ↗
+              </a>
+            )}
+            {linuxArmApp && (
+              <a
+                href={binHref(linuxArmApp)}
+                download={linuxArmApp.name}
+                data-direct-download={linuxArmApp.name}
+                class="lumi-btn-line inline-flex h-9 w-full items-center justify-center gap-1.5 px-4 text-xs font-semibold no-underline"
+              >
+                <span>ARM64 AppImage</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(linuxArmApp.size)}
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* DEB */}
+        <div class="lumi-mat-card flex flex-col justify-between p-5" data-lift>
+          <div>
+            <span class="rounded-[var(--r-badge)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--fg-muted)]">
+              Debian / Ubuntu / Mint
+            </span>
+            <h3 class="mt-3 text-base font-bold text-[var(--fg)]">.deb 安装包</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {
+                isZh
+                  ? "原生集成应用菜单与系统依赖，适合 Ubuntu、Debian、Pop!_OS 与 Linux Mint。"
+                  : "Native package with desktop menu entry for Ubuntu, Debian, Pop!_OS, and Mint."
+              }
+            </p>
+          </div>
+          <div class="mt-4 space-y-2">
+            {linuxX64Deb ? (
+              <a
+                href={binHref(linuxX64Deb)}
+                download={linuxX64Deb.name}
+                data-direct-download={linuxX64Deb.name}
+                class="lumi-btn-line inline-flex h-10 w-full items-center justify-center gap-1.5 px-4 text-xs font-bold no-underline"
+              >
+                <span>↓ amd64 .deb</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(linuxX64Deb.size)}
+                </span>
+              </a>
+            ) : (
+              <a
+                href={latest.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lumi-btn-line inline-flex h-10 w-full items-center justify-center px-4 text-xs font-semibold no-underline"
+              >
+                GitHub Releases ↗
+              </a>
+            )}
+            {linuxArmDeb && (
+              <a
+                href={binHref(linuxArmDeb)}
+                download={linuxArmDeb.name}
+                data-direct-download={linuxArmDeb.name}
+                class="lumi-btn-line inline-flex h-9 w-full items-center justify-center gap-1.5 px-4 text-xs font-semibold no-underline"
+              >
+                <span>arm64 .deb</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(linuxArmDeb.size)}
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        {/* RPM */}
+        <div class="lumi-mat-card flex flex-col justify-between p-5" data-lift>
+          <div>
+            <span class="rounded-[var(--r-badge)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--fg-muted)]">
+              Fedora / openSUSE
+            </span>
+            <h3 class="mt-3 text-base font-bold text-[var(--fg)]">.rpm 安装包</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
+              {
+                isZh
+                  ? "适用于 Fedora、openSUSE 与 RHEL 系发行版，支持 dnf / rpm 一键安装。"
+                  : "Built for Fedora, openSUSE, and RHEL-family distros via dnf or rpm."
+              }
+            </p>
+          </div>
+          <div class="mt-4 space-y-2">
+            {linuxX64Rpm ? (
+              <a
+                href={binHref(linuxX64Rpm)}
+                download={linuxX64Rpm.name}
+                data-direct-download={linuxX64Rpm.name}
+                class="lumi-btn-line inline-flex h-10 w-full items-center justify-center gap-1.5 px-4 text-xs font-bold no-underline"
+              >
+                <span>↓ x86_64 .rpm</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(linuxX64Rpm.size)}
+                </span>
+              </a>
+            ) : (
+              <a
+                href={latest.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="lumi-btn-line inline-flex h-10 w-full items-center justify-center px-4 text-xs font-semibold no-underline"
+              >
+                GitHub Releases ↗
+              </a>
+            )}
+            {linuxArmRpm && (
+              <a
+                href={binHref(linuxArmRpm)}
+                download={linuxArmRpm.name}
+                data-direct-download={linuxArmRpm.name}
+                class="lumi-btn-line inline-flex h-9 w-full items-center justify-center gap-1.5 px-4 text-xs font-semibold no-underline"
+              >
+                <span>aarch64 .rpm</span>
+                <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">
+                  {formatBytes(linuxArmRpm.size)}
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="lumi-mat-well mt-4 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs">
+        <div class="min-w-0">
+          <span class="font-semibold text-[var(--fg)]">
+            {isZh ? "AppImage 快捷运行：" : "Quick run AppImage:"}
+          </span>{" "}
+          <code class="text-[11px] text-[var(--fg-muted)]">{linuxChmodCmd}</code>
+        </div>
+        <button
+          type="button"
+          data-copy-value={linuxChmodCmd}
+          data-copy-label={d.copyBtn}
+          data-copied-label={d.copiedBtn}
+          class="shrink-0 cursor-pointer text-[11px] font-semibold text-[var(--accent-text)] hover:underline"
+        >
+          {d.copyBtn}
+        </button>
+      </div>
+    </div>
+
+    {/* 底部透明校验与合规说明（三端统一，无 Windows-only 残留） */}
+    <p class="mt-9 text-center text-xs leading-relaxed text-[var(--fg-muted)]">
       {isZh ? "Lumi 基于 " : "Lumi is free software under "}
-      <a href={LINKS.license} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[var(--fg)]">
+      <a
+        href={LINKS.license}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-4 hover:text-[var(--fg)]"
+      >
         GPL-3.0-only
       </a>
-      {isZh ? " 开源免费 · 仅支持 Windows 10/11 (x64) 与正版 Microsoft 账户 · " : " · Windows 10/11 (x64) + official Microsoft account · "}
-      <a href={LINKS.releases} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[var(--fg)]">
+      {
+        isZh
+          ? " 开源免费 · 支持 Windows / macOS / Linux · 需正版 Microsoft 账户 · "
+          : " · Windows / macOS / Linux · Official Microsoft account required · "
+      }
+      <a
+        href={LINKS.releases}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-4 hover:text-[var(--fg)]"
+      >
         {isZh ? "历史版本" : "All Releases"}
       </a>
       {" · "}
@@ -345,8 +658,13 @@ const otherDownloads: Array<{
         {t.nav.privacy}
       </a>
       {" · "}
-      <a href={checksumsHref} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[var(--fg)]">
-        {isZh ? "校验清单" : "Checksums"}
+      <a
+        href={checksumsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-4 hover:text-[var(--fg)]"
+      >
+        {isZh ? "SHA-256 校验清单" : "SHA-256 Checksums"}
       </a>
     </p>
   </div>

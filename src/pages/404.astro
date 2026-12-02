@@ -50,7 +50,7 @@ import "../styles/global.css";
       })();
     </script>
   </head>
-  <body class="lumi-sky flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col">
     <header class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 pt-5 sm:px-6">
       <a
         id="lumi-404-brand"
@@ -63,7 +63,7 @@ import "../styles/global.css";
       <a
         id="lumi-404-switch"
         href="/zh/"
-        class="lumi-glass lumi-pill px-3.5 py-1.5 text-xs font-semibold text-[var(--fg-muted)] no-underline hover:text-[var(--fg)]"
+        class="lumi-btn-line px-3.5 py-1.5 text-xs font-semibold no-underline"
       >
         中文首页
       </a>
@@ -74,7 +74,7 @@ import "../styles/global.css";
         <div class="mx-auto mb-5 flex justify-center">
           <SpotArt kind="error" class="h-40 w-40" />
         </div>
-        <p class="lumi-tabular text-xs font-bold tracking-widest text-[var(--accent)] uppercase">
+        <p class="lumi-tabular text-xs font-bold tracking-widest text-[var(--accent-text)] uppercase">
           404
         </p>
         <h1 id="lumi-404-title" class="mt-2 text-3xl font-extrabold text-[var(--fg)] sm:text-4xl">
@@ -87,14 +87,14 @@ import "../styles/global.css";
           <a
             id="lumi-404-home"
             href="/"
-            class="lumi-cta px-6 py-2.5 text-sm font-semibold no-underline"
+            class="lumi-btn-solid px-6 py-2.5 text-sm font-semibold no-underline"
           >
             Back Home
           </a>
           <a
             id="lumi-404-dl"
             href="/#download"
-            class="lumi-pill border border-[var(--line)] bg-[var(--surface)] px-6 py-2.5 text-sm font-semibold text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+            class="lumi-btn-line px-6 py-2.5 text-sm font-semibold no-underline"
           >
             Go to Downloads
           </a>

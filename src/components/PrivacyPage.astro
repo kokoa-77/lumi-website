@@ -13,17 +13,17 @@ const p = t.privacy;
 const isZh = locale === "zh";
 ---
 
-<section class="lumi-sky pb-10 pt-12 sm:pt-16">
+<section class="lumi-subpage-hero pb-10 pt-12 sm:pt-16">
   <div class="mx-auto max-w-4xl px-4 sm:px-6">
     <h1 class="text-3xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl">{p.title}</h1>
     <p class="mt-3 text-base leading-relaxed text-[var(--fg-muted)]">{p.subtitle}</p>
-    <div class="mt-5 flex flex-wrap items-center gap-3 text-xs">
+    <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
       <span class="text-[var(--fg-muted)]">{p.sourceNote}</span>
       <a
         href={LINKS.privacyRepo}
         target="_blank"
         rel="noopener noreferrer"
-        class="lumi-pill border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-semibold text-[var(--accent)] no-underline hover:bg-[var(--surface-hover)]"
+        class="lumi-btn-line px-3.5 py-1.5 font-semibold text-[var(--accent-text)] no-underline"
       >
         {p.viewPrivacyMd} ↗
       </a>
@@ -31,7 +31,7 @@ const isZh = locale === "zh";
         href={LINKS.securityRepo}
         target="_blank"
         rel="noopener noreferrer"
-        class="lumi-pill border border-[var(--line)] bg-[var(--surface)] px-3 py-1 font-semibold text-[var(--accent)] no-underline hover:bg-[var(--surface-hover)]"
+        class="lumi-btn-line px-3.5 py-1.5 font-semibold text-[var(--accent-text)] no-underline"
       >
         {p.viewSecurityMd} ↗
       </a>
@@ -63,10 +63,10 @@ const isZh = locale === "zh";
               <strong class="text-[var(--fg)]">账号摘要</strong>：显示名称、官方 Minecraft Java 版 UUID、当前选中账号以及缓存的官方皮肤与披风预览图。
             </li>
             <li>
-              <strong class="text-[var(--fg)]">认证凭据与可选密钥</strong>：OAuth 2.1 刷新令牌及用户可选自填的 CurseForge API Key 按项隔离存放在 <strong class="text-[var(--fg)]">Windows 凭据管理器</strong>（DPAPI 用户隔离）；若系统凭据库不可用，仅暂存于本次运行内存，退出即销毁。
+              <strong class="text-[var(--fg)]">登录凭据与可选密钥</strong>：OAuth 2.1 刷新令牌及用户可选自填的 CurseForge API Key 按项隔离存放在<strong class="text-[var(--fg)]">系统原生密钥环</strong>（Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service）；若系统密钥环不可用，仅暂存于本次运行内存，退出即销毁。
             </li>
             <li>
-              <strong class="text-[var(--fg)]">启动器与游戏数据</strong>：实例、世界存档、世界成长相册快照（严格受「外观 → 自动封面」总开关控制，关闭即停拍；支持多日成长长图导出）、世界备份、纯本地 7 日游玩时长记录（<code>play-stats.json</code>，仅统计游戏进程实际运行时间）、本地偏好设置（<code>settings.json</code>）以及按天滚动的本地日志（保留 7 天，写入前自动脱敏为 <code>&lt;redacted&gt;</code>）。
+              <strong class="text-[var(--fg)]">启动器与游戏数据</strong>：实例、世界存档、世界成长相册快照（受「外观 → 自动封面」开关控制，关闭即停拍）、世界备份、纯本地 7 日游玩时长记录、本地偏好设置以及按天滚动的本地日志（保留 7 天，写入前自动脱敏为 <code>&lt;redacted&gt;</code>）。
             </li>
           </ul>
         </section>
@@ -75,31 +75,30 @@ const isZh = locale === "zh";
           <h2 class="text-xl font-bold text-[var(--fg)]">3. 外部网络连接说明</h2>
           <p>Lumi 仅在你使用对应功能时连接必要的外部服务（请求头 User-Agent 为 <code>LumiLauncher/&lt;版本号&gt;</code>）：</p>
           <ul class="list-disc space-y-2 pl-5">
-            <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang 官方服务</strong>：用于系统浏览器 OAuth 2.1 授权码 + PKCE（S256）+ <code>form_post</code> 登录、Java 版游玩权核验、官方皮肤与披风档案管理及官方游戏资产下载。</li>
-            <li><strong class="text-[var(--fg)]">模组加载器官方源</strong>（Fabric、Quilt、Forge、NeoForge、Legacy Fabric、Babric）：用于直接从各项目官方仓库与官方 CDN 列出加载器版本并下载加载器文件。</li>
-            <li><strong class="text-[var(--fg)]">Modrinth 与 CurseForge</strong>：直接通过官方平台接口搜索、安装与更新模组、整合包、材质包、光影、世界数据包、地图与服务器。</li>
-            <li><strong class="text-[var(--fg)]">可选自定义下载端点（默认完全留空）</strong>：高级设置允许用户自行填写个人受信任的 <code>https://</code> 下载端点（路径格式 <code>&lt;root&gt;/&lt;official-host&gt;/&lt;path&gt;</code>，禁止私有/回环 IP 与非 HTTPS）；下载文件必须通过官方清单 SHA-1/SHA-256 与大小校验，否则自动删除并回退官方源。Microsoft 登录凭据与 CurseForge API Key 始终锁定官方域名白名单，绝不发送给自定义端点。</li>
-            <li><strong class="text-[var(--fg)]">DNS over HTTPS（默认开启）</strong>：通过 Cloudflare（<code>1.1.1.1</code>）与阿里公共 DNS（<code>223.5.5.5</code>）的 RFC 8484 二进制 HTTPS 接口解析下载源域名，不可用时自动回退系统 DNS，可在设置中关闭。</li>
-            <li><strong class="text-[var(--fg)]">连通性检测与 Minecraft 服务器列表查询</strong>：仅在手动点击网络诊断时向官方认证、游戏源与模组平台发送不带凭据的轻量探测；向首页或列表里的服务器发送标准状态查询以显示在线人数与延迟。</li>
-            <li><strong class="text-[var(--fg)]">可选手动日志分享（<code>mclo.gs</code>）</strong>：不会自动上传，只有在你手动点击并再次确认后，才会先脱敏再上传。</li>
-            <li><strong class="text-[var(--fg)]">GitHub Releases（检查更新）</strong>：安装版每次启动拉取一次轻量的 <code>latest.json</code> 检查更新；便携版不检查更新。</li>
-            <li><strong class="text-[var(--fg)]">本机 Discord 活动状态（可选，默认关闭）</strong>：仅通过本机命名管道（<code>\\.\pipe\discord-ipc-*</code>）与本机 Discord 客户端通信。</li>
+            <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang 官方服务</strong>：用于通过系统浏览器完成官方正版登录、Java 版游玩权核验、皮肤与披风管理及官方游戏文件下载。</li>
+            <li><strong class="text-[var(--fg)]">模组加载器官方源</strong>（Fabric、Quilt、Forge、NeoForge、Legacy Fabric、Babric）：直接从各加载器官方源获取版本列表与文件。</li>
+            <li><strong class="text-[var(--fg)]">Modrinth 与 CurseForge</strong>：直接通过官方平台接口搜索、安装与更新模组、整合包、材质包、光影、世界数据包与地图。</li>
+            <li><strong class="text-[var(--fg)]">可选自定义下载端点（默认完全留空）</strong>：高级设置允许用户自填受信任的 <code>https://</code> 端点，所有文件仍强制核对官方哈希与大小，失败自动回退官方源；登录凭据和 API Key 永远锁定官方域名。</li>
+            <li><strong class="text-[var(--fg)]">DNS over HTTPS（默认开启）</strong>：通过安全 HTTPS 解析下载域名，不可用时自动回退系统 DNS，可在设置中关闭。</li>
+            <li><strong class="text-[var(--fg)]">可选手动日志分享（<code>mclo.gs</code>）</strong>：不会自动上传，仅在你手动点击并二次确认后，先自动打码再上传。</li>
+            <li><strong class="text-[var(--fg)]">GitHub Releases（检查更新）</strong>：安装版启动时拉取轻量的 <code>latest.json</code> 检查更新；便携版不检查更新。</li>
+            <li><strong class="text-[var(--fg)]">本机 Discord 活动状态（可选，默认关闭）</strong>：仅通过本机 IPC 与本地 Discord 客户端通信。</li>
           </ul>
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">4. 安全设计与更新包签名</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">4. 安全设计与透明构建</h2>
           <ul class="list-disc space-y-2 pl-5">
-            <li><strong class="text-[var(--fg)]">Java <code>stdin</code> 凭据管道</strong>：核验通过的 Minecraft 会话令牌与游戏参数经由 Java 子进程标准输入（<code>com.lumilauncher.bootstrap.SessionPipe</code>）一次性交付，不会出现在系统进程命令行、环境变量或临时参数文件里。</li>
-            <li><strong class="text-[var(--fg)]">最小前端权限</strong>：WebView 前端不直接读写文件系统或执行命令，全部由强类型 Rust 命令受控执行；外部整合包与压缩包均经过路径越界、符号链接与大小写冲突校验。</li>
-            <li><strong class="text-[var(--fg)]">更新包密码学签名</strong>：安装版自动更新只接受由 Lumi 更新私钥签名的更新包，安装前强制校验签名。</li>
+            <li><strong class="text-[var(--fg)]">游戏会话私密传递</strong>：核验通过的会话令牌与启动参数经由 Java 标准输入管道一次性交付，不会出现在系统进程命令行、环境变量或临时文件里。</li>
+            <li><strong class="text-[var(--fg)]">最小前端权限</strong>：界面不直接读写文件系统或执行命令，全部由强类型 Rust 命令受控执行；解压外部整合包均严格防范路径越界与恶意压缩包。</li>
+            <li><strong class="text-[var(--fg)]">公开构建与签名更新</strong>：每一版三端安装包均由 GitHub Actions 公开流水线编译并附带 SHA-256 校验清单与构建溯源证明；自动更新安装前强制核验密码学签名。</li>
             <li>
-              <strong class="text-[var(--fg)]">注销与卸载</strong>：在 Lumi 中移除账号会立即清除 Windows 凭据管理器中的本机刷新令牌，本机登录态随即失效；如需同时撤销 Microsoft 云端对本应用的授权，可前往
+              <strong class="text-[var(--fg)]">注销与卸载</strong>：在 Lumi 中移除账号会立即清除系统密钥环中的刷新令牌；如需同时撤销 Microsoft 云端授权，可前往
               <a
                 href={LINKS.microsoftConsent}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-[var(--accent)] hover:underline"
+                class="font-semibold text-[var(--accent-text)] hover:underline"
               >
                 Microsoft 账户应用权限管理页 ↗
               </a>
@@ -116,14 +115,14 @@ const isZh = locale === "zh";
               href={LINKS.securityAdvisory}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               GitHub 私密漏洞报告（Private Vulnerability Reporting）
             </a>
             联系我们（或发送邮件至{" "}
             <a
               href={LINKS.mailto}
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               {LINKS.email}
             </a>
@@ -132,7 +131,7 @@ const isZh = locale === "zh";
               href={LINKS.discussions}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               GitHub Discussions
             </a>
@@ -146,10 +145,10 @@ const isZh = locale === "zh";
           <h2 class="text-xl font-bold text-[var(--fg)]">1. Data We Do NOT Collect</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li>
-              Lumi does <strong class="text-[var(--fg)]">not</strong> collect telemetry, usage analytics, automatic crash beacons, advertising identifiers, hardware fingerprints, or personal data.
+              Lumi does <strong class="text-[var(--fg)]">not</strong> collect telemetry, usage analytics, automatic crash beacons, advertising IDs, hardware fingerprints, or personal data.
             </li>
             <li>
-              Lumi operates <strong class="text-[var(--fg)]">no backend user database</strong> and does not send your credentials, saves, mod lists, or settings to any Lumi-operated server.
+              Lumi operates <strong class="text-[var(--fg)]">no backend user database</strong> and never sends your credentials, saves, mod lists, or settings to any developer server.
             </li>
             <li>This website runs no third-party ad trackers or cross-site analytics cookies.</li>
           </ul>
@@ -159,49 +158,48 @@ const isZh = locale === "zh";
           <h2 class="text-xl font-bold text-[var(--fg)]">2. Local Data Stored on Your Device</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li>
-              <strong class="text-[var(--fg)]">Account summary</strong>: Microsoft account display name, official Minecraft: Java Edition UUID, active account selection, and cached official skin &amp; cape previews.
+              <strong class="text-[var(--fg)]">Account summary</strong>: Display name, official Minecraft: Java Edition UUID, active account selection, and cached official skin &amp; cape previews.
             </li>
             <li>
-              <strong class="text-[var(--fg)]">Authentication tokens &amp; optional API key</strong>: OAuth 2.1 refresh tokens and an optional user-supplied CurseForge API key are stored isolated in <strong class="text-[var(--fg)]">Windows Credential Manager</strong> (DPAPI user isolation; or volatile session memory only if the OS vault is unavailable).
+              <strong class="text-[var(--fg)]">Authentication tokens &amp; optional API key</strong>: OAuth 2.1 refresh tokens and any optional CurseForge API key are stored isolated in your <strong class="text-[var(--fg)]">native OS vault</strong> (Windows Credential Manager, macOS Keychain, or Linux Secret Service — or volatile session memory if unavailable).
             </li>
             <li>
-              <strong class="text-[var(--fg)]">Game &amp; launcher files</strong>: Instances, world saves, World Growth Album snapshots (only captured while auto cover is enabled; supports multi-day growth strip export), world backups, pure-local 7-day play duration logs (<code>play-stats.json</code>, counting actual spawned game process time), local preferences (<code>settings.json</code>), and rolling 7-day local logs automatically redacted to <code>&lt;redacted&gt;</code>.
+              <strong class="text-[var(--fg)]">Game &amp; launcher files</strong>: Instances, saves, World Growth Album snapshots (controlled by the Auto Cover switch), world backups, local 7-day play duration records, local preferences, and rolling 7-day logs automatically redacted to <code>&lt;redacted&gt;</code>.
             </li>
           </ul>
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
           <h2 class="text-xl font-bold text-[var(--fg)]">3. External Network Connections</h2>
-          <p>Lumi connects only to external services required by features you initiate (identifying itself with User-Agent <code>LumiLauncher/&lt;version&gt;</code>):</p>
+          <p>Lumi connects only to external services required by features you initiate (User-Agent <code>LumiLauncher/&lt;version&gt;</code>):</p>
           <ul class="list-disc space-y-2 pl-5">
-            <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang Official Services</strong>: Used for OAuth 2.1 Authorization Code + PKCE (S256) + <code>form_post</code> sign-in, Java Edition play entitlement verification, official skin/cape profile management, and official asset/runtime downloads.</li>
-            <li><strong class="text-[var(--fg)]">Mod loader sources</strong> (Fabric, Quilt, Forge, NeoForge, Legacy Fabric, Babric): To list and install loader files directly from each project's official repository and CDN.</li>
-            <li><strong class="text-[var(--fg)]">Modrinth &amp; CurseForge</strong>: To browse, install, and update mods, modpacks, shaders, resource packs, datapacks, worlds, and servers directly from official platform endpoints.</li>
-            <li><strong class="text-[var(--fg)]">Optional custom HTTPS endpoint (blank by default)</strong>: Advanced Settings allows configuring a personal trusted <code>https://</code> download endpoint (layout <code>&lt;root&gt;/&lt;official-host&gt;/&lt;path&gt;</code>, rejecting non-HTTPS and private/loopback IPs). Every downloaded artifact is verified against the official SHA-1/SHA-256 and byte size and falls back to official sources on mismatch; Microsoft auth and CurseForge API keys remain strictly locked to official domains.</li>
-            <li><strong class="text-[var(--fg)]">DNS-over-HTTPS (on by default)</strong>: Resolves download source domains via RFC 8484 binary queries to Cloudflare (<code>1.1.1.1</code>) and AliDNS (<code>223.5.5.5</code>), falling back to system DNS automatically. Can be turned off in Settings.</li>
-            <li><strong class="text-[var(--fg)]">Connectivity diagnostics &amp; Minecraft server pings</strong>: Lightweight credential-free reachability checks to official endpoints only when you click Run check; standard server list status pings to servers you display.</li>
-            <li><strong class="text-[var(--fg)]">Optional Manual Log Sharing (<code>mclo.gs</code>)</strong>: Triggered only after clicking upload and confirming a second dialog, with automatic secret redaction beforehand.</li>
-            <li><strong class="text-[var(--fg)]">GitHub Releases (Updates)</strong>: Installed builds fetch the small <code>latest.json</code> once at startup; portable builds do not check for updates.</li>
-            <li><strong class="text-[var(--fg)]">Local Discord IPC (Optional, Off by Default)</strong>: Communicates only over the local Windows named pipe (<code>\\.\pipe\discord-ipc-*</code>).</li>
+            <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang Official Services</strong>: Official browser sign-in, Java Edition ownership check, skin/cape profile management, and official game/runtime downloads.</li>
+            <li><strong class="text-[var(--fg)]">Mod loader sources</strong> (Fabric, Quilt, Forge, NeoForge, Legacy Fabric, Babric): Direct access to each loader's official repository and CDN.</li>
+            <li><strong class="text-[var(--fg)]">Modrinth &amp; CurseForge</strong>: Direct search, install, and update for mods, modpacks, shaders, resource packs, datapacks, and worlds.</li>
+            <li><strong class="text-[var(--fg)]">Optional custom HTTPS endpoint (blank by default)</strong>: Every file is verified against official hashes and falls back to official sources on mismatch; auth tokens and API keys stay locked to official domains.</li>
+            <li><strong class="text-[var(--fg)]">DNS-over-HTTPS (on by default)</strong>: Resolves download hosts over HTTPS with automatic fallback to system DNS. Can be turned off in Settings.</li>
+            <li><strong class="text-[var(--fg)]">Optional Manual Log Sharing (<code>mclo.gs</code>)</strong>: Triggered only after you click upload and confirm, with automatic secret redaction beforehand.</li>
+            <li><strong class="text-[var(--fg)]">GitHub Releases (Updates)</strong>: Installed builds fetch <code>latest.json</code> at startup; portable builds do not check for updates.</li>
+            <li><strong class="text-[var(--fg)]">Local Discord IPC (Optional, Off by Default)</strong>: Talks only to the local Discord app over OS IPC.</li>
           </ul>
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">4. Security Architecture &amp; Signed Updates</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">4. Security &amp; Transparent Builds</h2>
           <ul class="list-disc space-y-2 pl-5">
-            <li><strong class="text-[var(--fg)]">Java <code>stdin</code> session pipe</strong>: Verified Minecraft session credentials and game arguments are delivered once over standard input via <code>com.lumilauncher.bootstrap.SessionPipe</code> and do not appear in process command lines, environment variables, or temporary argument files.</li>
-            <li><strong class="text-[var(--fg)]">Minimal frontend capabilities</strong>: The WebView frontend has no direct filesystem or shell access. External archives are checked against path traversal, symlinks, and Windows case collisions before extraction.</li>
-            <li><strong class="text-[var(--fg)]">Signed automatic updates</strong>: Installed builds verify cryptographic signatures against Lumi's updater public key before installing any update package.</li>
+            <li><strong class="text-[var(--fg)]">Private Java <code>stdin</code> session pipe</strong>: Session tokens and game arguments pass privately via standard input instead of appearing on the process command line or in temp files.</li>
+            <li><strong class="text-[var(--fg)]">Minimal frontend permissions</strong>: The UI cannot read files or run shell commands directly; all system operations run through typed Rust commands with strict archive safety checks.</li>
+            <li><strong class="text-[var(--fg)]">Public CI builds &amp; signed updates</strong>: Releases for Windows, macOS, and Linux are built publicly with SHA-256 checksums, build provenance attestations, and cryptographically signed auto-updates.</li>
             <li>
-              <strong class="text-[var(--fg)]">Account removal &amp; uninstall</strong>: Removing an account immediately deletes its local refresh token from Windows Credential Manager, invalidating local sign-in at once. To also revoke cloud-side Microsoft app consent, remove Lumi on your
+              <strong class="text-[var(--fg)]">Account removal &amp; uninstall</strong>: Removing an account clears its token from your OS vault immediately. You can also revoke cloud consent on your
               <a
                 href={LINKS.microsoftConsent}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold text-[var(--accent)] hover:underline"
+                class="font-semibold text-[var(--accent-text)] hover:underline"
               >
                 Microsoft account app permissions page ↗
-              </a>. Uninstalling preserves your game directory by default.
+              </a>. Uninstalling preserves your game folders by default.
             </li>
           </ul>
         </section>
@@ -209,28 +207,28 @@ const isZh = locale === "zh";
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
           <h2 class="text-xl font-bold text-[var(--fg)]">5. Vulnerability Reporting &amp; Contact</h2>
           <p>
-            Please do not disclose exploitable security vulnerabilities in public issues or chat channels. Report privately via
+            Please report security vulnerabilities privately via
             <a
               href={LINKS.securityAdvisory}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               GitHub Private Vulnerability Reporting
             </a>
             (or email{" "}
             <a
               href={LINKS.mailto}
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               {LINKS.email}
             </a>
-            ; target acknowledgement within 72 hours). General questions are welcome in
+            ; target response within 72 hours). General questions are welcome in
             <a
               href={LINKS.discussions}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-semibold text-[var(--accent)] hover:underline"
+              class="font-semibold text-[var(--accent-text)] hover:underline"
             >
               GitHub Discussions
             </a>.

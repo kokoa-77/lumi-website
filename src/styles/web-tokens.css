@@ -1,4 +1,4 @@
-/* Website 3.0 扩展视觉令牌（零外部 CDN 与在线字体，纯系统字体与 OKLCH 光学变量） */
+/* Website 3.4 扩展视觉令牌（零外部 CDN 与在线字体，纯系统字体与桌面端材质变量） */
 
 @view-transition {
   navigation: auto;
@@ -7,12 +7,11 @@
 :root {
   --iris-x: 92vw;
   --iris-y: 28px;
-  /* 官网专用（桌面端 3.4 起没有这两个）：弹层的进出时长、弹窗投影跟面板材质走 */
   --web-motion-overlay: 220ms;
   --web-shadow-dialog: var(--mat-panel-shadow);
 }
 
-/* 顶部玻璃岛滚动收束态 */
+/* 顶部悬浮导航岛滚动收束态 */
 #lumi-site-header {
   transition:
     max-width var(--motion-enter) var(--motion-ease-out),
@@ -26,11 +25,12 @@
 #lumi-site-header[data-condensed="true"] .lumi-floating-nav {
   height: 3.125rem;
   box-shadow:
-    inset 0 1px 0 oklch(100% 0 0 / 0.72),
-    0 14px 36px -14px oklch(15% 0.04 var(--accent-h) / 0.24);
+    inset 0 1px 0 var(--mat-float-sheen),
+    var(--mat-float-shadow),
+    var(--mat-float-glow);
 }
 
-/* 原生 HTML popover 快速菜单 */
+/* 原生 HTML popover 快速菜单（桌面端 3.4 面板材质） */
 .lumi-popover-menu {
   margin: 0;
   inset: auto;
@@ -38,10 +38,14 @@
   top: 4.5rem;
   right: max(1rem, calc((100vw - 64rem) / 2 + 1rem));
   border-radius: var(--r-panel);
-  border: 1px solid var(--line);
-  background-color: var(--overlay);
+  border: 1px solid var(--mat-panel-edge);
+  border-top-color: var(--mat-panel-edge-top);
+  border-bottom-color: var(--mat-panel-edge-bottom);
+  background-color: var(--mat-panel-solid);
   color: var(--fg);
-  box-shadow: var(--web-shadow-dialog);
+  box-shadow:
+    inset 0 1px 0 var(--mat-panel-sheen),
+    var(--web-shadow-dialog);
   opacity: 0;
   transform: translateY(-6px) scale(0.97);
   transition:
@@ -67,7 +71,7 @@
   border-radius: var(--r-badge);
 }
 
-/* 光圈主题切换动画（仅在支持 ViewTransition 且未开启减少动效时启用） */
+/* 光圈主题切换动画 */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 340ms;
