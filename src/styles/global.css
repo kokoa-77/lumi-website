@@ -339,9 +339,9 @@ html[data-fx="lite"] .lumi-mat-float {
 .lumi-hero-canvas {
   position: relative;
   background:
-    radial-gradient(68% 42% at 50% 6%, var(--glow) 0%, transparent 72%),
-    radial-gradient(48% 36% at 84% 18%, var(--ambient-bleed) 0%, transparent 74%),
-    radial-gradient(44% 34% at 16% 24%, var(--ambient-bleed) 0%, transparent 74%), var(--bg);
+    radial-gradient(72% 46% at 50% 0%, var(--glow) 0%, transparent 74%),
+    radial-gradient(50% 38% at 84% 12%, var(--ambient-bleed) 0%, transparent 74%),
+    radial-gradient(46% 36% at 16% 18%, var(--ambient-bleed) 0%, transparent 74%), var(--bg);
   transition: background var(--motion-page) var(--motion-ease-in-out);
 }
 
@@ -636,7 +636,7 @@ html[data-fx="lite"].lumi-js .lumi-reveal {
   width: 16px;
   height: 16px;
   border-radius: var(--r-pill);
-  background-color: var(--surface-elevated);
+  background-color: var(--surface);
   box-shadow: var(--mat-card-shadow);
   transform: translateX(0);
   transition: transform 200ms var(--motion-ease-out);

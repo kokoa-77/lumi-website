@@ -3,8 +3,10 @@ name: Sync Releases & Deploy Lumi Website
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [upstream-release]
   schedule:
-    # 每小时检查一次主仓的 GitHub Releases（公开仓库，Actions 分钟数免费）；标签没变时跳过构建和部署
+    # 兜底定时检查（GitHub 免费队列 cron 可能被限频延迟数小时，主仓发版时由 repository_dispatch 秒级触发）
     - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
@@ -65,7 +67,7 @@ jobs:
             const latestTag = rels[0]?.tag_name || "";
             fs.appendFileSync(out, `latest_tag=${latestTag}\n`);
 
-            if (event === "push" || (event === "workflow_dispatch" && force)) {
+            if (event === "push" || event === "repository_dispatch" || (event === "workflow_dispatch" && force)) {
               console.log(`Event=${event} force=${force} -> deploying (${latestTag}).`);
               fs.appendFileSync(out, "should_deploy=true\n");
               return;
@@ -73,8 +75,11 @@ jobs:
 
             let liveTag = "";
             try {
-              const liveRes = await fetch(`${siteUrl}/release-meta.json`, {
-                headers: { "User-Agent": "lumi-website-release-check" },
+              const liveRes = await fetch(`${siteUrl}/release-meta.json?t=${Date.now()}`, {
+                headers: {
+                  "User-Agent": "lumi-website-release-check",
+                  "Cache-Control": "no-cache",
+                },
               });
               if (liveRes.ok) {
                 const liveJson = await liveRes.json();

@@ -32,43 +32,43 @@ const navLinks = [
 ];
 ---
 
-{
-  locale === "en" && (
-    <div
-      id="lumi-zh-banner"
-      hidden
-      class="relative z-[60] border-b border-[var(--line-hairline)] bg-[var(--surface-2)] text-xs text-[var(--fg)]"
-    >
-      <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="text-[var(--fg-muted)]">{t.nav.zhBannerText}</span>
-          <a
-            href={zhHref}
-            data-lang-switch="zh"
-            class="lumi-btn-solid inline-flex items-center px-3 py-0.5 text-xs font-semibold no-underline"
-          >
-            {t.nav.zhBannerAction}
-          </a>
-        </div>
-        <button
-          type="button"
-          data-zh-dismiss
-          aria-label={t.nav.zhBannerClose}
-          class="lumi-pill inline-flex h-6 w-6 cursor-pointer items-center justify-center text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
-        >
-          ✕
-        </button>
-      </div>
-    </div>
-  )
-}
-
 <header
   id="lumi-site-header"
   data-condensed="false"
-  class="sticky top-3 z-50 mx-auto w-full max-w-5xl px-3 sm:px-5"
+  class="pointer-events-none fixed inset-x-0 top-3 z-50 mx-auto w-full max-w-5xl px-3 sm:px-5"
 >
-  <div class="lumi-floating-nav lumi-mat-float flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-4">
+  {
+    locale === "en" && (
+      <div
+        id="lumi-zh-banner"
+        hidden
+        class="lumi-mat-float pointer-events-auto mb-2 rounded-full px-4 py-1.5 text-xs text-[var(--fg)]"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[var(--fg-muted)]">{t.nav.zhBannerText}</span>
+            <a
+              href={zhHref}
+              data-lang-switch="zh"
+              class="lumi-btn-solid inline-flex items-center px-3 py-0.5 text-xs font-semibold no-underline"
+            >
+              {t.nav.zhBannerAction}
+            </a>
+          </div>
+          <button
+            type="button"
+            data-zh-dismiss
+            aria-label={t.nav.zhBannerClose}
+            class="lumi-pill inline-flex h-6 w-6 cursor-pointer items-center justify-center text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)]"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="lumi-floating-nav lumi-mat-float pointer-events-auto flex h-14 items-center justify-between gap-3 rounded-full px-3 sm:px-4">
     <a
       href={homeHref}
       class="group inline-flex shrink-0 items-center gap-2.5 pl-1 text-[var(--fg)] no-underline"
@@ -188,7 +188,7 @@ const navLinks = [
     </div>
   </div>
 
-  <div id="lumi-nav-popover" popover="auto" class="lumi-popover-menu w-60 p-2 text-xs">
+  <div id="lumi-nav-popover" popover="auto" class="lumi-popover-menu pointer-events-auto w-60 p-2 text-xs">
     <p class="px-2.5 py-1.5 font-semibold text-[var(--fg-muted)]">
       {isZh ? "快速导航" : "Explore Lumi"}
     </p>
@@ -224,7 +224,7 @@ const navLinks = [
   {/* 手机端导航条 */}
   <nav
     aria-label="Mobile"
-    class="lumi-mat-card lumi-no-scrollbar mt-2 flex items-center justify-between gap-1 overflow-x-auto rounded-full px-2 py-1 text-xs font-medium md:hidden"
+    class="lumi-mat-card lumi-no-scrollbar pointer-events-auto mt-2 flex items-center justify-between gap-1 overflow-x-auto rounded-full px-2 py-1 text-xs font-medium md:hidden"
   >
     {
       navLinks.map((item) => (
