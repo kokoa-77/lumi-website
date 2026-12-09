@@ -144,7 +144,6 @@ export interface Dict {
     title: string;
     subtitle: string;
     sourceNote: string;
-    viewPrivacyMd: string;
     viewSecurityMd: string;
   };
   press: {
@@ -199,11 +198,11 @@ const EN: Dict = {
   home: {
     metaTitle: "Lumi Launcher — Fast, Open-Source Minecraft: Java Edition Launcher",
     metaDesc:
-      "An independent, lightweight, open-source Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight into your world with automatic covers, mod timeline rollback, Lumi Lab tools, and zero telemetry.",
+      "An independent, lightweight, open-source Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight into your world with automatic covers, mod timeline rollback, and Lumi Lab tools.",
     heroBadge: "Windows · macOS · Linux · Free & GPL-3.0",
     heroHeadline: "Open the launcher.\nJump straight into your world.",
     heroSubtitle:
-      "An independent, lightweight Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight back into your last world with clean automatic covers, one-click mod rollback, handy Lab tools, and zero telemetry.",
+      "An independent, lightweight Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight back into your last world with clean automatic covers, one-click mod rollback, and handy Lab tools.",
     ctaDownload: "Download Lumi",
     ctaGitHub: "Source on GitHub",
     heroNotePrereview:
@@ -396,8 +395,8 @@ const EN: Dict = {
         desc: "Game session tokens pass privately into Java instead of sitting on the process command line where other apps could read them.",
       },
       {
-        title: "Zero Telemetry & Redacted Logs",
-        desc: "No tracking, no ads, and no backend user database. Logs automatically mask sensitive info before you save or share them.",
+        title: "Ad-Free & Redacted Logs",
+        desc: "No ads or pop-up promotions. Logs automatically mask sensitive info before you save or share them.",
       },
       {
         title: "Openly Built & Verifiable",
@@ -428,8 +427,8 @@ const EN: Dict = {
         a: "No. Lumi detects Java already on your computer or downloads the exact official version needed for your Minecraft version (from 1.8.9 to the latest release) — and automatically switches to a newer Java if a mod requires it.",
       },
       {
-        q: "Does Lumi collect telemetry or show ads?",
-        a: "No. Lumi has zero telemetry, zero ads, and no user-tracking server. This website runs no third-party analytics or ad scripts either.",
+        q: "Does Lumi show ads?",
+        a: "No. Lumi has no ads or promotional pop-ups, and this website runs no ad scripts either.",
       },
       {
         q: "Can I use Lumi alongside Prism, PCL, or HMCL?",
@@ -527,12 +526,11 @@ const EN: Dict = {
   privacy: {
     metaTitle: "Privacy & Security — Lumi Launcher",
     metaDesc:
-      "Zero telemetry, official Microsoft login, native Windows/macOS/Linux credential vaults, and private game session passing.",
+      "Official Microsoft login, native Windows/macOS/Linux credential vaults, private game session passing, and no ads.",
     title: "Privacy & Security",
     subtitle:
-      "Matches PRIVACY.md and SECURITY.md in our public repository: zero telemetry, no user database, and no ads.",
+      "Matches SECURITY.md in our public repository: credentials stay in your OS vault, and there are no ads.",
     sourceNote: "Source documents in the public repository:",
-    viewPrivacyMd: "PRIVACY.md on GitHub",
     viewSecurityMd: "SECURITY.md on GitHub",
   },
   press: {
@@ -544,7 +542,7 @@ const EN: Dict = {
       "Unlisted resource page for video creators, streamers, and reviewers. Feel free to use these screenshots and facts.",
     blurbTitle: "Short Introduction",
     blurbText:
-      "Lumi Launcher is a free, open-source (GPL-3.0) Minecraft: Java Edition launcher for Windows, macOS, and Linux built with Tauri 2, Rust, and React 19. Open straight into your latest world with automatic HUD-free covers, World Growth Albums, adaptive instance colors, one-click mod timeline rollback, 5 offline Lumi Lab tools, unified Modrinth & CurseForge discovery, and local cross-instance sync. Supports official Microsoft accounts only with zero telemetry.",
+      "Lumi Launcher is a free, open-source (GPL-3.0) Minecraft: Java Edition launcher for Windows, macOS, and Linux built with Tauri 2, Rust, and React 19. Open straight into your latest world with automatic HUD-free covers, World Growth Albums, adaptive instance colors, one-click mod timeline rollback, 5 offline Lumi Lab tools, unified Modrinth & CurseForge discovery, and local cross-instance sync. Supports official Microsoft accounts only.",
     factsTitle: "Quick Facts",
     facts: [
       {
@@ -557,7 +555,7 @@ const EN: Dict = {
       },
       { label: "Tech Stack", value: "Tauri 2 + Rust + React 19 + TypeScript" },
       { label: "License", value: "GPL-3.0-only (with Section 7 brand protection & TRADEMARK.md)" },
-      { label: "Telemetry / Ads", value: "Zero telemetry, zero ads, local-first" },
+      { label: "Ads", value: "No ads, local-first" },
       { label: "Source Repository", value: "github.com/kokoa-77/LumiLauncher" },
     ],
     assetsTitle: "Screenshots & Live Demo",
@@ -606,11 +604,11 @@ const ZH: Dict = {
   home: {
     metaTitle: "Lumi 微光启动器 — 轻快、开源的跨平台 Minecraft Java 版启动器",
     metaDesc:
-      "支持 Windows、macOS 与 Linux 的开源 Minecraft Java 版启动器。打开直达你的世界，自带自动封面、改动时间线一键回滚、微光实验室实用工具箱，零遥测零广告。",
+      "支持 Windows、macOS 与 Linux 的开源 Minecraft Java 版启动器。打开直达你的世界，自带自动封面、改动时间线一键回滚、微光实验室实用工具箱，没有广告。",
     heroBadge: "Windows · macOS · Linux · GPL-3.0 开源免费",
     heroHeadline: "点亮你的世界\n打开就有游戏可以点",
     heroSubtitle:
-      "一款轻快、开源的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。打开就是你上次的世界封面，界面随世界换色，改坏模组能按时间线一键撤回，还内置贴心的微光实验室，不收集任何遥测。",
+      "一款轻快、开源的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。打开就是你上次的世界封面，界面随世界换色，改坏模组能按时间线一键撤回，还内置贴心的微光实验室。",
     ctaDownload: "立即下载 Lumi",
     ctaGitHub: "查看 GitHub 源码",
     heroNotePrereview: "当前为历史预审构建，正式游玩请下载最新版本。",
@@ -793,8 +791,8 @@ const ZH: Dict = {
         desc: "启动游戏时通过专用管道私密交付会话令牌，不会把你的登录凭证暴露在进程命令行里。",
       },
       {
-        title: "零遥测 · 日志自动打码",
-        desc: "不收集使用习惯、没有广告弹窗、没有后台数据库；保存或分享排错日志时自动隐藏敏感信息。",
+        title: "无广告 · 日志自动打码",
+        desc: "没有广告和推广弹窗；保存或分享排错日志时自动隐藏敏感信息。",
       },
       {
         title: "全源码公开 · 透明构建",
@@ -825,8 +823,8 @@ const ZH: Dict = {
         a: "不用！Lumi 会自动找你电脑上已有的 Java，或者帮你一键装好对应的官方 Java（从经典 1.8.9 到最新大版本都省心）；如果某个新模组需要更高版本的 Java，启动前也会自动帮你切好。",
       },
       {
-        q: "Lumi 收不收集任何数据？有广告吗？",
-        a: "不收集任何遥测，也没有广告、推广弹窗或后台用户数据库；这个官网同样没有任何第三方统计和广告脚本。",
+        q: "Lumi 有广告吗？",
+        a: "没有。Lumi 没有广告和推广弹窗，这个官网也不放广告脚本。",
       },
       {
         q: "能和 PCL、HMCL 或 Prism 一起装在电脑上吗？",
@@ -904,12 +902,10 @@ const ZH: Dict = {
   privacy: {
     metaTitle: "隐私与安全 — Lumi 微光启动器",
     metaDesc:
-      "Lumi 微光启动器的隐私与安全说明：零遥测无广告，凭据交给 Windows / macOS / Linux 系统自带保险箱，游戏会话私密传递。",
+      "Lumi 微光启动器的隐私与安全说明：凭据交给 Windows / macOS / Linux 系统自带保险箱，游戏会话私密传递，没有广告。",
     title: "隐私与安全",
-    subtitle:
-      "与主仓 PRIVACY.md、SECURITY.md 保持一致：零遥测、无用户后台、无广告；凭据交由三端系统保险箱保管。",
+    subtitle: "与主仓 SECURITY.md 保持一致：凭据交由三端系统保险箱保管，没有广告。",
     sourceNote: "对应主仓公开原文：",
-    viewPrivacyMd: "查看主仓 PRIVACY.md",
     viewSecurityMd: "查看主仓 SECURITY.md",
   },
   press: {
@@ -921,7 +917,7 @@ const ZH: Dict = {
       "供 B 站 UP 主、评测作者和社区创作者取用。视频、直播或评测文章可直接使用 Lumi 名称、图标与高清实机截图，无需额外申请。",
     blurbTitle: "标准简介（可直接复制）",
     blurbText:
-      "Lumi Launcher 是一款免费、开源（GPL-3.0）的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。围绕「打开就有游戏可以点」打磨：首页自带无 HUD 自动世界封面与世界成长相册，界面随世界柔和换色，每次改模组都留有时间线支持一键撤回，内置微光实验室 5 个玩家实用工具，一站搜索 Modrinth / CurseForge / 数据包，还能纯本机跨实例同步键位与服务器。仅支持正版 Microsoft 账户，零遥测零广告。",
+      "Lumi Launcher 是一款免费、开源（GPL-3.0）的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。围绕「打开就有游戏可以点」打磨：首页自带无 HUD 自动世界封面与世界成长相册，界面随世界柔和换色，每次改模组都留有时间线支持一键撤回，内置微光实验室 5 个玩家实用工具，一站搜索 Modrinth / CurseForge / 数据包，还能纯本机跨实例同步键位与服务器。仅支持正版 Microsoft 账户，没有广告。",
     factsTitle: "核心参数速查",
     facts: [
       {
@@ -931,7 +927,7 @@ const ZH: Dict = {
       { label: "账号体系", value: "仅支持拥有 Minecraft Java 版的 Microsoft 正版账户" },
       { label: "技术底座", value: "Tauri 2 + 自研 Rust 核心 + React 19 + TypeScript" },
       { label: "开源许可", value: "GPL-3.0-only（附第 7 条品牌保护条款与 TRADEMARK.md）" },
-      { label: "遥测与广告", value: "零遥测、零广告、纯本地优先" },
+      { label: "广告", value: "无广告、纯本地优先" },
       { label: "开源仓库", value: "github.com/kokoa-77/LumiLauncher" },
     ],
     assetsTitle: "实机截图与在线试玩",

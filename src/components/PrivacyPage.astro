@@ -20,14 +20,6 @@ const isZh = locale === "zh";
     <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
       <span class="text-[var(--fg-muted)]">{p.sourceNote}</span>
       <a
-        href={LINKS.privacyRepo}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="lumi-btn-line px-3.5 py-1.5 font-semibold text-[var(--accent-text)] no-underline"
-      >
-        {p.viewPrivacyMd} ↗
-      </a>
-      <a
         href={LINKS.securityRepo}
         target="_blank"
         rel="noopener noreferrer"
@@ -44,20 +36,7 @@ const isZh = locale === "zh";
     isZh ? (
       <>
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">1. 我们不收集任何数据</h2>
-          <ul class="list-disc space-y-2 pl-5">
-            <li>
-              Lumi <strong class="text-[var(--fg)]">不收集</strong>任何遥测数据、使用统计、自动崩溃上报、广告标识、硬件指纹或个人隐私信息。
-            </li>
-            <li>
-              Lumi <strong class="text-[var(--fg)]">没有自建用户后台服务器</strong>，不会把你的账号凭据、世界存档、模组清单或个人设置上传到开发者的服务器。
-            </li>
-            <li>本官网同样不挂载第三方广告脚本、行为追踪 Cookie 或跨站统计。</li>
-          </ul>
-        </section>
-
-        <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">2. 仅保存在你本机的数据</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">1. 仅保存在你本机的数据</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li>
               <strong class="text-[var(--fg)]">账号摘要</strong>：显示名称、官方 Minecraft Java 版 UUID、当前选中账号以及缓存的官方皮肤与披风预览图。
@@ -72,8 +51,8 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">3. 外部网络连接说明</h2>
-          <p>Lumi 仅在你使用对应功能时连接必要的外部服务（请求头 User-Agent 为 <code>LumiLauncher/&lt;版本号&gt;</code>）：</p>
+          <h2 class="text-xl font-bold text-[var(--fg)]">2. 外部网络连接说明</h2>
+          <p>Lumi 主要会连接以下外部服务（请求头 User-Agent 为 <code>LumiLauncher/&lt;版本号&gt;</code>）：</p>
           <ul class="list-disc space-y-2 pl-5">
             <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang 官方服务</strong>：用于通过系统浏览器完成官方正版登录、Java 版游玩权核验、皮肤与披风管理及官方游戏文件下载。</li>
             <li><strong class="text-[var(--fg)]">模组加载器官方源</strong>（Fabric、Quilt、Forge、NeoForge、Legacy Fabric、Babric）：直接从各加载器官方源获取版本列表与文件。</li>
@@ -87,7 +66,7 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">4. 安全设计与透明构建</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">3. 安全设计与透明构建</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li><strong class="text-[var(--fg)]">游戏会话私密传递</strong>：核验通过的会话令牌与启动参数经由 Java 标准输入管道一次性交付，不会出现在系统进程命令行、环境变量或临时文件里。</li>
             <li><strong class="text-[var(--fg)]">最小前端权限</strong>：界面不直接读写文件系统或执行命令，全部由强类型 Rust 命令受控执行；解压外部整合包均严格防范路径越界与恶意压缩包。</li>
@@ -108,7 +87,7 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">5. 报告安全漏洞与联系维护者</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">4. 报告安全漏洞与联系维护者</h2>
           <p>
             请勿在公开 Issue 或聊天群披露可被利用的漏洞细节。请使用
             <a
@@ -142,20 +121,7 @@ const isZh = locale === "zh";
     ) : (
       <>
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">1. Data We Do NOT Collect</h2>
-          <ul class="list-disc space-y-2 pl-5">
-            <li>
-              Lumi does <strong class="text-[var(--fg)]">not</strong> collect telemetry, usage analytics, automatic crash beacons, advertising IDs, hardware fingerprints, or personal data.
-            </li>
-            <li>
-              Lumi operates <strong class="text-[var(--fg)]">no backend user database</strong> and never sends your credentials, saves, mod lists, or settings to any developer server.
-            </li>
-            <li>This website runs no third-party ad trackers or cross-site analytics cookies.</li>
-          </ul>
-        </section>
-
-        <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">2. Local Data Stored on Your Device</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">1. Local Data Stored on Your Device</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li>
               <strong class="text-[var(--fg)]">Account summary</strong>: Display name, official Minecraft: Java Edition UUID, active account selection, and cached official skin &amp; cape previews.
@@ -170,8 +136,8 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">3. External Network Connections</h2>
-          <p>Lumi connects only to external services required by features you initiate (User-Agent <code>LumiLauncher/&lt;version&gt;</code>):</p>
+          <h2 class="text-xl font-bold text-[var(--fg)]">2. External Network Connections</h2>
+          <p>Lumi mainly connects to the following external services (User-Agent <code>LumiLauncher/&lt;version&gt;</code>):</p>
           <ul class="list-disc space-y-2 pl-5">
             <li><strong class="text-[var(--fg)]">Microsoft / Xbox Live / Mojang Official Services</strong>: Official browser sign-in, Java Edition ownership check, skin/cape profile management, and official game/runtime downloads.</li>
             <li><strong class="text-[var(--fg)]">Mod loader sources</strong> (Fabric, Quilt, Forge, NeoForge, Legacy Fabric, Babric): Direct access to each loader's official repository and CDN.</li>
@@ -185,7 +151,7 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">4. Security &amp; Transparent Builds</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">3. Security &amp; Transparent Builds</h2>
           <ul class="list-disc space-y-2 pl-5">
             <li><strong class="text-[var(--fg)]">Private Java <code>stdin</code> session pipe</strong>: Session tokens and game arguments pass privately via standard input instead of appearing on the process command line or in temp files.</li>
             <li><strong class="text-[var(--fg)]">Minimal frontend permissions</strong>: The UI cannot read files or run shell commands directly; all system operations run through typed Rust commands with strict archive safety checks.</li>
@@ -205,7 +171,7 @@ const isZh = locale === "zh";
         </section>
 
         <section class="lumi-panel space-y-3 p-6 sm:p-8">
-          <h2 class="text-xl font-bold text-[var(--fg)]">5. Vulnerability Reporting &amp; Contact</h2>
+          <h2 class="text-xl font-bold text-[var(--fg)]">4. Vulnerability Reporting &amp; Contact</h2>
           <p>
             Please report security vulnerabilities privately via
             <a

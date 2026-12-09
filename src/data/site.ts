@@ -75,7 +75,6 @@ export const LINKS = {
   trademark: "https://github.com/kokoa-77/LumiLauncher/blob/main/TRADEMARK.md",
   trademarkZh:
     "https://github.com/kokoa-77/LumiLauncher/blob/main/TRADEMARK.md#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87",
-  privacyRepo: "https://github.com/kokoa-77/LumiLauncher/blob/main/PRIVACY.md",
   securityRepo: "https://github.com/kokoa-77/LumiLauncher/blob/main/SECURITY.md",
   discord: "https://discord.gg/vrAQ7HwUCw",
   qqGroup: "https://qm.qq.com/q/vSHOPvOKt2",
