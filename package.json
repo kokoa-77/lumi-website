@@ -15,7 +15,8 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "check:budget": "node scripts/check-budget.mjs",
-    "check": "pnpm run lint && pnpm run check:astro && pnpm run build && pnpm run check:budget"
+    "test": "node --test scripts/*.test.mjs",
+    "check": "pnpm run lint && pnpm run test && pnpm run check:astro && pnpm run build && pnpm run check:budget"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.17",

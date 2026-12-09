@@ -136,6 +136,9 @@ jobs:
           restore-keys: |
             astro-assets-${{ runner.os }}-
 
+      - name: Test release scripts
+        run: pnpm run test
+
       - name: Sync latest release & verify SHA-256 checksums
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

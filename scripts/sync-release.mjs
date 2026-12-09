@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
+import { rewriteUpdateManifest } from "./update-manifest.mjs";
+
 const UPSTREAM_REPO = process.env.UPSTREAM_REPO || "kokoa-77/LumiLauncher";
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || "";
 const DOWNLOAD_ASSETS = process.env.SYNC_DOWNLOAD_ASSETS !== "false";
@@ -11,6 +13,15 @@ const ROOT = process.cwd();
 const GENERATED_JSON_PATH = path.join(ROOT, "src", "data", "releases.generated.json");
 const FALLBACK_JSON_PATH = path.join(ROOT, "src", "data", "releases.fallback.json");
 const PUBLIC_DOWNLOAD_ROOT = path.join(ROOT, "public", "download");
+
+const SITE_URL = process.env.SITE_URL || "https://lumilauncher.org";
+const PAGES_URL = process.env.PAGES_URL || "https://lumilauncher.pages.dev";
+// 启动器检查更新依次读这两份清单，都读不到再退回 GitHub（地址写在启动器 app/src-tauri/src/updates.rs 的 RELEASE_FEEDS）。
+// 已经装出去的版本会一直读这里，文件名和位置不能再改。
+const UPDATE_MANIFESTS = [
+  ["latest.json", SITE_URL],
+  ["latest-pages.json", PAGES_URL],
+];
 
 function githubHeaders(accept = "application/vnd.github+json") {
   const headers = {
@@ -82,6 +93,51 @@ async function downloadBuffer(url) {
   }
   const ab = await res.arrayBuffer();
   return Buffer.from(ab);
+}
+
+// 只认 GitHub 标成「最新版」的发布：老版本启动器读的也是这一份
+async function fetchLatestUpdateManifest() {
+  const res = await fetch(`https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest`, {
+    headers: githubHeaders(),
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    throw new Error(`GitHub API releases/latest failed: HTTP ${res.status} ${res.statusText}`);
+  }
+  const release = await res.json();
+  const asset = (release.assets || []).find((a) => a.name === "latest.json");
+  if (!asset) return null;
+  return (await downloadBuffer(asset.browser_download_url)).toString("utf8");
+}
+
+// 清单有问题时只跳过清单、照常部署网站：启动器读不到这两份会自己退回 GitHub
+function publishUpdateManifests(text, hosted, siteVersion) {
+  let outputs;
+  try {
+    const manifest = JSON.parse(text);
+    outputs = UPDATE_MANIFESTS.map(([fileName, origin]) => [
+      fileName,
+      rewriteUpdateManifest(manifest, origin, hosted),
+    ]);
+  } catch (err) {
+    console.warn(`::warning::[sync-release] Update manifests skipped: ${err.message}`);
+    return;
+  }
+  const { version } = outputs[0][1];
+  if (version !== siteVersion) {
+    console.warn(
+      `::warning::[sync-release] latest.json is ${version} but the site hosts ${siteVersion}; its packages download from GitHub.`,
+    );
+  }
+  fs.mkdirSync(PUBLIC_DOWNLOAD_ROOT, { recursive: true });
+  for (const [fileName, manifest] of outputs) {
+    fs.writeFileSync(
+      path.join(PUBLIC_DOWNLOAD_ROOT, fileName),
+      `${JSON.stringify(manifest, null, 2)}\n`,
+      "utf8",
+    );
+    console.log(`[sync-release] Wrote public/download/${fileName} (update ${manifest.version}).`);
+  }
 }
 
 async function main() {
@@ -204,6 +260,21 @@ async function main() {
 
   const installer = await processBinary(installerAsset, "installer");
   const portable = await processBinary(portableAsset, "portable");
+
+  const hosted = new Map(
+    [installer, portable]
+      .filter((item) => item?.sitePath)
+      .map((item) => [item.githubUrl, item.sitePath]),
+  );
+  const manifestText = await fetchLatestUpdateManifest();
+  if (manifestText) {
+    publishUpdateManifests(manifestText, hosted, cleanVersion);
+  } else {
+    console.warn(
+      "::warning::[sync-release] Latest release has no latest.json; update manifests were not published.",
+    );
+  }
+
   const platforms = {
     windowsArm64Installer: registerRemoteBinary(extraAssets.windowsArm64Installer),
     windowsArm64Portable: registerRemoteBinary(extraAssets.windowsArm64Portable),
