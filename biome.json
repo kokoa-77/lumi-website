@@ -8,6 +8,7 @@
       "!node_modules",
       "!public/download",
       "!public/demo-app",
+      "!public/data/zh-names.json",
       "!src/styles/tokens.css",
       "!src/data/releases.generated.json"
     ]

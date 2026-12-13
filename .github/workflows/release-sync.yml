@@ -157,6 +157,9 @@ jobs:
           fi
           echo "Building /demo from upstream ref: $UI_REF"
           git clone --depth 1 --branch "$UI_REF" "https://github.com/${UPSTREAM_REPO}.git" .tmp-upstream
+          mkdir -p public/data
+          cp .tmp-upstream/crates/lumi-content/data/zh-names.json public/data/zh-names.json
+          node -e "const fs=require('fs'); const raw=fs.readFileSync('public/data/zh-names.json'); if (raw.byteLength > 4*1024*1024) throw new Error('zh-names.json exceeds 4 MiB limit'); const d=JSON.parse(raw.toString('utf8')); if (d.format !== 1 || !Array.isArray(d.entries) || d.entries.length === 0) throw new Error('invalid zh-names.json');"
           pnpm --dir .tmp-upstream install --frozen-lockfile
           UPSTREAM_APP_DIR="$PWD/.tmp-upstream/app" pnpm run build:demo
           rm -rf .tmp-upstream
