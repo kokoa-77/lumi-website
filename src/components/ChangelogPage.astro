@@ -2,6 +2,7 @@
 import { getDict } from "../data/i18n";
 import type { Locale } from "../data/site";
 import { formatBytes, formatDate, getReleases, localizedPath, localizeRelease } from "../data/site";
+import { parseReleaseBlocks } from "../lib/changelogMarkdown";
 
 interface Props {
   locale: Locale;
@@ -12,55 +13,7 @@ const t = getDict(locale);
 const c = t.changelog;
 const { releases } = getReleases();
 const rssHref = locale === "zh" ? "/zh/rss.xml" : "/rss.xml";
-const downloadHref = `${localizedPath(locale, "/")}#download`;
-
-type InlinePart = { code: boolean; value: string };
-
-function splitInlineCode(text: string): InlinePart[] {
-  const parts: InlinePart[] = [];
-  const regex = /`([^`]+)`/g;
-  let last = 0;
-  for (const match of text.matchAll(regex)) {
-    const idx = match.index ?? 0;
-    if (idx > last) {
-      parts.push({ code: false, value: text.slice(last, idx) });
-    }
-    parts.push({ code: true, value: match[1] ?? "" });
-    last = idx + match[0].length;
-  }
-  if (last < text.length) {
-    parts.push({ code: false, value: text.slice(last) });
-  }
-  return parts.length > 0 ? parts : [{ code: false, value: text }];
-}
-
-function renderReleaseLines(
-  body: string,
-): Array<{ type: "h3" | "quote" | "li" | "p"; parts: InlinePart[] }> {
-  const blocks: Array<{ type: "h3" | "quote" | "li" | "p"; parts: InlinePart[] }> = [];
-  for (const raw of body.split(/\r?\n/)) {
-    const line = raw.trim();
-    if (!line || line === ">" || line === "---") continue;
-    if (line.startsWith("### ")) {
-      blocks.push({ type: "h3", parts: splitInlineCode(line.slice(4).trim()) });
-    } else if (line.startsWith("## ")) {
-      blocks.push({ type: "h3", parts: splitInlineCode(line.slice(3).trim()) });
-    } else if (line.startsWith("> ")) {
-      blocks.push({
-        type: "quote",
-        parts: splitInlineCode(line.slice(2).replace(/\*\*/g, "").trim()),
-      });
-    } else if (line.startsWith("- ") || line.startsWith("* ")) {
-      blocks.push({
-        type: "li",
-        parts: splitInlineCode(line.slice(2).replace(/\*\*/g, "").trim()),
-      });
-    } else {
-      blocks.push({ type: "p", parts: splitInlineCode(line.replace(/\*\*/g, "").trim()) });
-    }
-  }
-  return blocks;
-}
+const downloadHref = localizedPath(locale, "/download");
 ---
 
 <section class="lumi-subpage-hero pb-10 pt-32 md:pt-28">
@@ -91,7 +44,7 @@ function renderReleaseLines(
     releases.map((rel, idx) => {
       const localized = localizeRelease(rel, locale);
       const displayName = localized.name;
-      const blocks = renderReleaseLines(localized.body);
+      const blocks = parseReleaseBlocks(localized.body);
       const kindLabel = t.releaseKind[rel.kind];
       return (
         <article
@@ -154,15 +107,43 @@ function renderReleaseLines(
               <p>{c.emptyNotice}</p>
             ) : (
               blocks.map((b) => {
-                const content = b.parts.map((part) =>
-                  part.code ? (
-                    <code class="rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-xs text-[var(--fg)]">
-                      {part.value}
-                    </code>
-                  ) : (
-                    part.value
-                  ),
-                );
+                const content = b.tokens.map((tok) => {
+                  if (tok.type === "code") {
+                    return (
+                      <code class="rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-xs text-[var(--fg)]">
+                        {tok.value}
+                      </code>
+                    );
+                  }
+                  if (tok.type === "bold") {
+                    return (
+                      <strong class="font-semibold text-[var(--fg)]">
+                        {tok.children.map((ch) =>
+                          ch.type === "code" ? (
+                            <code class="rounded bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-xs text-[var(--fg)]">
+                              {ch.value}
+                            </code>
+                          ) : (
+                            ch.value
+                          ),
+                        )}
+                      </strong>
+                    );
+                  }
+                  if (tok.type === "link") {
+                    return (
+                      <a
+                        href={tok.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-medium text-[var(--accent-text)] underline underline-offset-4 hover:opacity-80"
+                      >
+                        {tok.label}
+                      </a>
+                    );
+                  }
+                  return tok.value;
+                });
                 if (b.type === "h3") {
                   return <h3 class="pt-2 text-sm font-bold text-[var(--fg)]">{content}</h3>;
                 }

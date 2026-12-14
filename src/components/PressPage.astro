@@ -7,6 +7,7 @@ import enDetailLight from "../assets/screenshots/en/03-detail-light.png";
 import enDiscoverLight from "../assets/screenshots/en/04-discover-light.png";
 import enSyncLight from "../assets/screenshots/en/05-sync-light.png";
 import enLabLight from "../assets/screenshots/en/06-lab-light.png";
+import enLinkLight from "../assets/screenshots/en/07-link-light.png";
 import shotBanner from "../assets/screenshots/social-preview.png";
 import zhHomeDark from "../assets/screenshots/zh/01-home-dark.png";
 import zhHomeLight from "../assets/screenshots/zh/01-home-light.png";
@@ -15,6 +16,7 @@ import zhDetailLight from "../assets/screenshots/zh/03-detail-light.png";
 import zhDiscoverLight from "../assets/screenshots/zh/04-discover-light.png";
 import zhSyncLight from "../assets/screenshots/zh/05-sync-light.png";
 import zhLabLight from "../assets/screenshots/zh/06-lab-light.png";
+import zhLinkLight from "../assets/screenshots/zh/07-link-light.png";
 import { getDict } from "../data/i18n";
 import type { Locale } from "../data/site";
 import { LINKS } from "../data/site";
@@ -36,6 +38,10 @@ const shots = [
   {
     src: isZh ? zhInstancesLight : enInstancesLight,
     label: isZh ? "浅色实例库" : "Instance Library",
+  },
+  {
+    src: isZh ? zhLinkLight : enLinkLight,
+    label: isZh ? "Lumi 联机好友串门" : "Lumi Link Co-op",
   },
   {
     src: isZh ? zhLabLight : enLabLight,
@@ -75,7 +81,7 @@ const paletteSwatches = isZh
       {
         name: "晴瓷浅底 / 黑曜夜空",
         token: "--bg · day/night",
-        oklch: "96.6% / 14.2%",
+        oklch: "96.6% / 14.5%",
         swatchStyle: "background: var(--bg)",
       },
     ]
@@ -101,7 +107,7 @@ const paletteSwatches = isZh
       {
         name: "Porcelain / Obsidian",
         token: "--bg · day/night",
-        oklch: "96.6% / 14.2%",
+        oklch: "96.6% / 14.5%",
         swatchStyle: "background: var(--bg)",
       },
     ];
@@ -228,24 +234,22 @@ const paletteSwatches = isZh
   </div>
 </section>
 
-<script is:inline>
-  (() => {
-    for (const btn of document.querySelectorAll("[data-copy-text]")) {
-      btn.addEventListener("click", async () => {
-        const text = btn.getAttribute("data-copy-text");
-        if (!text) return;
-        const copyLabel = btn.getAttribute("data-copy-label") || "Copy";
-        const copiedLabel = btn.getAttribute("data-copied-label") || "Copied";
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = copiedLabel;
-          setTimeout(() => {
-            btn.textContent = copyLabel;
-          }, 1800);
-        } catch {
-          // 忽略剪贴板受限
-        }
-      });
-    }
-  })();
+<script>
+  for (const btn of document.querySelectorAll("[data-copy-text]")) {
+    btn.addEventListener("click", async () => {
+      const text = btn.getAttribute("data-copy-text");
+      if (!text) return;
+      const copyLabel = btn.getAttribute("data-copy-label") || "Copy";
+      const copiedLabel = btn.getAttribute("data-copied-label") || "Copied";
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = copiedLabel;
+        window.setTimeout(() => {
+          btn.textContent = copyLabel;
+        }, 1800);
+      } catch {
+        // 忽略剪贴板受限
+      }
+    });
+  }
 </script>

@@ -10,6 +10,11 @@ export default defineConfig({
   trailingSlash: "always",
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // 严格 CSP (script-src 'self') 下禁止将 <script> 模块内联进 HTML
+      assetsInlineLimit: (filePath) =>
+        filePath.endsWith(".js") || filePath.endsWith(".mjs") ? false : undefined,
+    },
   },
   integrations: [
     sitemap({

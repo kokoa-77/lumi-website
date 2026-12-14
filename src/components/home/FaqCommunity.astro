@@ -9,10 +9,39 @@ interface Props {
 }
 
 const { data } = Astro.props;
-const { isZh, h } = data;
+const { isZh, h, latest, kindLabel, downloadHref, demoHref } = data;
 ---
 
-<section id="faq" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-22">
+{/* 轻量收尾下载引导条（保留 id="download" 兼容历史外链，主交互统一进入独立 /download/ 页） */}
+<section id="download" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-10 sm:px-6">
+  <div class="lumi-mat-panel flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-9">
+    <div>
+      <span class="lumi-tabular inline-block rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]">
+        {latest.tag} · {kindLabel}
+      </span>
+      <h2 class="mt-2.5 text-2xl font-black tracking-[-0.025em] text-[var(--fg)] sm:text-3xl">
+        {isZh ? "准备好点亮你的世界了吗？" : "Ready to jump back into your world?"}
+      </h2>
+      <p class="mt-1.5 text-sm text-[var(--fg-muted)]">
+        {
+          isZh
+            ? "支持 Windows、macOS 与 Linux 全平台，也可先在浏览器里直接体验。"
+            : "Available for Windows, macOS, and Linux — or explore the interactive demo in your browser first."
+        }
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-wrap items-center gap-3">
+      <a href={downloadHref} class="lumi-btn-solid inline-flex h-11 items-center gap-2 px-6 text-sm font-bold no-underline">
+        <span>↓ {isZh ? "前往下载页" : "Download Lumi"}</span>
+      </a>
+      <a href={demoHref} class="lumi-btn-line inline-flex h-11 items-center px-5 text-sm font-semibold no-underline">
+        {isZh ? "在线试玩" : "Live Demo"}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
   <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
     <div class="lg:col-span-4">
       <div class="lg:sticky lg:top-28">
@@ -33,31 +62,22 @@ const { isZh, h } = data;
     <div class="space-y-3 lg:col-span-8">
       {
         h.faqs.map((item, idx) => (
-          <div class="lumi-acc-item lumi-mat-card px-5 py-4" data-open={idx === 0 ? "true" : "false"}>
-            <button
-              type="button"
-              data-acc-trigger
-              aria-expanded={idx === 0 ? "true" : "false"}
-              class="flex w-full cursor-pointer items-center gap-3 text-left text-sm font-bold text-[var(--fg)] sm:text-[15px]"
-            >
-              <span class="lumi-acc-arrow inline-block shrink-0 text-[10px] text-[var(--accent-text)]">
+          <details class="lumi-faq-item lumi-mat-card px-5 py-4" open={idx === 0}>
+            <summary class="flex w-full cursor-pointer list-none items-center gap-3 text-left text-sm font-bold text-[var(--fg)] sm:text-[15px]">
+              <span class="lumi-faq-arrow inline-block shrink-0 text-[10px] text-[var(--accent-text)]" aria-hidden="true">
                 ▶
               </span>
               <span>{item.q}</span>
-            </button>
-            <div class="lumi-acc-body">
-              <div class="lumi-acc-inner">
-                <p class="pt-3 pl-5 text-sm leading-relaxed text-[var(--fg-muted)]">{item.a}</p>
-              </div>
-            </div>
-          </div>
+            </summary>
+            <p class="pt-3 pl-5 text-sm leading-relaxed text-[var(--fg-muted)]">{item.a}</p>
+          </details>
         ))
       }
     </div>
   </div>
 </section>
 
-<section id="community" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-22">
+<section id="community" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
   <div class="grid items-center gap-10 lg:grid-cols-12">
     <div class="lg:col-span-5">
       <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
@@ -101,7 +121,6 @@ const { isZh, h } = data;
       </div>
     </div>
 
-    {/* 3.4 整齐白瓷/黑曜石三列社区卡（告别歪斜卡片） */}
     <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
       <div class="lumi-mat-card flex flex-col justify-between p-5" data-lift>
         <div>

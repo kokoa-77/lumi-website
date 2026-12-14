@@ -11,78 +11,8 @@ const { data } = Astro.props;
 const { isZh, h, privacyHref } = data;
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-22">
-  {/* 06 · 轻快省心 + 官方源直连 */}
-  <div class="lumi-reveal">
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
-        {isZh ? "06 · 轻快省心 · 官方直连" : "06 · FAST, CLEAN & OFFICIAL"}
-      </p>
-      <h2 class="lumi-balance mt-2 text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-4xl">
-        {isZh ? "启动快、下载稳，不塞任何多余东西" : "Quick to launch, clean downloads, zero bloat"}
-      </h2>
-      <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
-        {
-          isZh
-            ? "所有游戏本体、加载器和模组都直连官方源并逐个核对文件，Java 自动帮你配齐，装完就能玩。"
-            : "Every game file, loader, and mod downloads straight from official sources with checksum verification and automatic Java setup."
-        }
-      </p>
-    </div>
-
-    <div class="mt-9 grid gap-4 sm:grid-cols-3">
-      <div class="lumi-mat-card p-6" data-lift>
-        <p class="text-xs font-bold tracking-wider text-[var(--accent-text)] uppercase">
-          {isZh ? "三端顺滑 · 自动配 Java" : "3 PLATFORMS · AUTO JAVA"}
-        </p>
-        <h3 class="mt-2 text-base font-bold text-[var(--fg)]">
-          {isZh ? "不用折腾环境变量" : "Zero Java setup headaches"}
-        </h3>
-        <p class="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">
-          {
-            isZh
-              ? "从经典 1.8.9 到最新正式版与快照，自动找好或一键装齐对应 Java；遇到新模组要求更高版 Java 也会自动帮你切好。"
-              : "Matches or installs the right official Java from classic 1.8.9 to the latest snapshots — and switches up automatically if a mod needs a newer version."
-          }
-        </p>
-      </div>
-
-      <div class="lumi-mat-card p-6" data-lift>
-        <p class="text-xs font-bold tracking-wider text-[var(--accent-text)] uppercase">
-          {isZh ? "官方源直连 · 分段加速" : "DIRECT OFFICIAL DOWNLOADS"}
-        </p>
-        <h3 class="mt-2 text-base font-bold text-[var(--fg)]">
-          {isZh ? "下载稳，断点能续传" : "Fast, verified & resumable"}
-        </h3>
-        <p class="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">
-          {
-            isZh
-              ? "直连 Mojang、Modrinth、CurseForge 与各加载器官方接口，支持多线程分段加速、系统代理与一键网络诊断，每个文件都校验指纹。"
-              : "Connects straight to Mojang, Modrinth, CurseForge, and official loaders with multi-part downloads, proxy support, and file hash checks."
-          }
-        </p>
-      </div>
-
-      <div class="lumi-mat-card p-6" data-lift>
-        <p class="text-xs font-bold tracking-wider text-[var(--accent-text)] uppercase">
-          {isZh ? "内置 3D 皮肤与披风工坊" : "BUILT-IN 3D SKIN & CAPE STUDIO"}
-        </p>
-        <h3 class="mt-2 text-base font-bold text-[var(--fg)]">
-          {isZh ? "换皮肤、切披风不用开网页" : "Preview skins & capes right inside"}
-        </h3>
-        <p class="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">
-          {
-            isZh
-              ? "直接在启动器里 3D 旋转预览、上传正版皮肤与切换官方披风，换完立刻就能进游戏看效果。"
-              : "Rotate, upload official skins, and switch capes in a built-in 3D viewer without opening a browser."
-          }
-        </p>
-      </div>
-    </div>
-  </div>
-
-  {/* 07 · 安心与透明 */}
-  <div class="lumi-reveal lumi-mat-panel mt-14 p-6 sm:p-8 lg:p-10">
+<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+  <div class="lumi-reveal lumi-mat-panel p-6 sm:p-8 lg:p-10">
     <div class="grid items-start gap-8 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
@@ -94,52 +24,14 @@ const { isZh, h, privacyHref } = data;
         <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
           {
             isZh
-              ? "登录凭证交给你的系统自带保险箱保管，不写明文；点右边的小演示，看看游戏启动时怎么保护你的登录令牌。"
-              : "Your login stays inside your OS vault, never in plain text. Toggle the demo to see how Lumi keeps your session token off the command line."
+              ? "采用 Rust 核心与 Tauri 2 构建，启动轻快、无广告，登录凭据交由三端系统自带保险箱保管，全部下载直连官方源并核对哈希。"
+              : "Built with Rust and Tauri 2 for fast startup and zero ads. Tokens stay in your OS vault and every file verifies against official checksums."
           }
         </p>
 
-        {/* 会话保护与日志打码小演示 */}
-        <div class="lumi-mat-well mt-5 p-4">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[var(--fg)]">
-              {isZh ? "看看进程命令行里有什么" : "What other apps see"}
-            </span>
-            <button
-              type="button"
-              id="lumi-redact-btn"
-              data-mode="pipe"
-              data-label-pipe={isZh ? "对比传统启动" : "Compare classic"}
-              data-label-proc={isZh ? "看 Lumi 怎么传" : "Show Lumi mode"}
-              data-cmd-pipe="java -Xmx4G -cp bootstrap.jar com.lumilauncher.bootstrap.SessionPipe"
-              data-log-pipe={isZh
-                ? "登录令牌走私密管道直达游戏，其他程序完全看不到 · 日志自动打码为 <redacted>"
-                : "Session token passes privately via stdin — hidden from process lists & logs (<redacted>)"}
-              data-cmd-proc="java -Xmx4G ... --accessToken eyJhbGciOi... (明文暴露在命令行)"
-              data-log-proc={isZh
-                ? "传统方式会把令牌拼在启动命令里，电脑上其他程序能直接扫到"
-                : "Classic launches place --accessToken on the command line where other processes can read it"}
-              class="lumi-btn-line cursor-pointer px-3 py-1 text-[11px] font-semibold"
-            >
-              {isZh ? "对比传统启动" : "Compare classic"}
-            </button>
-          </div>
-          <pre
-            id="lumi-redact-cmd"
-            class="mt-3 overflow-x-auto rounded-[var(--r-badge)] border border-[var(--line-hairline)] bg-[var(--surface)] p-2.5 text-[11px] leading-relaxed text-[var(--fg)]"
-          >java -Xmx4G -cp bootstrap.jar com.lumilauncher.bootstrap.SessionPipe</pre>
-          <p id="lumi-redact-log" class="mt-2 text-[11px] leading-relaxed text-[var(--fg-muted)]">
-            {
-              isZh
-                ? "登录令牌走私密管道直达游戏，其他程序完全看不到 · 日志自动打码为 <redacted>"
-                : "Session token passes privately via stdin — hidden from process lists & logs (<redacted>)"
-            }
-          </p>
-        </div>
-
         <a
           href={privacyHref}
-          class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] no-underline hover:underline"
+          class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-text)] no-underline hover:underline"
         >
           {isZh ? "阅读完整隐私与安全说明 →" : "Read full Privacy & Security details →"}
         </a>

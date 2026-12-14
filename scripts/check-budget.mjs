@@ -17,6 +17,8 @@ const FORBIDDEN_EXTERNAL_PATTERNS = [
 
 const HOME_PAGES = ["index.html", "zh/index.html"];
 const SUB_PAGES = [
+  "download/index.html",
+  "zh/download/index.html",
   "demo/index.html",
   "zh/demo/index.html",
   "privacy/index.html",
@@ -31,6 +33,8 @@ const SUB_PAGES = [
 const REQUIRED_PAGES = [
   "index.html",
   "zh/index.html",
+  "download/index.html",
+  "zh/download/index.html",
   "demo/index.html",
   "zh/demo/index.html",
   "demo-app/index.html",
@@ -63,11 +67,11 @@ function checkPageJsBudget(relHtml) {
 
   let totalGzip = 0;
 
-  // 统计内联 <script>
+  // 严格禁止内联 <script>（配合 CSP script-src 'self'）
   const inlineMatches = html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi);
   for (const m of inlineMatches) {
     if (m[1]?.trim()) {
-      totalGzip += zlib.gzipSync(Buffer.from(m[1], "utf8")).length;
+      throw new Error(`Forbidden inline <script> found in ${relHtml} (violates strict CSP)`);
     }
   }
 

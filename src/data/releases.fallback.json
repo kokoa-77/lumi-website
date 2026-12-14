@@ -1,97 +1,1176 @@
 {
-  "generatedAt": "2026-11-27T07:40:00.037Z",
+  "generatedAt": "2026-12-09T19:41:26.344Z",
   "repo": "kokoa-77/LumiLauncher",
   "latest": {
-    "tag": "v0.7.0",
-    "version": "0.7.0",
-    "name": "Lumi Launcher v0.7.0 (Pre-release)",
+    "tag": "v0.9.4",
+    "version": "0.9.4",
+    "name": "Lumi Launcher v0.9.4 (Pre-release)",
     "kind": "beta",
-    "prerelease": true,
-    "publishedAt": "2026-11-27T07:22:54Z",
-    "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.7.0",
-    "body": "## English\r\n\r\nFirst public pre-release following Mojang's official AppID allowlist approval — ready for official Minecraft: Java Edition sign-in and play out of the box.\r\n\r\n> **Note:** Official Microsoft sign-in is now live. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔐 **Login System v2 & Official Skin/Cape Studio** — Upgraded to OAuth 2.1 + PKCE with native Passkey / Windows Hello support, sign-in progress feedback, Account Security Center, session pre-warming, and a built-in official 3D Skin & Cape Studio.\r\n- ⚡ **Next-Gen Official Download Engine** — Rebuilt official-source downloads with multi-segment acceleration, adaptive concurrency, resumable transfers, RFC 8484 DoH, live proxy watching, and a real-time Task Center cockpit.\r\n- 🕰️ **Full Version Matrix & Legacy Loaders** — Expanded support to Release, Snapshot, April Fools, and Beta/Alpha versions, adding Legacy Forge (1.5.2–1.12.2), Legacy Fabric, and Babric alongside Fabric, NeoForge, Forge, and Quilt.\r\n- 📦 **Complete Modpack Lifecycle** — Added MultiMC / Prism `.zip` import (`patches/*.json`), an instance version/loader upgrade wizard (in-place or cloned), 3-way lossless modpack updates with one-click rollback, and 4-format export with privacy filters.\r\n- 🛡️ **Visual Safety Net & Instance Notes** — Added a visual change & launch timeline with one-click rollback, reverse mod dependency hints with orphan cleanup, and per-instance notes.\r\n- 🌐 **New Official Website** — Now live at [https://lumilauncher.org](https://lumilauncher.org), with updated privacy, security, and license documentation.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n通过 Mojang 官方 AppID 白名单审核后的首个公开内测版本，安装后开箱即可使用正版 Microsoft 账户登录并游玩 Minecraft: Java Edition。\r\n\r\n> **说明：** 官方 Microsoft 正版登录现已正式可用。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔐 **登录系统 v2 与官方 3D 皮肤披风工坊** — 升级至 OAuth 2.1 + PKCE 双栈回环流程，原生支持系统浏览器 Passkey / Windows Hello，新增登录进度提示、账户安全中心、短时会话预热及内置官方 3D 皮肤与披风工坊。\r\n- ⚡ **新一代官方源下载引擎** — 重构官方源下载链路，支持大文件分段并发加速、自适应并发调度、断点续传、RFC 8484 DoH、系统代理实时监听与全新实时任务驾驶舱。\r\n- 🕰️ **全版本矩阵与怀旧加载器** — 覆盖正式版、快照、愚人节版本与远古 Beta / Alpha，并在 Fabric、NeoForge、Forge、Quilt 之外新增 Legacy Forge（1.5.2–1.12.2）、Legacy Fabric 与 Babric。\r\n- 📦 **整合包全生命周期升级** — 新增 MultiMC / Prism `.zip` 导入（含 `patches/*.json` 补丁引擎）、实例版本/加载器升级向导（支持原地或克隆升级）、三方比对无损整合包更新与一键回滚，以及 4 格式导出与隐私项过滤。\r\n- 🛡️ **可视化改动时间线与实例笔记** — 改动快照与启动记录融合展示支持一键回滚，新增模组反向依赖提示与孤儿前置清理，以及每实例独立的实例笔记。\r\n- 🌐 **全新官方网站上线** — 官方域名 [https://lumilauncher.org/zh/](https://lumilauncher.org/zh/) 正式启用，同步更新隐私、安全与许可文档。",
-    "anchor": "v0-7-0",
-    "checksumsUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/SHA256SUMS.txt",
+    "prerelease": false,
+    "publishedAt": "2026-12-08T10:42:59Z",
+    "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.4",
+    "body": "## English\r\n\r\nMaintenance update for Lumi Launcher v0.9.4 with security dependency fixes, settings UI refinements, and runtime diagnostics improvements.\r\n\r\n> **Note:** For macOS preview builds, run `xattr -cr /Applications/Lumi.app` once in Terminal after dragging Lumi into Applications if Gatekeeper shows an unnotarized warning. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔒 **Security Dependency Update** — Upgraded `serde_json` to `1.0.157` to address `RUSTSEC-2026-0649` and `RUSTSEC-2026-0650`.\r\n- ⚙️ **Settings & Runtime Diagnostics** — Refined the **Settings → About** panel and internal error/diagnostics handling across the desktop shell and frontend.\r\n- 🛠️ **Build & Repository Maintenance** — Updated workspace dependencies, build checks, and project documentation.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.4 维护更新，包含安全依赖修复、设置界面优化与运行诊断改进。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后如系统提示无法验证开发者，可在终端执行一次 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔒 **安全依赖升级** — 将 `serde_json` 升级至 `1.0.157`，修复 `RUSTSEC-2026-0649` 与 `RUSTSEC-2026-0650` 安全问题。\r\n- ⚙️ **设置页与运行诊断优化** — 优化「设置 → 关于」界面布局以及前后端运行异常与诊断处理链路。\r\n- 🛠️ **构建与项目维护** — 更新工作区依赖、构建校验与项目文档。",
+    "anchor": "v0-9-4",
+    "checksumsUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/SHA256SUMS.txt",
     "checksumsSitePath": null,
     "installer": {
-      "name": "LumiLauncher_0.7.0_x64-setup.exe",
-      "size": 11276491,
-      "sha256": "83db067413a805d1c666b1f5e94195efad31bbff9241312adb7a2ce0b48774c2",
-      "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/LumiLauncher_0.7.0_x64-setup.exe",
+      "name": "LumiLauncher_0.9.4_x64-setup.exe",
+      "size": 13329888,
+      "sha256": "295b669117be48328b1eaa104c6e9e4efa10da391d90af3fc181e4b68c0e0648",
+      "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64-setup.exe",
       "sitePath": null
     },
     "portable": {
-      "name": "LumiLauncher_0.7.0_x64-portable.zip",
-      "size": 16332725,
-      "sha256": "f29a993807b4994bf032ec1a1269f529932706fa5e2ad792db3308c085575e07",
-      "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/LumiLauncher_0.7.0_x64-portable.zip",
+      "name": "LumiLauncher_0.9.4_x64-portable.zip",
+      "size": 20023401,
+      "sha256": "385684dadda8a48c07dc3d7f199809a9ce40960cd68c732e4a30de722eca3d46",
+      "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64-portable.zip",
       "sitePath": null
+    },
+    "platforms": {
+      "windowsArm64Installer": {
+        "name": "LumiLauncher_0.9.4_arm64-setup.exe",
+        "size": 11732298,
+        "sha256": "e0c55a71c5c92b25cc2d18749014fea15f8a10bda36f8143981764a4c5eadfab",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64-setup.exe",
+        "sitePath": null
+      },
+      "windowsArm64Portable": {
+        "name": "LumiLauncher_0.9.4_arm64-portable.zip",
+        "size": 18512356,
+        "sha256": "a878894aa801a6c782a800bcdf3374b90d9e5d6bc160032314568bbe10e3ed40",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64-portable.zip",
+        "sitePath": null
+      },
+      "macosUniversal": {
+        "name": "LumiLauncher_0.9.4_universal.dmg",
+        "size": 35874278,
+        "sha256": "3c77e05c9ebf52b0244c12a5a968326e7986edf0800e3daea9767c4fcf60073e",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_universal.dmg",
+        "sitePath": null
+      },
+      "linuxX64AppImage": {
+        "name": "LumiLauncher_0.9.4_x64.AppImage",
+        "size": 96831992,
+        "sha256": "b0f67008c1f1e2589a994a15d7f2220dc3228cff9b365e2671a0ff65127a43b5",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64.AppImage",
+        "sitePath": null
+      },
+      "linuxX64Deb": {
+        "name": "LumiLauncher_0.9.4_amd64.deb",
+        "size": 20535040,
+        "sha256": "5629824127665263c06475fd3c04935f5bd80ec3447e246e6fbe9f2d7d8e892e",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_amd64.deb",
+        "sitePath": null
+      },
+      "linuxX64Rpm": {
+        "name": "LumiLauncher_0.9.4_x86_64.rpm",
+        "size": 20539781,
+        "sha256": "b05821b29ed71eeb74287f10ae98ce4e4f009654d0e70b6e4fed6786823a1e33",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x86_64.rpm",
+        "sitePath": null
+      },
+      "linuxArm64AppImage": {
+        "name": "LumiLauncher_0.9.4_arm64.AppImage",
+        "size": 93866504,
+        "sha256": "f4f81518441b8ecdc0fa7372c9fa8fb754931f0712a978433d150984b514b1f2",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64.AppImage",
+        "sitePath": null
+      },
+      "linuxArm64Deb": {
+        "name": "LumiLauncher_0.9.4_arm64.deb",
+        "size": 19534360,
+        "sha256": "1697bb66dcf21a840405ffe3814e092920177e1d2b9b909e530fe4eb5fb13d86",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64.deb",
+        "sitePath": null
+      },
+      "linuxArm64Rpm": {
+        "name": "LumiLauncher_0.9.4_aarch64.rpm",
+        "size": 19540583,
+        "sha256": "4ca7edd7d5482135103668fa3db6183ac0c6dab5874398348e42b7223bcc337e",
+        "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_aarch64.rpm",
+        "sitePath": null
+      }
     }
   },
   "releases": [
     {
-      "tag": "v0.7.0",
-      "version": "0.7.0",
-      "name": "Lumi Launcher v0.7.0 (Pre-release)",
+      "tag": "v0.9.4",
+      "version": "0.9.4",
+      "name": "Lumi Launcher v0.9.4 (Pre-release)",
       "kind": "beta",
-      "prerelease": true,
-      "publishedAt": "2026-11-27T07:22:54Z",
-      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.7.0",
-      "body": "## English\r\n\r\nFirst public pre-release following Mojang's official AppID allowlist approval — ready for official Minecraft: Java Edition sign-in and play out of the box.\r\n\r\n> **Note:** Official Microsoft sign-in is now live. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔐 **Login System v2 & Official Skin/Cape Studio** — Upgraded to OAuth 2.1 + PKCE with native Passkey / Windows Hello support, sign-in progress feedback, Account Security Center, session pre-warming, and a built-in official 3D Skin & Cape Studio.\r\n- ⚡ **Next-Gen Official Download Engine** — Rebuilt official-source downloads with multi-segment acceleration, adaptive concurrency, resumable transfers, RFC 8484 DoH, live proxy watching, and a real-time Task Center cockpit.\r\n- 🕰️ **Full Version Matrix & Legacy Loaders** — Expanded support to Release, Snapshot, April Fools, and Beta/Alpha versions, adding Legacy Forge (1.5.2–1.12.2), Legacy Fabric, and Babric alongside Fabric, NeoForge, Forge, and Quilt.\r\n- 📦 **Complete Modpack Lifecycle** — Added MultiMC / Prism `.zip` import (`patches/*.json`), an instance version/loader upgrade wizard (in-place or cloned), 3-way lossless modpack updates with one-click rollback, and 4-format export with privacy filters.\r\n- 🛡️ **Visual Safety Net & Instance Notes** — Added a visual change & launch timeline with one-click rollback, reverse mod dependency hints with orphan cleanup, and per-instance notes.\r\n- 🌐 **New Official Website** — Now live at [https://lumilauncher.org](https://lumilauncher.org), with updated privacy, security, and license documentation.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n通过 Mojang 官方 AppID 白名单审核后的首个公开内测版本，安装后开箱即可使用正版 Microsoft 账户登录并游玩 Minecraft: Java Edition。\r\n\r\n> **说明：** 官方 Microsoft 正版登录现已正式可用。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔐 **登录系统 v2 与官方 3D 皮肤披风工坊** — 升级至 OAuth 2.1 + PKCE 双栈回环流程，原生支持系统浏览器 Passkey / Windows Hello，新增登录进度提示、账户安全中心、短时会话预热及内置官方 3D 皮肤与披风工坊。\r\n- ⚡ **新一代官方源下载引擎** — 重构官方源下载链路，支持大文件分段并发加速、自适应并发调度、断点续传、RFC 8484 DoH、系统代理实时监听与全新实时任务驾驶舱。\r\n- 🕰️ **全版本矩阵与怀旧加载器** — 覆盖正式版、快照、愚人节版本与远古 Beta / Alpha，并在 Fabric、NeoForge、Forge、Quilt 之外新增 Legacy Forge（1.5.2–1.12.2）、Legacy Fabric 与 Babric。\r\n- 📦 **整合包全生命周期升级** — 新增 MultiMC / Prism `.zip` 导入（含 `patches/*.json` 补丁引擎）、实例版本/加载器升级向导（支持原地或克隆升级）、三方比对无损整合包更新与一键回滚，以及 4 格式导出与隐私项过滤。\r\n- 🛡️ **可视化改动时间线与实例笔记** — 改动快照与启动记录融合展示支持一键回滚，新增模组反向依赖提示与孤儿前置清理，以及每实例独立的实例笔记。\r\n- 🌐 **全新官方网站上线** — 官方域名 [https://lumilauncher.org/zh/](https://lumilauncher.org/zh/) 正式启用，同步更新隐私、安全与许可文档。",
-      "anchor": "v0-7-0",
+      "prerelease": false,
+      "publishedAt": "2026-12-08T10:42:59Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.4",
+      "body": "## English\r\n\r\nMaintenance update for Lumi Launcher v0.9.4 with security dependency fixes, settings UI refinements, and runtime diagnostics improvements.\r\n\r\n> **Note:** For macOS preview builds, run `xattr -cr /Applications/Lumi.app` once in Terminal after dragging Lumi into Applications if Gatekeeper shows an unnotarized warning. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔒 **Security Dependency Update** — Upgraded `serde_json` to `1.0.157` to address `RUSTSEC-2026-0649` and `RUSTSEC-2026-0650`.\r\n- ⚙️ **Settings & Runtime Diagnostics** — Refined the **Settings → About** panel and internal error/diagnostics handling across the desktop shell and frontend.\r\n- 🛠️ **Build & Repository Maintenance** — Updated workspace dependencies, build checks, and project documentation.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.4 维护更新，包含安全依赖修复、设置界面优化与运行诊断改进。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后如系统提示无法验证开发者，可在终端执行一次 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔒 **安全依赖升级** — 将 `serde_json` 升级至 `1.0.157`，修复 `RUSTSEC-2026-0649` 与 `RUSTSEC-2026-0650` 安全问题。\r\n- ⚙️ **设置页与运行诊断优化** — 优化「设置 → 关于」界面布局以及前后端运行异常与诊断处理链路。\r\n- 🛠️ **构建与项目维护** — 更新工作区依赖、构建校验与项目文档。",
+      "anchor": "v0-9-4",
       "assets": [
         {
           "name": "latest.json",
-          "size": 655,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/latest.json"
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/latest.json"
         },
         {
-          "name": "LumiLauncher_0.7.0_x64-portable.zip",
-          "size": 16332725,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/LumiLauncher_0.7.0_x64-portable.zip"
+          "name": "LumiLauncher_0.9.4_aarch64.rpm",
+          "size": 19540583,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_aarch64.rpm"
         },
         {
-          "name": "LumiLauncher_0.7.0_x64-setup.exe",
-          "size": 11276491,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/LumiLauncher_0.7.0_x64-setup.exe"
+          "name": "LumiLauncher_0.9.4_amd64.deb",
+          "size": 20535040,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_amd64.deb"
         },
         {
-          "name": "LumiLauncher_0.7.0_x64-setup.exe.sig",
+          "name": "LumiLauncher_0.9.4_arm64-portable.zip",
+          "size": 18512356,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_arm64-setup.exe",
+          "size": 11732298,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_arm64.AppImage",
+          "size": 93866504,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_arm64.deb",
+          "size": 19534360,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_universal.app.tar.gz",
+          "size": 36665318,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_universal.dmg",
+          "size": 35874278,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x64-portable.zip",
+          "size": 20023401,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x64-setup.exe",
+          "size": 13329888,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x64-setup.exe.sig",
           "size": 432,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/LumiLauncher_0.7.0_x64-setup.exe.sig"
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x64.AppImage",
+          "size": 96831992,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.4_x86_64.rpm",
+          "size": 20539781,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/LumiLauncher_0.9.4_x86_64.rpm"
         },
         {
           "name": "SHA256SUMS.txt",
-          "size": 382,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.7.0/SHA256SUMS.txt"
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.4/SHA256SUMS.txt"
         }
       ]
     },
     {
-      "tag": "v0.6.4-prereview",
-      "version": "0.6.4-prereview",
-      "name": "Lumi Launcher v0.6.4 (Pre-review Build)",
-      "kind": "prereview",
-      "prerelease": true,
-      "publishedAt": "2026-11-24T04:52:16Z",
-      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.6.4-prereview",
-      "body": "## English\r\n\r\nPre-review build for source verification and Mojang AppID allowlist review (`<app-id>`).\r\n\r\n> **Note:** Clicking **Sign in** launches the official Microsoft OAuth 2.0 + PKCE flow in your system browser and stops at the expected `403` Minecraft Services gate until Mojang approves Lumi's AppID. You can already explore instances, worlds, Modrinth discovery, and settings.\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### What's Changed\r\n- Connected all Minecraft game files, metadata, Java runtimes, mod loaders, and mod platforms directly to official endpoints only, removing all built-in third-party mirrors.\r\n- Streamlined network connectivity diagnostics to probe core official endpoints only.\r\n- Configured official pre-review builds with Lumi's Microsoft Entra public client ID (`<app-id>`) and public maintainer contact (`lumilauncher@outlook.com`).\r\n\r\n### Verification\r\nVerify downloaded files against `SHA256SUMS.txt`:\r\n`Get-FileHash .\\LumiLauncher_0.6.4_x64-setup.exe -Algorithm SHA256`\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n面向源码核验与 Mojang AppID 白名单审核的预审构建（客户端 ID：`<app-id>`）。\r\n\r\n> **说明：** 点击「登录」会正常拉起系统浏览器的官方 Microsoft OAuth 2.0 + PKCE 授权流程，并在 Mojang 批准 Lumi 的 AppID 白名单前按预期停在 Minecraft Services 的 `403` 校验门禁。在此期间你已可完整体验界面、管理实例与存档、浏览 Modrinth 并检查各项设置。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### 本次更新\r\n- 游戏本体、元数据、Java 运行时、模组加载器与模组平台全链路改为仅直连官方源，移除全部内置第三方镜像。\r\n- 网络连通性诊断精简为仅探测核心官方服务端点。\r\n- 官方预审构建已配置 Lumi 的 Microsoft Entra 公共客户端 ID（`<app-id>`）与公开维护者联系邮箱（`lumilauncher@outlook.com`）。\r\n\r\n### 文件校验\r\n下载后请对照同页面的 `SHA256SUMS.txt` 核验文件完整性：\r\n`Get-FileHash .\\LumiLauncher_0.6.4_x64-setup.exe -Algorithm SHA256`",
-      "anchor": "v0-6-4-prereview",
+      "tag": "v0.9.3",
+      "version": "0.9.3",
+      "name": "Lumi Launcher v0.9.3 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-07T03:30:09Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.3",
+      "body": "## English\r\n\r\nLumi Launcher v0.9.3 is a small fixes-only release: the launcher now keeps tasks, running games, and settings in sync with what is really happening, even after the window was in the background or the PC woke from sleep. All existing features stay exactly as they were.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔄 **Back in Sync When You Return** — When you switch back to Lumi (or wake your PC from sleep), it re-checks running tasks, game sessions, and settings with the backend. A download that already finished no longer keeps showing as in progress, and a game that already closed no longer shows as running. This happens at most once every 5 seconds and does not rescan your instances.\r\n- 🛡️ **One Failure No Longer Stops All Updates** — Lumi listens to each kind of update (task progress, game status, accounts, manual downloads, and more) separately. If one of them fails to connect, the others keep working instead of all progress updates silently stopping; the failure is written to the launcher log.\r\n- 🧪 **Stronger Checks Before Every Release** — Automated checks now verify that every backend feature is really used by the interface, that settings are only written through one place (the cause of a past bug where the game directory reverted), that silently ignored errors can only go down, and that every update listener can be cleaned up.\r\n- ✅ **Verified on Real Hardware** — On a release build (portable mode, fresh data), all of these passed: changing the game directory and theme during first-run setup, switching windows back and forth, then restarting (the directory stays); Fabric modpack import through to the main menu and closing the game with ×; closing the launcher in the middle of a NeoForge modpack import, which shows \"Interrupted\" and finishes on Retry. Switching back to the window re-checked at most once every 5 seconds.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.3 是一次只含修复的小更新：窗口在后台待过、电脑睡眠唤醒以后，任务、正在运行的游戏和设置都会和实际情况对上。现有功能一项不少，和 0.9.2 完全一样。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔄 **切回来就对上** — 切回 Lumi 窗口（或电脑睡眠唤醒）时，会重新核对一遍进行中的任务、游戏会话和设置。早就下完的任务不会还显示在下载，已经关掉的游戏不会还显示在运行。5 秒内最多核对一次，不会重新扫描实例。\r\n- 🛡️ **一处出错不再全部停更** — 任务进度、游戏状态、账号、补件等各类更新分开订阅。其中一个连不上时，其他照常工作，不会所有进度一起悄悄停住；出错的那一个会写进启动器日志。\r\n- 🧪 **发版前的检查更严** — 自动检查现在会确认：后端的每个功能都真的被界面用上、设置只从一个地方写入（以前「游戏目录被改回去」的 bug 就出在这里）、被悄悄忽略的错误只许减少不许增加、每个更新监听都能被正确取消。\r\n- ✅ **真机验证** — 用正式版（便携模式、全新数据）逐项验证通过：首次引导里换游戏目录、改主题，来回切窗口后重开（目录不变）；Fabric 整合包导入并进入主菜单、点 × 关游戏；NeoForge 整合包导入到一半关掉启动器，显示「已中断」，点重试后装完。切回窗口时的核对 5 秒内最多一次。",
+      "anchor": "v0-9-3",
       "assets": [
         {
-          "name": "LumiLauncher_0.6.4_x64-portable.zip",
-          "size": 14429187,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.6.4-prereview/LumiLauncher_0.6.4_x64-portable.zip"
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/latest.json"
         },
         {
-          "name": "LumiLauncher_0.6.4_x64-setup.exe",
-          "size": 10046182,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.6.4-prereview/LumiLauncher_0.6.4_x64-setup.exe"
+          "name": "LumiLauncher_0.9.3_aarch64.rpm",
+          "size": 19393006,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_amd64.deb",
+          "size": 20359524,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64-portable.zip",
+          "size": 18378471,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64-setup.exe",
+          "size": 11607694,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64.AppImage",
+          "size": 93755912,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_arm64.deb",
+          "size": 19386070,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_universal.app.tar.gz",
+          "size": 36304721,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_universal.dmg",
+          "size": 35525465,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x64-portable.zip",
+          "size": 19695588,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x64-setup.exe",
+          "size": 13138392,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x64.AppImage",
+          "size": 96651768,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.3_x86_64.rpm",
+          "size": 20364313,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/LumiLauncher_0.9.3_x86_64.rpm"
         },
         {
           "name": "SHA256SUMS.txt",
-          "size": 201,
-          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.6.4-prereview/SHA256SUMS.txt"
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.3/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.9.2",
+      "version": "0.9.2",
+      "name": "Lumi Launcher v0.9.2 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-06T12:14:13Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.2",
+      "body": "## English\r\n\r\nLumi Launcher v0.9.2 is a fixes-only release: instance operations no longer step on each other, closing the launcher mid-task is handled cleanly, and game exits, OptiFine / LiteLoader detection, and diagnostics are fixed for issues #13–#20.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🔒 **Safe Instance Operations** — Deleting or copying an instance while content is being installed into it (or while it is being copied, exported, or upgraded) is now blocked with a clear message instead of leaving half-written files. Starting the same copy twice creates only one copy, and repairing shared game files can no longer run while a launch is still preparing.\r\n- ⏹️ **Closing the Launcher Mid-Task** — Running tasks are cancelled and recorded as \"Interrupted\" with their real duration instead of \"unexpectedly interrupted\", and Retry resumes from where they stopped. A loader install step that hangs for more than 20 minutes is now stopped with an explanation.\r\n- 🔄 **Instance List Stays Up to Date** — The instance list refreshes on its own after deleting, copying, creating, or importing an instance.\r\n- 🏁 **Correct Game Exit Results (#18)** — Closing the game yourself after reaching the main menu is no longer recorded as a crash, whatever the exit code. A game that throws an error during startup and exits with code 0 is now recorded as a crash and shows the diagnosis. \"Stop Game\" is still recorded as stopped.\r\n- 📁 **Mods in `mods/<version>/` (#16)** — Keybind conflict checks and duplicate detection for dropped files now see mods in `mods/<game version>/`, matching the Mods tab and launch records. Bisect, sandbox, pack check, comparison, and memory estimation all use the same scan scope.\r\n- 🧩 **OptiFine & LiteLoader Detection (#13, #14, #15)** — Pre-launch checks and launch now detect OptiFine the same way (from the jar's `TweakClass`, not the file name), in `mods/` or `mods/<game version>/`; 1.8.9 with OptiFine on Java 17 is caught before launch with an explanation. LiteLoader is detected from `.litemod` files and jar manifests, and a Mixin version conflict caused by LiteLoader is named in the diagnosis.\r\n- 🩺 **Diagnostics (#19, #20)** — Java agent load failures (`Agent JAR not found` and similar) always appear in launch records and diagnostics packages instead of being pushed out by other warnings. Diagnostics packages now include `osVersion`, and suspect mod file names are decoded (no more `%5B…%5D`).\r\n- ⚡ **Faster Launch Preparation** — Each mod jar is now opened once per launch instead of three times, so large modpacks get to the game a little sooner.\r\n- ✅ **Verified on Real Hardware** — On a release build (portable mode, fresh data), changing the game directory during first-run setup and restarting, Forge / Fabric / NeoForge modpack import through to the main menu, closing the game with × after the main menu and with \"Stop Game\", deleting and copying an instance while a mod is installing, and closing the launcher mid-install followed by Retry all passed.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.2 是一次只含修复的更新：实例操作不再互相打架，任务进行中关掉启动器也能正确收尾，并修复了 #13–#20 里游戏退出判定、OptiFine / LiteLoader 识别与诊断的问题。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🔒 **实例操作更安全** — 正在往实例里装内容（或正在复制、导出、升级）时删除或复制这个实例，现在会被拦下并说明原因，不再留下写了一半的文件。同一个实例连点两次复制只会多出一份；启动准备还没完成时，不会同时去修复共享游戏文件。\r\n- ⏹️ **任务进行中关掉启动器** — 进行中的任务会被取消，记成「已中断」并记下真实耗时，不再显示「意外中断」；点重试从断开的地方接着做。加载器安装步骤卡住超过 20 分钟会自动停止并说明原因。\r\n- 🔄 **实例列表自动更新** — 删除、复制、新建、导入实例后，实例列表自己刷新。\r\n- 🏁 **游戏退出判定更准确（#18）** — 进过主菜单后自己关掉游戏，不管退出码是几，都不再记成崩溃；启动过程中抛错、却以退出码 0 结束的，现在记成崩溃并给出诊断。「结束游戏」仍记为已停止。\r\n- 📁 **`mods/<版本>/` 里的模组（#16）** — 按键冲突检查、拖进来的文件查重现在也会看 `mods/<游戏版本>/`，和模组页、启动记录一致；二分排查、沙盒、体检、对比、内存估算也统一用同一套扫描范围。\r\n- 🧩 **OptiFine 与 LiteLoader 识别（#13、#14、#15）** — 启动前检查和启动现在用同一种方法认 OptiFine（看 jar 里的 `TweakClass`，不看文件名），放在 `mods/` 或 `mods/<游戏版本>/` 都能认；1.8.9 带 OptiFine 却选了 Java 17 时，启动前会拦下并说明原因。LiteLoader 能从 `.litemod` 和 jar 清单认出来，它带来的 Mixin 版本冲突会在诊断里点名。\r\n- 🩺 **诊断（#19、#20）** — Java agent 加载失败的报错（`Agent JAR not found` 等）一定会出现在启动记录和诊断包里，不会被其他警告挤掉。诊断包新增 `osVersion`，可疑模组的文件名会还原成原文（不再是 `%5B…%5D`）。\r\n- ⚡ **启动准备更快** — 一次启动里每个模组 jar 只打开一遍（以前要开三遍），大整合包进游戏会快一点。\r\n- ✅ **真机验证** — 用正式版（便携模式、全新数据）逐项验证通过：首次引导换游戏目录后重开、Forge / Fabric / NeoForge 整合包导入并进入主菜单、进主菜单后点 × 关游戏与点「结束游戏」、装模组过程中删除和复制实例、装模组过程中关掉启动器后点重试。",
+      "anchor": "v0-9-2",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_aarch64.rpm",
+          "size": 19393481,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_amd64.deb",
+          "size": 20356788,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64-portable.zip",
+          "size": 18376172,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64-setup.exe",
+          "size": 11607677,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64.AppImage",
+          "size": 93755912,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_arm64.deb",
+          "size": 19387104,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_universal.app.tar.gz",
+          "size": 36310056,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_universal.dmg",
+          "size": 35533876,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x64-portable.zip",
+          "size": 19690084,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x64-setup.exe",
+          "size": 13133737,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x64.AppImage",
+          "size": 96647672,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.2_x86_64.rpm",
+          "size": 20361459,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/LumiLauncher_0.9.2_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.2/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.9.1",
+      "version": "0.9.1",
+      "name": "Lumi Launcher v0.9.1 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-06T06:22:23Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.1",
+      "body": "## English\r\n\r\nLumi Launcher v0.9.1 is a fixes-only release: settings no longer overwrite each other, and Forge / modpack installs are far more reliable on unstable networks, behind proxies, and under Clash-style TUN mode.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🗂️ **Game Directory No Longer Resets** — Fixed the game directory chosen during first-run setup (or in Settings) reverting to the default after changing the theme or accent color. Every settings change now sends only the fields that changed and is merged by a single backend entry, so changes made in different places (such as the one-click \"Switch to Direct\" in the Task Center) no longer overwrite each other.\r\n- 🔗 **Linking Former Lumi Folders** — A folder that was once a Lumi game directory and also holds other launchers' versions can now be linked; only the other launchers' versions are imported. A linked folder that becomes the game directory is no longer linked a second time.\r\n- ⬇️ **Reliable Forge & Modpack Downloads** — Small requests such as Forge `.sha1` files are retried twice on the same address on connection drops, timeouts, and 5xx responses, the download connect timeout is raised from 5s to 15s, and cancelling during the wait takes effect immediately.\r\n- 💬 **Accurate Network Error Messages** — Errors blame the proxy only when the request actually went through one, an unreachable custom proxy now offers proxy settings instead of a duplicate \"Retry Directly\" button, \"switched to a backup source\" appears only when another address is actually left to try, and failed files inside loader, Java, and modpack installs are now listed so Retry resumes the missing files instead of restarting the whole task.\r\n- 🌐 **Clash TUN First-Import Fix** — With a proxy's TUN mode (Fake-IP) on, a single failed connection no longer switches every host off the proxy for 20 seconds; Lumi first checks that the TUN is still alive, which fixes first-time modpack imports failing (including on Retry).\r\n- ✅ **Verified on Real Hardware** — On a release build (portable mode, fresh data), first-run game directory change and restart, linking a former Lumi folder, Forge / Fabric / NeoForge modpack import through to the main menu, Forge repository connection drops, a fully offline install followed by Retry, and one-click direct connection followed by another settings change all passed.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.1 是一次只含修复的更新：设置不再互相覆盖，Forge 与整合包在网络不稳、开着代理或 Clash 这类 TUN 模式时安装更可靠。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🗂️ **修复游戏目录被改回默认** — 修复首次引导（或设置里）换了游戏目录后，再改主题或主色，游戏目录又变回默认的问题。现在每次改设置只提交改动的那几项，由后端唯一入口合并，不同地方的修改（例如任务中心的一键「切换直连」）不再互相覆盖。\r\n- 🔗 **可以挂上以前用过的 Lumi 目录** — 以前当过 Lumi 游戏目录、同时放着别家启动器版本的文件夹现在可以挂上，只导入别家的版本；挂着的文件夹被设为游戏目录后，不再被重复挂载。\r\n- ⬇️ **Forge 与整合包下载更可靠** — Forge 的 `.sha1` 这类小请求遇到连接中断、超时或 5xx 时，在同一地址再试两次；下载的建连等待从 5 秒放宽到 15 秒；等待重试期间点取消立即生效。\r\n- 💬 **网络错误提示更准确** — 只有请求真的经过代理时才提示代理问题；自定义代理连不上时给出「代理设置」，不再出现两个一样的「直连重试」按钮；只有确实还有下一个地址可试时才写「已切换备选源」；加载器、Java 与整合包安装中下载失败的文件现在能被列出，点重试只补齐缺失的文件，不再整个任务重来。\r\n- 🌐 **修复开着 Clash TUN 时首次导入失败** — 开着代理的 TUN 模式（Fake-IP）时，一个连接失败不再让所有域名 20 秒内都绕开代理；Lumi 先确认 TUN 还在再决定，修复首次导入整合包失败、点重试也失败的问题。\r\n- ✅ **真机验证** — 用正式版（便携模式、全新数据）逐项验证通过：首次引导换游戏目录后重开、关联以前用过的 Lumi 目录、Forge / Fabric / NeoForge 整合包导入并进入主菜单、Forge 仓库连接中断、完全断网后重试续装、一键直连后再改设置。",
+      "anchor": "v0-9-1",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_aarch64.rpm",
+          "size": 19299046,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_amd64.deb",
+          "size": 20401910,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64-portable.zip",
+          "size": 18320207,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64-setup.exe",
+          "size": 11593356,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64.AppImage",
+          "size": 93645320,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_arm64.deb",
+          "size": 19292960,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_universal.app.tar.gz",
+          "size": 36274783,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_universal.dmg",
+          "size": 35505669,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x64-portable.zip",
+          "size": 19787525,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x64-setup.exe",
+          "size": 13225388,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x64.AppImage",
+          "size": 96700920,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.1_x86_64.rpm",
+          "size": 20406798,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/LumiLauncher_0.9.1_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.1/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.9.0",
+      "version": "0.9.0",
+      "name": "Lumi Launcher v0.9.0 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-05T08:12:04Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.9.0",
+      "body": "## English\r\n\r\nLumi Launcher v0.9.0 expands the Lab to 9 studios while comprehensively hardening game launch tracking, mod scanning, preflight checks, crash diagnosis, and backend modularity.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🧪 **Full 9-Studio Lab & Bisect Safety Guards** — Added Migration Sandbox, World Repair, Schematic Studio, and Time Machine to the Lab, and protected Bisect Studio with a two-step confirmation dialog, a persistent active-bisect restore banner on the Mods tab, and good-snapshot preservation during bisect runs.\r\n- 🔍 **Unified Log Parsing & Exit Outcome Tracking** — Rewrote Forge/NeoForge 3-segment and Log4j2 dated/threadless log parsing, unified exit outcome detection to eliminate exit-code-0 crash misreports and false launch-failure banners, and filtered noisy Java stacktrace continuation frames from key warnings.\r\n- 🎯 **Root-Cause Crash Diagnosis & Non-Blocking Runtime Notices** — Anchored crash analysis to the final fatal header, added native GPU driver crash detection (Intel / AMD / NVIDIA), deduplicated mod/JAR suspects, fixed LiteLoader `0 total mod(s)` false positives, and added non-blocking LogTab notices for silent Mixin and `-javaagent` failures.\r\n- 🧩 **Loader-Scoped Mod Scanning & Preflight Accuracy** — Consolidated mod scanning into a single loader-aware entry supporting `mods/<version>/` subdirectories, isolated per-loader Minecraft and Java requirements on multi-manifest `-all.jar` mods, prioritized standalone Mixin ahead of LiteLoader on the classpath, and removed noisy soft-conflict preflight popups.\r\n- 📦 **Richer Diagnostic Packages** — Added redacted JVM arguments, proxy configuration, classpath/ASM summaries, 4-stage launch timings, Java executable path, OS/arch metadata, and mod subdirectory fields with clean UTF-8 CJK filename handling.\r\n- 🐧 **Linux AppImage Browser Sign-In Fix** — Cleared AppImage-injected library and runtime environment variables before spawning the system browser during Microsoft OAuth sign-in.\r\n- 🏗️ **Backend Module Cleanup** — Split 9 oversized Rust backend modules across launch, modpack updates, settings, jobs, networking, cross-instance sync, world backups, and account auth into smaller cohesive submodules.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.9.0 将实验室扩展至完整 9 工坊，并对游戏启动追踪、模组扫描、启动前预检、崩溃诊断与后端模块结构进行了全面加固。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🧪 **完整 9 工坊实验室与二分排错安全保护** — 新增迁移沙盘、存档修复、投影工坊与时光机；为「崩溃猎手（二分排错）」增加启动前二次确认、模组页顶部一键恢复全部模组横幅，并禁止二分期间覆盖正常快照。\r\n- 🔍 **统一日志解析与退出结局判定** — 重构 Forge/NeoForge 三段式及 Log4j2 日期/无线程名日志解析，收口退出状态机以消除退出码 0 误判崩溃与误弹启动失败横幅，并在关键告警摘录中过滤冗长的 Java 堆栈续行。\r\n- 🎯 **根因锚定崩溃诊断与非阻塞运行期提示** — 将崩溃分析锚定至最后一条致命报错头，新增 Intel / AMD / NVIDIA 显卡驱动原生崩溃识别，合并同名模组与 JAR 嫌疑项、修复 LiteLoader `0 total mod(s)` 误报，并在日志页新增静默 Mixin 与 `-javaagent` 失败的非阻塞定位提示条。\r\n- 🧩 **按加载器隔离的模组扫描与精准预检** — 全仓模组扫描统一收口并支持 `mods/<版本>/` 子目录，按实例加载器隔离多清单 `-all.jar` 的 MC 与 Java 版本要求，调整类路径顺序让独立 Mixin 优先于 LiteLoader，移除误拦正常整合包的软冲突预检弹窗。\r\n- 📦 **更完整的诊断包导出** — 补齐脱敏后的 JVM 参数、代理配置、类路径与 ASM 摘要、四阶段启动耗时、Java 路径、系统架构及模组子目录字段，并完善中文文件名 UTF-8 编码处理。\r\n- 🐧 **修复 Linux AppImage 登录弹不出浏览器** — 在调用系统浏览器进行 Microsoft 授权前清理 AppImage 注入的库路径等环境变量。\r\n- 🏗️ **后端模块瘦身整理** — 将启动记录、整合包更新、全局设置、任务调度、分段与校验下载、跨实例同步、世界备份及账户授权等 9 个超长后端 Rust 文件按职责拆分为内聚子模块。",
+      "anchor": "v0-9-0",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_aarch64.rpm",
+          "size": 19291622,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_amd64.deb",
+          "size": 20386670,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64-portable.zip",
+          "size": 18343376,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64-setup.exe",
+          "size": 11602315,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64.AppImage",
+          "size": 93657608,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_arm64.deb",
+          "size": 19287602,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_universal.app.tar.gz",
+          "size": 36156469,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_universal.dmg",
+          "size": 35378959,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x64-portable.zip",
+          "size": 19698476,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x64-setup.exe",
+          "size": 13156627,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x64.AppImage",
+          "size": 96713208,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.9.0_x86_64.rpm",
+          "size": 20391683,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/LumiLauncher_0.9.0_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.9.0/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.8.5",
+      "version": "0.8.5",
+      "name": "Lumi Launcher v0.8.5 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-04T16:10:57Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.8.5",
+      "body": "## English\r\n\r\nThis hotfix release fixes a crash when opening the Resource Packs or Content tab with non-ASCII / Chinese filenames in `v0.8.4`.\r\n\r\n> **Note:** Urgent hotfix for `v0.8.4`. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🐛 **CJK Content & Resource Pack Crash Fix** — Fixed a UTF-8 char-boundary panic in `mod_scan` (`strip_disabled_suffix` / `normalize_mod_stem`) when scanning or displaying resource packs, shaders, or mods with multi-byte Chinese or short filenames.\r\n- ⚡ **Faster Multi-Platform Release Pipeline** — Split macOS arm64 and x64 builds across separate runner pools (`macos-15` and `macos-15-intel`) with LTO disabled by default for hotfixes and tightened release assembly checks.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n本次紧急热修修复了 `v0.8.4` 中实例存在中文或非 ASCII 文件名的资源包/内容时，点开「资源包」标签页直接闪退的问题。\r\n\r\n> **说明：** 本版本为 `v0.8.4` 的紧急热修更新。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🐛 **修复中文文件名资源包/内容闪退** — 修复 `mod_scan`（`strip_disabled_suffix` 与 `normalize_mod_stem`）在处理多字节中文或超短文件名时按字节切片越界触发 UTF-8 字符边界 `panic` 导致启动器闪退的缺陷，并补充中文文件名边界回归测试。\r\n- ⚡ **优化多平台发布流水线** — 将 macOS arm64 与 x64 编译拆分为跨池并行构建（`macos-15` + `macos-15-intel`），热修默认关闭耗时 LTO 编译选项，并收紧全平台产物聚合门禁。",
+      "anchor": "v0-8-5",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_aarch64.rpm",
+          "size": 18516600,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_amd64.deb",
+          "size": 19500100,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64-portable.zip",
+          "size": 17719288,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64-setup.exe",
+          "size": 11221483,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64.AppImage",
+          "size": 92969480,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_arm64.deb",
+          "size": 18511812,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_universal.app.tar.gz",
+          "size": 34723332,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_universal.dmg",
+          "size": 33996366,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x64-portable.zip",
+          "size": 19138325,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x64-setup.exe",
+          "size": 12775094,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x64.AppImage",
+          "size": 95910392,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.5_x86_64.rpm",
+          "size": 19505562,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/LumiLauncher_0.8.5_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.5/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.8.4",
+      "version": "0.8.4",
+      "name": "Lumi Launcher v0.8.4 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-04T14:40:25Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.8.4",
+      "body": "## English\r\n\r\nThis hotfix release resolves GitHub issues #13–#18 and #20, unifies mod metadata and directory probing, and upgrades version range matching, memory allocation, and conflict bisection.\r\n\r\n> **Note:** Early preview build focused on launch compatibility and diagnostic accuracy. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🧩 **Unified Mod Probe & Subdirectory Scanning** — Consolidated mod archive parsing into a single RFC 822 / JAR manifest probe and unified `mods/` scanning to cover `mods/<game_version>/` subdirectories, `.litemod` archives, JAR-in-JAR providers (`kotlinforforge-all`, `I18nUpdateMod-all`), auxiliary loaders (`LiteLoader`, `OptiFine`), and lenient JSONC manifests, eliminating false loader mismatch preflight errors.\r\n- 🛡️ **Canonical Version Intervals & Java/Mixin Guardrails** — Added canonical disjoint interval algebra for Maven ranges, Fabric/Quilt SemVer constraints, `1.21.11` `[major, minor]` resource/data pack formats, and upper-bounded Java rules (enforcing Java 8 limits for LaunchWrapper without `lwjgl3ify`), plus preflight warnings and crash classification for LiteLoader Mixin conflicts and OptiFine renderer/shader incompatibilities (local detection only).\r\n- 🧠 **Workload-Aware Memory & `ddmin` Conflict Bisection** — Upgraded automatic memory recommendation to a four-segment available-memory curve coupled with instance era and mod/shader workload profiles, and upgraded Conflict Surgery to transitive dependency closure with Zeller delta debugging (`ddmin`) to isolate pairwise mod conflicts across all loaders.\r\n- 📋 **Accurate Main-Menu Tracking & Privacy-Safe Diagnostics** — Added `\"Game took \"` / `\"Stopping!\"` milestones so healthy sessions report `reachedMainMenu` cleanly with `diagnosis: null`, enriched exported diagnostics with redacted `jvmArgs`, sanitized proxy summaries (mode, protocol, and loopback state only), classpath/ASM resolution details, launch timings, and `logWarnings`, unified cross-platform log/path redaction without altering dotted versions such as `Java 26.0.2.1`, and fell back to GBK when decoding non-UTF-8-flagged ZIP entries.\r\n- 🛠️ **Storage, Runtime & Platform Hardening** — Connected `LocalHydrator` to the SQLite `CatalogDb`, exposed CAS orphan cleanup stats in World Settings, added support for legacy Forge installers, `.tar.gz`/`.zip` Java runtime extraction, flattened JSON ASM library version resolution, Minecraft `26.1+` `players/stats/` saves, and macOS App Translocation warnings.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n本次热修重点闭环 GitHub Issues #13–#18 与 #20，统一全仓模组探测与扫描管线，并全面升级版本区间代数、自动内存分配曲线与多模组冲突二分引擎。\r\n\r\n> **说明：** 本版本聚焦启动兼容性与排障诊断准确度。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🧩 **统一模组探针与子目录扫描** — 将模组归档解析统一收口至遵循 JAR 72 字节折行规范的单一探针，并统一扫描 `mods/<游戏版本>/` 子目录与 `.litemod` 文件；完整识别 `jarjar` / SPI 语言提供器（修复 `kotlinforforge-all`、`I18nUpdateMod-all` 等通用包误报）、辅助加载器（`LiteLoader`、`OptiFine`）及含注释的 JSONC 模组清单。\r\n- 🛡️ **统一版本区间代数与 Java / Mixin 防线** — 落地规范型区间集合演算，统一支持 Maven 区间、Fabric/Quilt SemVer 条件、`1.21.11` 双整数 `pack_format` 以及带上限的 Java 版本校验（无 `lwjgl3ify` 的 LaunchWrapper 老版本自动限制在 Java 8）；新增 LiteLoader Mixin 冲突及 OptiFine 渲染/光影冲突的预检拦截与崩溃归因（仅作本地识别与提示）。\r\n- 🧠 **四段式动态内存曲线与 `ddmin` 冲突二分** — 自动内存推荐升级为「实例世代与光影/模组负载画像 × 四段式可用内存供给曲线」双侧模型；冲突外科升级为全加载器传递依赖闭包与 Zeller `ddmin` 二分状态机，支持精准定位双模组交互冲突。\r\n- 📋 **主菜单状态修正与零泄露诊断包增强** — 补齐 `\"Game took \"` 与 `\"Stopping!\"` 退出里程碑并记录 `reachedMainMenu`，健康退出时诊断结论记为 `null`（不再误判 `unknown`）；诊断包新增脱敏后的 `jvmArgs`、代理状态摘要（仅含模式、协议与回环状态，不含远端主机与凭据）、类路径与 ASM 择优摘要、阶段耗时及 `logWarnings`；统一三端用户主目录与网络 IP 脱敏并保留 `Java 26.0.2.1` 等四段版本号，同时为未置位 UTF-8 标志的中文 ZIP 条目增加 GBK 无损回退解码。\r\n- 🛠️ **存储、运行时与跨端稳定性加固** — 接入基于 `CatalogDb` 的混合存储与世界设置中的 CAS 孤儿对象清理统计，完善怀旧加载器处理器、`tar.gz`/`zip` 运行时解压、扁平清单 ASM 库择优、MC `26.1+` 存档 `players/stats/` 路径兼容及 macOS 应用路径隔离提示。",
+      "anchor": "v0-8-4",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_aarch64.rpm",
+          "size": 18928136,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_amd64.deb",
+          "size": 19876208,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64-portable.zip",
+          "size": 18126570,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64-setup.exe",
+          "size": 11500135,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64.AppImage",
+          "size": 93366792,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_arm64.deb",
+          "size": 18923128,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_universal.app.tar.gz",
+          "size": 35733923,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_universal.dmg",
+          "size": 34987271,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x64-portable.zip",
+          "size": 19790373,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x64-setup.exe",
+          "size": 13214568,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x64.AppImage",
+          "size": 96246264,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.4_x86_64.rpm",
+          "size": 19881049,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/LumiLauncher_0.8.4_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.4/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.8.3",
+      "version": "0.8.3",
+      "name": "Lumi Launcher v0.8.3 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-03T13:52:23Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.8.3",
+      "body": "## English\r\n\r\nA stability, compatibility, and fluidity update refining high-refresh window motion, external version and patch compatibility, JVM log diagnostics, and multi-platform release builds.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- ⚡ **High-Refresh Window & Page Motion** — Rebuilt window minimize, restore, and close transitions as pure GPU compositor opacity fades with instant task-switch recovery, moved page transitions onto native compositor properties, and tightened corner clipping across overlays, scrollbars, and launch effects.\r\n- 🧩 **External Manifest & Patch Compatibility** — Upgraded duplicate Maven libraries (such as `org.ow2.asm:asm`) to the newer version in flattened single-file manifests, supported embedded `patches` array flattening and automatic `-Djava.library.path` / `-cp` completion for partial legacy `1.8.9–1.12.2` manifests, and expanded MultiMC/Prism patch support (`+libraries`, HTTPS `MMC-absoluteUrl`, `+tweakers` ordering, and `lwjgl3ify` early-classpath resolution).\r\n- 📦 **Modpack Override Deduplication** — Deduplicated byte-identical case-only override entries during modpack inspection and installation (such as GTNH `2.9.2` archives on case-insensitive filesystems).\r\n- 🩺 **JVM Log Parsing & Crash Diagnostics** — Recognized OpenJDK unified logging (`-Xlog` / `-verbose:class`), legacy Java 8 class-load traces, and `WARNING:` prefixes so exception classes loaded at startup are no longer flagged as errors or misdiagnosed as out-of-memory crashes.\r\n- 🪶 **Memory Footprint & Modular Core** — Enabled Windows Segment Heap, added native WebView2 low-memory target levels and suspend/resume controls while minimized or hidden, and completed domain crate modularization with automated code-health gates.\r\n- 🛠️ **Multi-Platform Release Pipeline** — Moved universal macOS DMG bundling off capacity-constrained ARM64 runners to avoid second-stage queue timeouts, and added automatic website release-sync dispatch.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n聚焦高刷窗口动效、外部版本与补丁兼容、JVM 日志诊断及内存与多端发版体验的稳定性更新。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- ⚡ **高刷窗口与切页动效** — 将窗口最小化、还原与关闭重构为纯 GPU 合成层原位透明度渐变并支持中途顺滑折返，切页过渡全面改走原生合成属性，同时收紧覆盖层、滚动条与启动光束的窗口圆角裁切。\r\n- 🧩 **外部清单与补丁兼容** — 在拍平的单文件版本清单中自动将同名重复 Maven 库（如 `org.ow2.asm:asm`）升级为高版本，支持展开嵌套 `patches` 组件数组并为精简版 `1.8.9–1.12.2` 清单自动补齐 `-Djava.library.path` 与 `-cp`，同时完善 MultiMC/Prism 补丁支持（`+libraries`、HTTPS `MMC-absoluteUrl`、`+tweakers` 顺序重排与 `lwjgl3ify` 前置类路径）。\r\n- 📦 **整合包覆盖文件去重** — 在整合包校验与安装阶段自动去重内容完全一致但仅大小写不同的覆盖条目（修复 GTNH `2.9.2` 等归档在大小写不敏感文件系统上的冲突）。\r\n- 🩺 **JVM 日志解析与崩溃诊断** — 支持识别 OpenJDK 统一日志（`-Xlog` / `-verbose:class`）、Java 8 类加载跟踪行与 `WARNING:` 前缀，避免启动期加载异常类时刷出伪错误或被误诊为内存不足崩溃。\r\n- 🪶 **内存占用与模块化核心** — 启用 Windows Segment Heap，新增窗口最小化/隐藏时的原生 WebView2 低内存目标级别与挂起恢复控制，并完成领域 Crate 拆分与代码健康门禁收口。\r\n- 🛠️ **多平台构建与发版管线** — 将 macOS 通用包合并与 DMG 打包迁移出容量受限的 ARM64 机器池以避免二阶段排队超时，并接入官网版本自动同步通知。",
+      "anchor": "v0-8-3",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_aarch64.rpm",
+          "size": 18437587,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_amd64.deb",
+          "size": 19334066,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64-portable.zip",
+          "size": 17536059,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64-setup.exe",
+          "size": 11120599,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64.AppImage",
+          "size": 92932616,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_arm64.deb",
+          "size": 18435412,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_universal.app.tar.gz",
+          "size": 34685703,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_universal.dmg",
+          "size": 33978162,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x64-portable.zip",
+          "size": 19122801,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x64-setup.exe",
+          "size": 12829138,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x64.AppImage",
+          "size": 95742456,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.3_x86_64.rpm",
+          "size": 19338839,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/LumiLauncher_0.8.3_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.3/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.8.2",
+      "version": "0.8.2",
+      "name": "Lumi Launcher v0.8.2 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-02T18:57:00Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.8.2",
+      "body": "## English\r\n\r\nA performance, memory, and stability preview release featuring deep runtime memory reduction, idle sleep, loose folder import, GTNH / lwjgl3ify patch compatibility, and smoother UI interactions.\r\n\r\n> **Note:** On macOS, if Gatekeeper warns about an unsigned open-source preview build, run `xattr -cr /Applications/Lumi.app` after dragging Lumi into Applications. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🧠 **Memory & Idle Sleep Overhaul** — Replaced startup WebGL GPU probing with native OS display-adapter detection, bounded WebView2 cache and V8 heap limits, added 30-second tray deep sleep and working-set trimming, capped thumbnail decoding concurrency, streamed large log tails, and shrank idle Rust HTTP/SQLite/cache footprints.\r\n- ⚡ **Smoother UI, Motion & First-Screen Load** — Fixed stale-closure freezes in virtualized lists, unified modal Escape stacking and overlay blur locking, unmounted closed dialogs and off-home media layers, removed nested blur bottlenecks and reduced-motion spinner strobing, and consolidated the first-screen JS bundle from 69 chunks down to 12.\r\n- 🧊 **3D Skin & Media Lifecycle** — Stopped eager 3D engine preloading in 2D mode, unloaded the home 3D canvas while playing or using the Skin Workshop, added full Three.js/WebGL resource disposal on unmount, windowed Lightbox thumbnail strips, and enabled static WebP thumbnail/blur processing while preserving animated WebP playback.\r\n- 📁 **Loose Folder Import & Storage Settings** — Added loose game-folder import with lazy dialog mounting, reorganized storage settings, synced real player skin avatars in the Skin Workshop account panel, and honored Close-to-Tray on window close.\r\n- 🛠️ **GTNH / lwjgl3ify & Quick Play Crash Recovery** — Added MultiMC/Prism `MMC-hint: \"local\"` default Maven filename resolution, version-patch allowlisting for `RetroFuturaBootstrap`, and Quick Play crash classification with one-click normal-launch recovery.\r\n- 🎨 **Window Chrome & Overlay Polish** — Clipped fullscreen overlays cleanly to the window corner radius, softened 5-tier corner radii, prevented modal stacking glitches, and kept dynamic video backdrops playing smoothly when unfocused.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\n聚焦运行内存大幅瘦身、后台休眠、散装文件夹导入、GTNH / lwjgl3ify 补丁兼容与界面交互流畅度的内测预览版本。\r\n\r\n> **说明：** macOS 开源预览版尚未接入苹果公证，拖入「应用程序」后若系统提示无法验证开发者，请在终端执行 `xattr -cr /Applications/Lumi.app` 放行。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🧠 **内存瘦身与后台深度休眠** — 移除冷启动 WebGL 显卡探测改用系统原生显示适配器读取，限制 WebView2 缓存与 V8 堆上限，新增关闭至托盘 30 秒深度休眠与工作集收缩、缩略图解码并发封顶、大日志流式尾部读取以及后端连接池/SQLite/缓存空闲收缩。\r\n- ⚡ **界面流畅度、动效与首屏收敛** — 修复虚拟列表陈旧闭包导致的交互卡死，统一全局叠层 `Esc` 栈与大面积遮罩模糊降级，弹窗关闭与离开首页后自动卸载重型节点，清理嵌套模糊瓶颈与减动效频闪，并将首屏 JS 产物从 69 个碎片收敛至 12 个文件。\r\n- 🧊 **3D 皮肤与媒体资源回收** — 取消 2D 模式下无条件预载 3D 渲染库，游戏运行或打开皮肤工坊时自动卸载首页 3D 画布，补齐 3D 组件卸载时的显存与 WebGL 上下文释放，灯箱缩略图条改为窗口化渲染，并支持静态 WebP 缩略图/预模糊同时保留动态 WebP 播放。\r\n- 📁 **散装目录导入与存储设置整理** — 新增散装游戏目录导入与按需挂载弹窗，重新整理存储设置布局，同步皮肤工坊账号面板中的真实玩家皮肤头像，并修复关闭窗口时未正确响应「关闭至托盘」的问题。\r\n- 🛠️ **GTNH / lwjgl3ify 补丁与 Quick Play 崩溃恢复** — 支持 MultiMC/Prism `MMC-hint: \"local\"` 缺省文件名按 Maven 坐标自动推导，在版本补丁内精确放行官方 `RetroFuturaBootstrap` 类加载器，并新增 Quick Play 崩溃识别与一键「普通启动」恢复入口。\r\n- 🎨 **窗口圆角与叠层细节打磨** — 全屏遮罩严格裁切至窗口圆角，柔化五级圆角体系，修复弹窗意外叠加问题，并恢复窗口失焦时动态视频背景继续平滑播放。",
+      "anchor": "v0-8-2",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_aarch64.rpm",
+          "size": 17705556,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_amd64.deb",
+          "size": 18540468,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64-portable.zip",
+          "size": 16962807,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64-setup.exe",
+          "size": 10982635,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64.AppImage",
+          "size": 92301832,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_arm64.deb",
+          "size": 17700068,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_universal.app.tar.gz",
+          "size": 33338128,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_universal.dmg",
+          "size": 32679022,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x64-portable.zip",
+          "size": 18393802,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x64-setup.exe",
+          "size": 12520408,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x64.AppImage",
+          "size": 95058424,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.2_x86_64.rpm",
+          "size": 18545691,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/LumiLauncher_0.8.2_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.2/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "tag": "v0.8.1",
+      "version": "0.8.1",
+      "name": "Lumi Launcher v0.8.1 (Pre-release)",
+      "kind": "beta",
+      "prerelease": false,
+      "publishedAt": "2026-12-02T13:31:10Z",
+      "htmlUrl": "https://github.com/kokoa-77/LumiLauncher/releases/tag/v0.8.1",
+      "body": "## English\r\n\r\nLumi Launcher v0.8.1 is a quick maintenance patch for the `0.8.x` pre-release that resets the default window-sizing rule cleanly to `1200×800` on first launch after upgrading, upgrades SLSA provenance attestation to Node.js 24, and polishes open-source code comments across the repository.\r\n\r\n> **Note:** Existing `0.8.0` installations will receive this patch via in-app auto-update. Found a bug or have feedback? Let us know on [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose).\r\n>\r\n> NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.\r\n\r\n### ✨ What's Changed\r\n- 🪟 **Default Window Size Rule Reset (`1200×800`)** — Bumped the window-sizing rule version to `0.8.1` so upgrading from earlier builds reliably recalculates the initial `1200×800` (`3:2`) window dimensions on first launch before saving manual adjustments.\r\n- 🧹 **Repository Comment & Metadata Cleanup** — Standardized technical comments and regenerated TypeScript bindings across Rust crates, frontend components, stylesheets, and build scripts for a cleaner open-source codebase.\r\n- 🛡️ **Release Pipeline Node 24 Upgrade** — Upgraded `actions/attest-build-provenance` to `v4` to run natively on Node.js 24 with zero deprecation warnings.\r\n\r\n---\r\n\r\n## 简体中文\r\n\r\nLumi Launcher v0.8.1 是面向 `0.8.x` 内测版本的快速维护补丁，升级后首次启动将准确重算默认 `1200×800`（`3:2`）窗口尺寸，同时完成全仓开源代码注释规范化与 SLSA 证明工作流 Node.js 24 升级。\r\n\r\n> **说明：** 已安装 `0.8.0` 的用户可通过应用内自动更新直接升级。内测期间如遇问题或有建议，欢迎前往 [GitHub Issues](https://github.com/kokoa-77/LumiLauncher/issues/new/choose) 反馈。\r\n>\r\n> 非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也不与 Mojang 或 Microsoft 关联。\r\n\r\n### ✨ 本次更新\r\n- 🪟 **默认窗口尺寸规则重置（`1200×800`）** — 将窗口尺寸规则版本递增至 `0.8.1`，确保从旧版本升级后首次打开能准确按屏幕重算并应用 `1200×800`（`3:2`）默认窗口尺寸，随后正常记忆手动拖拽大小。\r\n- 🧹 **全仓开源注释与绑定清理** — 统一清理并规范化 Rust 后端、前端组件、样式令牌与构建脚本中的注释表述，并同步重新导出 `bindings.ts`。\r\n- 🛡️ **发版链路升级至 Node 24** — 将发布工作流中的 `actions/attest-build-provenance` 升级至 `v4`，原生运行于 Node.js 24 并消除弃用警告。",
+      "anchor": "v0-8-1",
+      "assets": [
+        {
+          "name": "latest.json",
+          "size": 3685,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/latest.json"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_aarch64.rpm",
+          "size": 17716155,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_aarch64.rpm"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_amd64.deb",
+          "size": 18540764,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_amd64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64-portable.zip",
+          "size": 16862521,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64-setup.exe",
+          "size": 10886304,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64-setup.exe.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64.AppImage",
+          "size": 92297736,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64.AppImage.sig",
+          "size": 436,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_arm64.deb",
+          "size": 17712754,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_arm64.deb"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_universal.app.tar.gz",
+          "size": 33269598,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_universal.app.tar.gz"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_universal.app.tar.gz.sig",
+          "size": 420,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_universal.app.tar.gz.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_universal.dmg",
+          "size": 32600797,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_universal.dmg"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x64-portable.zip",
+          "size": 18412271,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x64-portable.zip"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x64-setup.exe",
+          "size": 12551129,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x64-setup.exe"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x64-setup.exe.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x64-setup.exe.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x64.AppImage",
+          "size": 95095288,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x64.AppImage"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x64.AppImage.sig",
+          "size": 432,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x64.AppImage.sig"
+        },
+        {
+          "name": "LumiLauncher_0.8.1_x86_64.rpm",
+          "size": 18546154,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/LumiLauncher_0.8.1_x86_64.rpm"
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "size": 1794,
+          "githubUrl": "https://github.com/kokoa-77/LumiLauncher/releases/download/v0.8.1/SHA256SUMS.txt"
         }
       ]
     }

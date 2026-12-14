@@ -15,7 +15,7 @@ const {
   h,
   latest,
   kindLabel,
-  osDownloadMap,
+  downloadHref,
   demoHref,
   changelogHref,
   showcaseMedia,
@@ -23,34 +23,11 @@ const {
 } = data;
 
 const heroLines = h.heroHeadline.split("\n");
-const osDownloadsJson = JSON.stringify(osDownloadMap);
-const motes = [
-  { top: "8%", left: "10%", size: 11, dur: "12s", delay: "-1s", dx: "12px", dy: "-15px" },
-  { top: "16%", left: "24%", size: 7, dur: "14s", delay: "-4s", dx: "-9px", dy: "-13px" },
-  { top: "10%", left: "78%", size: 13, dur: "13s", delay: "-2s", dx: "-12px", dy: "-18px" },
-  { top: "24%", left: "89%", size: 8, dur: "11s", delay: "-5s", dx: "8px", dy: "-14px" },
-  { top: "38%", left: "6%", size: 8, dur: "15s", delay: "-3s", dx: "11px", dy: "-11px" },
-  { top: "44%", left: "92%", size: 10, dur: "12s", delay: "-6s", dx: "-10px", dy: "-16px" },
-  { top: "20%", left: "52%", size: 6, dur: "14s", delay: "-7s", dx: "8px", dy: "-12px" },
-  { top: "52%", left: "14%", size: 7, dur: "16s", delay: "-2s", dx: "9px", dy: "-12px" },
-];
 ---
 
-<section class="lumi-hero-canvas overflow-x-clip pb-16 pt-32 sm:pb-24 md:pt-28">
-  {/* 轻盈星尘微光层 */}
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    {
-      motes.map((m) => (
-        <span
-          class="lumi-mote"
-          style={`top:${m.top};left:${m.left};width:${m.size}px;height:${m.size}px;--dur:${m.dur};--delay:${m.delay};--dx:${m.dx};--dy:${m.dy}`}
-        />
-      ))
-    }
-  </div>
-
+<section class="lumi-hero-canvas overflow-x-clip pb-16 pt-32 sm:pb-24 md:pt-32">
   <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-    {/* 顶部双微章（桌面端 3.4 卡片质感） */}
+    {/* 顶部双微章 */}
     <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
       <span
         class="lumi-mat-card lumi-pill inline-flex items-center gap-2 px-3.5 py-1.5 font-medium text-[var(--fg)]"
@@ -70,7 +47,7 @@ const motes = [
       </a>
     </div>
 
-    {/* 克制凝练的主标题（对齐 3.4 排版，无花哨渐变字） */}
+    {/* 克制凝练的主标题 */}
     <div class="mx-auto mt-7 max-w-4xl text-center">
       <h1
         class="lumi-balance text-[2.35rem] leading-[1.08] font-black tracking-[-0.035em] text-[var(--fg)] sm:text-[3.5rem] lg:text-[4.25rem]"
@@ -85,19 +62,10 @@ const motes = [
         {h.heroSubtitle}
       </p>
 
-      {/* 电脑端主按钮组：客户端按访客系统自动匹配对应平台安装包 */}
+      {/* 电脑端主按钮组：跳转独立下载页或浏览器试玩 */}
       <div class="mt-8 hidden flex-wrap items-center justify-center gap-3 md:flex">
         <a
-          id="lumi-hero-download-btn"
-          href="#download"
-          data-os-downloads={osDownloadsJson}
-          data-version={latest.tag}
-          data-label-default={isZh ? `立即下载 Lumi` : `Download Lumi`}
-          data-label-win={isZh ? `下载 Windows 版` : `Download for Windows`}
-          data-label-win-arm={isZh ? `下载 Windows (ARM64)` : `Download for Windows (ARM64)`}
-          data-label-mac={isZh ? `下载 macOS 通用版` : `Download for macOS`}
-          data-label-linux={isZh ? `下载 Linux AppImage` : `Download for Linux`}
-          data-label-linux-arm={isZh ? `下载 Linux (ARM64)` : `Download for Linux (ARM64)`}
+          href={downloadHref}
           class="lumi-btn-solid inline-flex h-12 items-center gap-2.5 px-7 text-[15px] font-bold no-underline"
         >
           <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -109,13 +77,8 @@ const motes = [
               stroke-linejoin="round"
             />
           </svg>
-          <span data-hero-dl-label>{isZh ? "立即下载 Lumi" : "Download Lumi"}</span>
-          <span
-            data-hero-dl-meta
-            class="lumi-tabular text-xs font-medium opacity-85"
-          >
-            {latest.tag}
-          </span>
+          <span>{isZh ? "立即下载 Lumi" : "Download Lumi"}</span>
+          <span class="lumi-tabular text-xs font-medium opacity-85">{latest.tag}</span>
         </a>
 
         <a
@@ -148,13 +111,13 @@ const motes = [
         </button>
 
         <a
-          href={isZh ? LINKS.qqGroup : LINKS.github}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={isZh ? LINKS.qqGroup : downloadHref}
+          target={isZh ? "_blank" : undefined}
+          rel={isZh ? "noopener noreferrer" : undefined}
           class="lumi-btn-line inline-flex h-12 items-center gap-1.5 px-5 text-sm font-semibold no-underline"
         >
-          <span>{isZh ? "加入官方 QQ 群" : "View on GitHub"}</span>
-          <span aria-hidden="true">↗</span>
+          <span>{isZh ? "加入官方 QQ 群" : "Download Builds"}</span>
+          {isZh && <span aria-hidden="true">↗</span>}
         </a>
       </div>
 
@@ -176,43 +139,25 @@ const motes = [
         />
       </div>
 
-      {/* 极简三端入口（去掉过时的白名单与仅 Windows 说明） */}
+      {/* 极简三端提示 */}
       <div class="mt-4 hidden items-center justify-center gap-2 text-xs text-[var(--fg-muted)] md:flex">
         <span>{isZh ? "支持" : "Available for"}</span>
-        <a
-          href="#download"
-          data-jump-os="windows"
-          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
-        >
-          Windows
-        </a>
+        <span class="font-medium text-[var(--fg)]">Windows</span>
+        <span aria-hidden="true">·</span>
+        <span class="font-medium text-[var(--fg)]">macOS</span>
+        <span aria-hidden="true">·</span>
+        <span class="font-medium text-[var(--fg)]">Linux</span>
         <span aria-hidden="true">·</span>
         <a
-          href="#download"
-          data-jump-os="macos"
-          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
-        >
-          macOS
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href="#download"
-          data-jump-os="linux"
-          class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
-        >
-          Linux
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href="#download"
+          href={downloadHref}
           class="font-semibold text-[var(--accent-text)] no-underline hover:underline"
         >
-          {isZh ? "全部安装包与说明 ↓" : "All builds & guides ↓"}
+          {isZh ? "查看全部平台安装包 →" : "All builds & SHA-256 →"}
         </a>
       </div>
     </div>
 
-    {/* 实机展示台：桌面端 3.4 凹井分段控制器 + 3:2 精准比例窗口 */}
+    {/* 实机展示台：切换世界标签 → 整页主色平滑自适应（无浮夸 3D 倾角） */}
     <div class="relative mx-auto mt-10 max-w-5xl sm:mt-13">
       <div
         class="lumi-hero-ambient absolute -inset-x-10 -inset-y-8 -z-10"
@@ -220,7 +165,7 @@ const motes = [
       >
       </div>
 
-      {/* 场景切换分段栏（带对应世界色相微光点） */}
+      {/* 场景切换分段栏 */}
       <div class="mb-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div
           role="tablist"
@@ -265,15 +210,13 @@ const motes = [
         </p>
       </div>
 
-      {/* 实机 3:2 窗口舞台：3D 微倾 + 玻璃追光 + 点击封面直进在线试玩 */}
-      <div class="lumi-stage-perspective relative">
+      {/* 实机 3:2 窗口舞台 */}
+      <div>
         <a
-          id="lumi-3d-stage"
           href={demoHref}
           aria-label={isZh ? "点击封面进入 Lumi 浏览器在线试玩" : "Click preview to open Lumi interactive demo"}
-          class="lumi-3d-stage group relative block aspect-[3/2] w-full no-underline"
+          class="lumi-window-frame group relative block aspect-[3/2] w-full no-underline"
         >
-          <div class="lumi-stage-sheen" aria-hidden="true"></div>
           {
             showcaseMedia.map((item, idx) => (
               <div
@@ -309,7 +252,6 @@ const motes = [
             ))
           }
 
-          {/* 悬停悬浮引导胶囊：点击封面即可进入实时试玩 */}
           <div class="pointer-events-none absolute inset-x-0 bottom-4 z-20 hidden justify-center md:flex">
             <span
               class="lumi-mat-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--fg)] opacity-0 translate-y-1.5 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
@@ -323,15 +265,14 @@ const motes = [
           </div>
         </a>
 
-        {/* 展示台下方双栏引导提示条 */}
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--fg-muted)]">
           <span class="inline-flex items-center gap-2">
             <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
             <span>
               {
                 isZh
-                  ? "点击上方不同世界标签，整页与启动器画面会同步变换主色；点击画面可直接在线试玩"
-                  : "Switch world tabs above to shift the page glow together, or click the preview to try the live demo"
+                  ? "切换上方标签可体验随世界变换的界面主色；点击实机画面可直接在线试玩"
+                  : "Switch tabs above to preview adaptive world colors, or click the window for the live demo"
               }
             </span>
           </span>
@@ -340,12 +281,12 @@ const motes = [
             class="lumi-btn-line hidden items-center gap-2 px-4 py-1.5 text-xs font-semibold no-underline md:inline-flex"
           >
             <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-            <span>{isZh ? "想亲手点一遍？进入浏览器实时试玩 →" : "Click around yourself → Launch Live Demo"}</span>
+            <span>{isZh ? "进入浏览器实时试玩 →" : "Launch Live Demo →"}</span>
           </a>
         </div>
       </div>
 
-      {/* 首屏 4 项玩家亮点卡（3.4 白瓷/黑曜石卡片） */}
+      {/* 首屏 4 项亮点卡 */}
       <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {
           heroStats.map((st) => (

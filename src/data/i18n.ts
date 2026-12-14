@@ -198,11 +198,11 @@ const EN: Dict = {
   home: {
     metaTitle: "Lumi Launcher — Fast, Open-Source Minecraft: Java Edition Launcher",
     metaDesc:
-      "An independent, lightweight, open-source Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight into your world with automatic covers, mod timeline rollback, and Lumi Lab tools.",
+      "An independent, lightweight, open-source Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight into your world with automatic covers, mod timeline rollback, Lumi Link co-op, and Lumi Lab tools.",
     heroBadge: "Windows · macOS · Linux · Free & GPL-3.0",
     heroHeadline: "Open the launcher.\nJump straight into your world.",
     heroSubtitle:
-      "An independent, lightweight Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight back into your last world with clean automatic covers, one-click mod rollback, and handy Lab tools.",
+      "An independent, lightweight Minecraft: Java Edition launcher for Windows, macOS, and Linux. Jump straight back into your last world with automatic covers, one-click mod rollback, friend co-op, and offline Lab tools.",
     ctaDownload: "Download Lumi",
     ctaGitHub: "Source on GitHub",
     heroNotePrereview:
@@ -242,13 +242,13 @@ const EN: Dict = {
         darkC: 0.132,
       },
       {
-        id: "lab",
-        label: "Lumi Lab",
-        labelDark: "Lumi Lab",
+        id: "link",
+        label: "Lumi Link",
+        labelDark: "Lumi Link",
         caption:
-          "5 built-in player tools: mod crash finder, server mod compare, keybind radar, coord atlas, and pack preview.",
+          "Share a room code to visit friends' local worlds with official account verification and automatic mod checks.",
         captionDark:
-          "5 built-in offline tools in dark mode to troubleshoot modpacks, keys, servers, and coords.",
+          "3-step friend co-op in dark mode — host or join with a room code and built-in modpack sync check.",
         hue: 206,
         lightL: "51%",
         lightC: 0.136,
@@ -256,13 +256,13 @@ const EN: Dict = {
         darkC: 0.134,
       },
       {
-        id: "sync",
-        label: "Local Sync",
-        labelDark: "Local Sync",
+        id: "lab",
+        label: "Lumi Lab",
+        labelDark: "Lumi Lab",
         caption:
-          "Share keybinds, volume, server lists, resource packs, and shaders across instances on your computer — no cloud needed.",
+          "Built-in offline studios: crash bisect, server mod diff, keybind radar, coord & portal atlas, command workshop, and pack inspector.",
         captionDark:
-          "Keep keybinds, servers, and packs synced across local instances with zero cloud accounts.",
+          "Built-in offline tools in dark mode to troubleshoot modpacks, keys, servers, commands, and coords.",
         hue: 282,
         lightL: "53%",
         lightC: 0.14,
@@ -503,7 +503,7 @@ const EN: Dict = {
     smartScreenFalsePositive: "Hit an antivirus false positive? Tell us on GitHub Issues.",
     requirementsTitle: "What you need",
     requirements: [
-      "Windows 10/11 (x64 or ARM64), macOS 12+ (Apple Silicon or Intel), or 64-bit Linux (x64 or ARM64)",
+      "Windows 10/11 (x64 or ARM64), macOS 11+ (Apple Silicon or Intel), or 64-bit Linux (x64 or ARM64)",
       "An official Microsoft account owning Minecraft: Java Edition",
       "No manual Java setup needed — Lumi finds or installs the right Java automatically",
     ],
@@ -542,7 +542,7 @@ const EN: Dict = {
       "Unlisted resource page for video creators, streamers, and reviewers. Feel free to use these screenshots and facts.",
     blurbTitle: "Short Introduction",
     blurbText:
-      "Lumi Launcher is a free, open-source (GPL-3.0) Minecraft: Java Edition launcher for Windows, macOS, and Linux built with Tauri 2, Rust, and React 19. Open straight into your latest world with automatic HUD-free covers, World Growth Albums, adaptive instance colors, one-click mod timeline rollback, 5 offline Lumi Lab tools, unified Modrinth & CurseForge discovery, and local cross-instance sync. Supports official Microsoft accounts only.",
+      "Lumi Launcher is a free, open-source (GPL-3.0) Minecraft: Java Edition launcher for Windows, macOS, and Linux built with Tauri 2, Rust, and React 19. Open straight into your latest world with automatic HUD-free covers, World Growth Albums, adaptive instance colors, one-click mod timeline rollback, Lumi Link friend co-op, built-in Lumi Lab tools, unified Modrinth & CurseForge discovery, and local cross-instance sync. Supports official Microsoft accounts only.",
     factsTitle: "Quick Facts",
     facts: [
       {
@@ -604,11 +604,11 @@ const ZH: Dict = {
   home: {
     metaTitle: "Lumi 微光启动器 — 轻快、开源的跨平台 Minecraft Java 版启动器",
     metaDesc:
-      "支持 Windows、macOS 与 Linux 的开源 Minecraft Java 版启动器。打开直达你的世界，自带自动封面、改动时间线一键回滚、微光实验室实用工具箱，没有广告。",
+      "支持 Windows、macOS 与 Linux 的开源 Minecraft Java 版启动器。打开直达你的世界，自带自动封面、改动时间线一键回滚、好友联机串门与微光实验室工具箱，没有广告。",
     heroBadge: "Windows · macOS · Linux · GPL-3.0 开源免费",
     heroHeadline: "点亮你的世界\n打开就有游戏可以点",
     heroSubtitle:
-      "一款轻快、开源的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。打开就是你上次的世界封面，界面随世界换色，改坏模组能按时间线一键撤回，还内置贴心的微光实验室。",
+      "一款轻快、开源的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。打开就是你上次的世界封面，支持改动时间线一键撤回、好友联机串门与离线微光实验室。",
     ctaDownload: "立即下载 Lumi",
     ctaGitHub: "查看 GitHub 源码",
     heroNotePrereview: "当前为历史预审构建，正式游玩请下载最新版本。",
@@ -645,12 +645,11 @@ const ZH: Dict = {
         darkC: 0.132,
       },
       {
-        id: "lab",
-        label: "微光实验室",
-        labelDark: "微光实验室",
-        caption:
-          "5 个专为玩家打磨的离线实用工具：模组排错、进服对照、键位雷达、坐标种子图谱、光影资源包透视。",
-        captionDark: "深色模式下的微光实验室（Beta），装整合包排错、调键位、查坐标都更顺手。",
+        id: "link",
+        label: "好友联机",
+        labelDark: "好友联机",
+        caption: "游戏内开启局域网并生成房间码，好友输入即可直连串门，自动核对模组与正版门禁。",
+        captionDark: "深色模式下的 Lumi 联机页，三步完成房间码开房与好友串门。",
         hue: 206,
         lightL: "51%",
         lightC: 0.136,
@@ -658,11 +657,13 @@ const ZH: Dict = {
         darkC: 0.134,
       },
       {
-        id: "sync",
-        label: "跨实例同步",
-        labelDark: "跨实例同步",
-        caption: "键位、音量、服务器列表、资源包和光影改一次，本机所有实例一起生效，不用传云端。",
-        captionDark: "深色模式下的本机跨实例同步，6 类常用配置都只留在你自己的电脑里。",
+        id: "lab",
+        label: "微光实验室",
+        labelDark: "微光实验室",
+        caption:
+          "内置离线实用工坊：二分排错、进服比对、键位雷达、坐标种子图谱、指令工坊与资源包透视。",
+        captionDark:
+          "深色模式下的微光实验室（Beta），装整合包排错、调键位、查坐标与生成指令都更顺手。",
         hue: 282,
         lightL: "53%",
         lightC: 0.14,
@@ -880,7 +881,7 @@ const ZH: Dict = {
     smartScreenFalsePositive: "遇到杀毒软件误报？欢迎来 GitHub Issues 告诉我们。",
     requirementsTitle: "运行环境",
     requirements: [
-      "Windows 10 / 11（x64 或 ARM64）、macOS 12+（Apple Silicon 或 Intel）、64 位 Linux（x64 或 ARM64）",
+      "Windows 10 / 11（x64 或 ARM64）、macOS 11+（Apple Silicon 或 Intel）、64 位 Linux（x64 或 ARM64）",
       "拥有 Minecraft Java 版游玩权的 Microsoft 正版账户",
       "无需提前手动装 Java：Lumi 会自动找本机 Java 或一键装好合适版本",
     ],
@@ -917,7 +918,7 @@ const ZH: Dict = {
       "供 B 站 UP 主、评测作者和社区创作者取用。视频、直播或评测文章可直接使用 Lumi 名称、图标与高清实机截图，无需额外申请。",
     blurbTitle: "标准简介（可直接复制）",
     blurbText:
-      "Lumi Launcher 是一款免费、开源（GPL-3.0）的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。围绕「打开就有游戏可以点」打磨：首页自带无 HUD 自动世界封面与世界成长相册，界面随世界柔和换色，每次改模组都留有时间线支持一键撤回，内置微光实验室 5 个玩家实用工具，一站搜索 Modrinth / CurseForge / 数据包，还能纯本机跨实例同步键位与服务器。仅支持正版 Microsoft 账户，没有广告。",
+      "Lumi Launcher 是一款免费、开源（GPL-3.0）的跨平台 Minecraft Java 版启动器，支持 Windows、macOS 与 Linux。围绕「打开就有游戏可以点」打磨：首页自带无 HUD 自动世界封面与世界成长相册，界面随世界柔和换色，每次改模组都留有时间线支持一键撤回，支持 Lumi 联机好友串门，内置微光实验室实用工坊，一站搜索并机翻 Modrinth / CurseForge 资源，还能纯本机跨实例同步键位与服务器。仅支持正版 Microsoft 账户，没有广告。",
     factsTitle: "核心参数速查",
     facts: [
       {

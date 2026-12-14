@@ -92,15 +92,32 @@ let cachedReleases: ReleasesBundle | null = null;
 export function getReleases(): ReleasesBundle {
   if (cachedReleases) return cachedReleases;
   const generatedPath = path.join(process.cwd(), "src", "data", "releases.generated.json");
+  const requireGenerated =
+    process.env.CI === "true" || process.env.REQUIRE_GENERATED_RELEASES === "true";
+
   if (fs.existsSync(generatedPath)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(generatedPath, "utf8")) as ReleasesBundle;
+      if (!parsed?.latest?.tag) {
+        throw new Error("releases.generated.json is missing latest.tag");
+      }
       cachedReleases = parsed;
       return parsed;
-    } catch {
-      // 读取失败时改用仓库里的快照
+    } catch (err) {
+      if (requireGenerated) {
+        throw new Error(
+          `Refusing to fall back to stale release snapshot in CI: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+      console.warn(
+        `[site] Failed to parse releases.generated.json, falling back to local snapshot:`,
+        err instanceof Error ? err.message : err,
+      );
     }
+  } else if (requireGenerated) {
+    throw new Error("releases.generated.json is missing; refusing to deploy fallback snapshot.");
   }
+
   cachedReleases = fallbackData as ReleasesBundle;
   return cachedReleases;
 }

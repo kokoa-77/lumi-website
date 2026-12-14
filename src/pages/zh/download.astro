@@ -1,0 +1,11 @@
+---
+import DownloadPage from "../../components/DownloadPage.astro";
+import { getDict } from "../../data/i18n";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const t = getDict("zh");
+---
+
+<BaseLayout locale="zh" title={t.download.metaTitle} description={t.download.metaDesc} routePath="/download">
+  <DownloadPage locale="zh" />
+</BaseLayout>

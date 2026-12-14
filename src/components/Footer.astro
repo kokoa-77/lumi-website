@@ -15,7 +15,7 @@ const homeHref = localizedPath(locale, "/");
 const footerLinks = [
   { label: isZh ? "功能" : "Features", href: `${homeHref}#features`, ext: false },
   { label: isZh ? "常见问题" : "FAQ", href: `${homeHref}#faq`, ext: false },
-  { label: isZh ? "下载" : "Download", href: `${homeHref}#download`, ext: false },
+  { label: isZh ? "下载" : "Download", href: localizedPath(locale, "/download"), ext: false },
   { label: isZh ? "在线试玩" : "Demo", href: localizedPath(locale, "/demo"), ext: false },
   { label: isZh ? "更新日志" : "Changelog", href: localizedPath(locale, "/changelog"), ext: false },
   { label: isZh ? "社区" : "Community", href: `${homeHref}#community`, ext: false },

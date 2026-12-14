@@ -15,18 +15,18 @@ const otherLocale: Locale = isZh ? "en" : "zh";
 const otherHref = localizedPath(otherLocale, routePath);
 const zhHref = localizedPath("zh", routePath);
 const homeHref = localizedPath(locale, "/");
+const downloadHref = localizedPath(locale, "/download");
 const demoHref = localizedPath(locale, "/demo");
 const changelogHref = localizedPath(locale, "/changelog");
 
 const isHome = routePath === "/";
 const featuresHref = isHome ? "#features" : `${homeHref}#features`;
 const migrationHref = isHome ? "#migration" : `${homeHref}#migration`;
-const downloadAnchorHref = isHome ? "#download" : `${homeHref}#download`;
 
 const navLinks = [
   { label: isZh ? "功能" : "Features", href: featuresHref, active: false },
   { label: isZh ? "搬家" : "Migrate", href: migrationHref, active: false },
-  { label: isZh ? "下载" : "Download", href: downloadAnchorHref, active: false },
+  { label: isZh ? "下载" : "Download", href: downloadHref, active: routePath === "/download" },
   { label: isZh ? "在线试玩" : "Live Demo", href: demoHref, active: routePath === "/demo" },
   { label: t.nav.changelog, href: changelogHref, active: routePath === "/changelog" },
 ];
@@ -150,7 +150,7 @@ const navLinks = [
       </button>
 
       <a
-        href={downloadAnchorHref}
+        href={downloadHref}
         class="lumi-btn-solid hidden h-8.5 items-center gap-1.5 px-3.5 text-xs font-semibold no-underline md:inline-flex"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -165,7 +165,7 @@ const navLinks = [
         <span>{isZh ? "立即下载" : "Download"}</span>
       </a>
       <a
-        href={downloadAnchorHref}
+        href={downloadHref}
         class="lumi-btn-solid inline-flex h-8.5 items-center gap-1 px-3 text-xs font-semibold no-underline md:hidden"
       >
         <span>{isZh ? "下载" : "Get App"}</span>
@@ -197,7 +197,11 @@ const navLinks = [
         navLinks.map((item) => (
           <a
             href={item.href}
-            class="flex items-center justify-between rounded-[var(--r-row)] px-3 py-2 font-medium text-[var(--fg)] no-underline hover:bg-[var(--surface-hover)]"
+            aria-current={item.active ? "page" : undefined}
+            class:list={[
+              "flex items-center justify-between rounded-[var(--r-row)] px-3 py-2 font-medium no-underline hover:bg-[var(--surface-hover)]",
+              item.active ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold" : "text-[var(--fg)]",
+            ]}
           >
             <span>{item.label}</span>
             <span class="text-[var(--fg-muted)]">→</span>
@@ -220,28 +224,6 @@ const navLinks = [
       </a>
     </div>
   </div>
-
-  {/* 手机端导航条 */}
-  <nav
-    aria-label="Mobile"
-    class="lumi-mat-card lumi-no-scrollbar pointer-events-auto mt-2 flex items-center justify-between gap-1 overflow-x-auto rounded-full px-2 py-1 text-xs font-medium md:hidden"
-  >
-    {
-      navLinks.map((item) => (
-        <a
-          href={item.href}
-          class:list={[
-            "lumi-pill shrink-0 px-3 py-1 no-underline",
-            item.active
-              ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold"
-              : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
-          ]}
-        >
-          {item.label}
-        </a>
-      ))
-    }
-  </nav>
 </header>
 
 {/* 开始下载时的提示（按平台显示对应提示） */}
@@ -251,14 +233,14 @@ const navLinks = [
   role="status"
   aria-live="polite"
   data-tip-win={isZh
-    ? "首次打开如遇 SmartScreen 提醒，点「更多信息 → 仍要运行」即可。"
-    : "If SmartScreen prompts on first run, click More info → Run anyway."}
+    ? "首次打开如遇 SmartScreen 提醒，先核对 SHA-256，再点「更多信息 → 仍要运行」即可。"
+    : "If SmartScreen prompts on first run, verify SHA-256 and click More info → Run anyway."}
   data-tip-mac={isZh
     ? "拖入「应用程序」后若系统拦截，在终端运行：xattr -cr /Applications/Lumi.app"
     : "After dragging into Applications, run in Terminal if blocked: xattr -cr /Applications/Lumi.app"}
   data-tip-linux={isZh
-    ? "AppImage 下载后赋予执行权限即可直接双击或运行：chmod +x Lumi*.AppImage"
-    : "Make AppImage executable and run: chmod +x Lumi*.AppImage"}
+    ? "AppImage 下载后赋予执行权限即可直接运行：chmod +x LumiLauncher*.AppImage"
+    : "Make AppImage executable and run: chmod +x LumiLauncher*.AppImage"}
   class="lumi-mat-panel fixed bottom-5 right-5 z-50 max-w-sm p-4 text-xs"
 >
   <div class="flex items-start justify-between gap-3">
@@ -269,17 +251,10 @@ const navLinks = [
       <p id="lumi-download-toast-body" class="leading-relaxed text-[var(--fg-muted)]">
         {
           isZh
-            ? "下载完成后可在下方下载区查看安装指引与 SHA-256 指纹校验。"
-            : "Check the Download section below for install tips and SHA-256 checksums."
+            ? "下载完成后可在页面下方查看完整性校验与安装指引。"
+            : "Check the guide below for SHA-256 verification and install tips."
         }
       </p>
-      <a
-        href={downloadAnchorHref}
-        data-toast-close
-        class="inline-block pt-1 font-semibold text-[var(--accent-text)] no-underline hover:underline"
-      >
-        {isZh ? "查看安装说明与校验 →" : "Install guide & checksums →"}
-      </a>
     </div>
     <button
       type="button"
@@ -292,116 +267,125 @@ const navLinks = [
   </div>
 </div>
 
-<script is:inline>
-  (() => {
-    const siteHeader = document.getElementById("lumi-site-header");
-    if (siteHeader) {
-      let raf = 0;
-      const syncScroll = () => {
-        raf = 0;
-        siteHeader.dataset.condensed = window.scrollY > 36 ? "true" : "false";
-      };
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!raf) raf = requestAnimationFrame(syncScroll);
-        },
-        { passive: true },
-      );
-      syncScroll();
-    }
+<script>
+  const siteHeader = document.getElementById("lumi-site-header");
+  if (siteHeader) {
+    let raf = 0;
+    const syncScroll = () => {
+      raf = 0;
+      siteHeader.dataset.condensed = window.scrollY > 36 ? "true" : "false";
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!raf) raf = requestAnimationFrame(syncScroll);
+      },
+      { passive: true },
+    );
+    syncScroll();
+  }
 
-    const toggle = document.getElementById("lumi-theme-toggle");
-    if (toggle) {
-      toggle.addEventListener("click", (ev) => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        const applyTheme = () => {
-          document.documentElement.dataset.theme = next;
-          try {
-            localStorage.setItem("lumi-theme", next);
-          } catch {}
-        };
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const startVt = document.startViewTransition?.bind(document);
-        if (startVt && !reduced) {
-          const r = toggle.getBoundingClientRect();
-          const x = Math.round(ev instanceof MouseEvent && ev.clientX ? ev.clientX : r.left + r.width / 2);
-          const y = Math.round(ev instanceof MouseEvent && ev.clientY ? ev.clientY : r.top + r.height / 2);
-          const root = document.documentElement;
-          root.style.setProperty("--iris-x", `${x}px`);
-          root.style.setProperty("--iris-y", `${y}px`);
-          root.dataset.irisTransition = "true";
-          const vt = startVt(applyTheme);
-          vt.finished.finally(() => {
-            delete root.dataset.irisTransition;
-          });
-        } else {
-          applyTheme();
-        }
+  const navPopover = document.getElementById("lumi-nav-popover") as HTMLElement & {
+    hidePopover?: () => void;
+  };
+  if (navPopover) {
+    for (const link of navPopover.querySelectorAll("a")) {
+      link.addEventListener("click", () => {
+        navPopover.hidePopover?.();
       });
     }
+  }
 
-    for (const el of document.querySelectorAll("[data-lang-switch]")) {
-      el.addEventListener("click", () => {
+  const toggle = document.getElementById("lumi-theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", (ev) => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const applyTheme = () => {
+        document.documentElement.dataset.theme = next;
         try {
-          const targetLang = el.getAttribute("data-lang-switch");
-          if (targetLang === "en" || targetLang === "zh") {
-            localStorage.setItem("lumi-lang", targetLang);
-          }
-        } catch {
-          // 浏览器禁用本地存储时忽略
-        }
-      });
-    }
+          localStorage.setItem("lumi-theme", next);
+        } catch {}
+      };
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const startVt = document.startViewTransition?.bind(document);
+      if (startVt && !reduced) {
+        const r = toggle.getBoundingClientRect();
+        const x = Math.round(ev instanceof MouseEvent && ev.clientX ? ev.clientX : r.left + r.width / 2);
+        const y = Math.round(ev instanceof MouseEvent && ev.clientY ? ev.clientY : r.top + r.height / 2);
+        const root = document.documentElement;
+        root.style.setProperty("--iris-x", `${x}px`);
+        root.style.setProperty("--iris-y", `${y}px`);
+        root.dataset.irisTransition = "true";
+        const vt = startVt(applyTheme);
+        vt.finished.finally(() => {
+          delete root.dataset.irisTransition;
+        });
+      } else {
+        applyTheme();
+      }
+    });
+  }
 
-    const banner = document.getElementById("lumi-zh-banner");
-    if (banner) {
+  for (const el of document.querySelectorAll("[data-lang-switch]")) {
+    el.addEventListener("click", () => {
       try {
-        const dismissed = localStorage.getItem("lumi-lang-banner-dismissed");
-        const savedLang = localStorage.getItem("lumi-lang");
-        const prefersZh = (navigator.language || "").toLowerCase().startsWith("zh");
-        if (prefersZh && !dismissed && savedLang !== "en") banner.hidden = false;
+        const targetLang = el.getAttribute("data-lang-switch");
+        if (targetLang === "en" || targetLang === "zh") {
+          localStorage.setItem("lumi-lang", targetLang);
+        }
       } catch {
         // 浏览器禁用本地存储时忽略
       }
-      banner.querySelector("[data-zh-dismiss]")?.addEventListener("click", () => {
-        banner.hidden = true;
-        try {
-          localStorage.setItem("lumi-lang-banner-dismissed", "1");
-        } catch {
-          // 浏览器禁用本地存储时忽略
-        }
-      });
-    }
+    });
+  }
 
-    const toast = document.getElementById("lumi-download-toast");
-    const toastBody = document.getElementById("lumi-download-toast-body");
-    let toastTimer = null;
-    if (toast) {
-      document.addEventListener("click", (e) => {
-        const target = e.target instanceof Element ? e.target.closest("[data-direct-download]") : null;
-        if (!target) return;
-        const fname = (target.getAttribute("data-direct-download") || "").toLowerCase();
-        if (toastBody) {
-          if (fname.endsWith(".dmg")) {
-            toastBody.textContent = toast.dataset.tipMac || toastBody.textContent;
-          } else if (fname.endsWith(".appimage") || fname.endsWith(".deb") || fname.endsWith(".rpm")) {
-            toastBody.textContent = toast.dataset.tipLinux || toastBody.textContent;
-          } else {
-            toastBody.textContent = toast.dataset.tipWin || toastBody.textContent;
-          }
-        }
-        toast.hidden = false;
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.hidden = true;
-        }, 9000);
-      });
-      for (const btn of toast.querySelectorAll("[data-toast-close]")) {
-        btn.addEventListener("click", () => {
-          toast.hidden = true;
-        });
-      }
+  const banner = document.getElementById("lumi-zh-banner");
+  if (banner) {
+    try {
+      const dismissed = localStorage.getItem("lumi-lang-banner-dismissed");
+      const savedLang = localStorage.getItem("lumi-lang");
+      const prefersZh = (navigator.language || "").toLowerCase().startsWith("zh");
+      if (prefersZh && !dismissed && savedLang !== "en") banner.hidden = false;
+    } catch {
+      // 浏览器禁用本地存储时忽略
     }
-  })();
+    banner.querySelector("[data-zh-dismiss]")?.addEventListener("click", () => {
+      banner.hidden = true;
+      try {
+        localStorage.setItem("lumi-lang-banner-dismissed", "1");
+      } catch {
+        // 浏览器禁用本地存储时忽略
+      }
+    });
+  }
+
+  const toast = document.getElementById("lumi-download-toast");
+  const toastBody = document.getElementById("lumi-download-toast-body");
+  let toastTimer: number | undefined;
+  if (toast) {
+    document.addEventListener("click", (e) => {
+      const target = e.target instanceof Element ? e.target.closest("[data-direct-download]") : null;
+      if (!target) return;
+      const fname = (target.getAttribute("data-direct-download") || "").toLowerCase();
+      if (toastBody) {
+        if (fname.endsWith(".dmg")) {
+          toastBody.textContent = toast.dataset.tipMac || toastBody.textContent;
+        } else if (fname.endsWith(".appimage") || fname.endsWith(".deb") || fname.endsWith(".rpm")) {
+          toastBody.textContent = toast.dataset.tipLinux || toastBody.textContent;
+        } else {
+          toastBody.textContent = toast.dataset.tipWin || toastBody.textContent;
+        }
+      }
+      toast.hidden = false;
+      if (toastTimer) window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.hidden = true;
+      }, 9000);
+    });
+    for (const btn of toast.querySelectorAll("[data-toast-close]")) {
+      btn.addEventListener("click", () => {
+        toast.hidden = true;
+      });
+    }
+  }
 </script>

@@ -59,6 +59,9 @@ const isZh = locale === "zh";
             <li><strong class="text-[var(--fg)]">Modrinth 与 CurseForge</strong>：直接通过官方平台接口搜索、安装与更新模组、整合包、材质包、光影、世界数据包与地图。</li>
             <li><strong class="text-[var(--fg)]">可选自定义下载端点（默认完全留空）</strong>：高级设置允许用户自填受信任的 <code>https://</code> 端点，所有文件仍强制核对官方哈希与大小，失败自动回退官方源；登录凭据和 API Key 永远锁定官方域名。</li>
             <li><strong class="text-[var(--fg)]">DNS over HTTPS（默认开启）</strong>：通过安全 HTTPS 解析下载域名，不可用时自动回退系统 DNS，可在设置中关闭。</li>
+            <li><strong class="text-[var(--fg)]">资源词库与手动一键机翻</strong>：应用内中文搜索词库从 <code>lumilauncher.org/data/zh-names.json</code> 获取（支持手动刷新）；仅在你主动点击资源详情页「翻译」按钮时，将对应文本发送至你所选的翻译引擎（自动 / 微软必应 / Google / 哔哩哔哩 Index），并在本机磁盘缓存 7 天。</li>
+            <li><strong class="text-[var(--fg)]">Lumi 联机好友串门（仅主动开房/加入时）</strong>：仅在你明确点击创建房间或输入房间码加入好友时连接联机信令与中继节点，平时不建立联机连接。</li>
+            <li><strong class="text-[var(--fg)]">可选匿名质量遥测（可在设置关闭）</strong>：默认开启轻量匿名计数器，仅记录启动/更新/联机成功与否、传输速率（排除本地缓存命中）、脱敏错误分类及中文词库命中率，用于改进稳定性；绝不收集搜索词、房间码、IP 地址或 Microsoft 账号标识。</li>
             <li><strong class="text-[var(--fg)]">可选手动日志分享（<code>mclo.gs</code>）</strong>：不会自动上传，仅在你手动点击并二次确认后，先自动打码再上传。</li>
             <li><strong class="text-[var(--fg)]">检查更新</strong>：安装版启动时从本站（<code>lumilauncher.org</code> 或 <code>lumilauncher.pages.dev</code>）或 GitHub Releases 拉取轻量的 <code>latest.json</code>，更新包从同一处下载，安装前核对签名；便携版不检查更新。</li>
             <li><strong class="text-[var(--fg)]">本机 Discord 活动状态（可选，默认关闭）</strong>：仅通过本机 IPC 与本地 Discord 客户端通信。</li>
@@ -144,6 +147,9 @@ const isZh = locale === "zh";
             <li><strong class="text-[var(--fg)]">Modrinth &amp; CurseForge</strong>: Direct search, install, and update for mods, modpacks, shaders, resource packs, datapacks, and worlds.</li>
             <li><strong class="text-[var(--fg)]">Optional custom HTTPS endpoint (blank by default)</strong>: Every file is verified against official hashes and falls back to official sources on mismatch; auth tokens and API keys stay locked to official domains.</li>
             <li><strong class="text-[var(--fg)]">DNS-over-HTTPS (on by default)</strong>: Resolves download hosts over HTTPS with automatic fallback to system DNS. Can be turned off in Settings.</li>
+            <li><strong class="text-[var(--fg)]">Resource dictionary &amp; on-demand translation</strong>: The Chinese resource dictionary syncs from <code>lumilauncher.org/data/zh-names.json</code>; only when you manually click Translate on a Modrinth or CurseForge detail page is the selected text sent to your chosen provider (Auto / Bing / Google / Bilibili Index) and cached locally for 7 days.</li>
+            <li><strong class="text-[var(--fg)]">Lumi Link co-op (only when used)</strong>: Connects to multiplayer signaling and relay nodes only when you actively host or join a friend's room.</li>
+            <li><strong class="text-[var(--fg)]">Optional anonymous telemetry (toggleable in Settings)</strong>: Collects lightweight stability and matching counters (launch/update/co-op outcomes, transfer speeds excluding local cache hits, sanitized error categories, and dictionary hit rates) to improve reliability; never collects search queries, room codes, IP addresses, or Microsoft account identifiers.</li>
             <li><strong class="text-[var(--fg)]">Optional Manual Log Sharing (<code>mclo.gs</code>)</strong>: Triggered only after you click upload and confirm, with automatic secret redaction beforehand.</li>
             <li><strong class="text-[var(--fg)]">Update Checks</strong>: Installed builds fetch a small <code>latest.json</code> at startup from this site (<code>lumilauncher.org</code> or <code>lumilauncher.pages.dev</code>) or GitHub Releases, download update packages from the same place, and verify their signatures before installing. Portable builds do not check for updates.</li>
             <li><strong class="text-[var(--fg)]">Local Discord IPC (Optional, Off by Default)</strong>: Talks only to the local Discord app over OS IPC.</li>

@@ -3,8 +3,6 @@ import { getHomeData } from "../data/homeData";
 import type { Locale } from "../data/site";
 import BentoShowcase from "./home/BentoShowcase.astro";
 import CraftPillars from "./home/CraftPillars.astro";
-import DownloadStage from "./home/DownloadStage.astro";
-import EcosystemMarquee from "./home/EcosystemMarquee.astro";
 import FaqCommunity from "./home/FaqCommunity.astro";
 import HeroStage from "./home/HeroStage.astro";
 import MigrationFlow from "./home/MigrationFlow.astro";
@@ -17,23 +15,10 @@ const { locale } = Astro.props;
 const data = getHomeData(locale);
 ---
 
-<div id="lumi-scroll-progress" class="lumi-scroll-progress" aria-hidden="true"></div>
-
-<div
-  id="lumi-eco-toast"
-  data-visible="false"
-  role="status"
-  aria-live="polite"
-  class="lumi-eco-toast lumi-mat-panel max-w-md rounded-full px-4 py-2 text-center text-xs font-medium text-[var(--fg)]"
->
-</div>
-
 <HeroStage locale={locale} data={data} />
 <BentoShowcase locale={locale} data={data} />
-<CraftPillars locale={locale} data={data} />
-<EcosystemMarquee locale={locale} data={data} />
 <MigrationFlow locale={locale} data={data} />
-<DownloadStage locale={locale} data={data} />
+<CraftPillars locale={locale} data={data} />
 <FaqCommunity locale={locale} data={data} />
 
 <script>

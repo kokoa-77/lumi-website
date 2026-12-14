@@ -14,26 +14,21 @@ const {
   h,
   shotSpotlightLight,
   shotSpotlightDark,
-  shotLabLight,
-  shotLabDark,
   shotInstanceDetailLight,
   shotInstanceDetailDark,
   shotDiscoverLight,
   shotDiscoverDark,
-  shotInstanceSyncLight,
-  shotInstanceSyncDark,
-  labStudios,
-  discoverPresets,
-  interactiveSyncItems,
+  shotLinkLight,
+  shotLinkDark,
+  shotLabLight,
+  shotLabDark,
 } = data;
-
-const initialSyncOn = interactiveSyncItems.filter((i) => i.on).length;
 ---
 
-<section id="features" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
+<section id="features" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
   <div class="mx-auto max-w-2xl text-center">
     <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
-      {isZh ? "核心体验" : "CORE FEATURES"}
+      {isZh ? "核心体验" : "CORE EXPERIENCE"}
     </p>
     <h2 class="lumi-balance mt-2 text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-5xl">
       {h.featuresHeading}
@@ -43,7 +38,7 @@ const initialSyncOn = interactiveSyncItems.filter((i) => i.on).length;
     </p>
   </div>
 
-  {/* 01 · 自动封面与世界成长相册 */}
+  {/* 01 · 打开直达你的世界（白瓷 / 黑曜石 + 随世界变色） */}
   <div class="lumi-reveal lumi-mat-panel mt-12 overflow-hidden p-6 sm:p-8 lg:p-10">
     <div class="grid items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-5">
@@ -126,242 +121,32 @@ const initialSyncOn = interactiveSyncItems.filter((i) => i.on).length;
     </div>
   </div>
 
-  {/* 02 · 微光实验室（Beta）5 个玩家实用工具 */}
-  <div class="lumi-reveal lumi-mat-panel mt-6 overflow-hidden p-6 sm:p-8 lg:p-10">
-    <div class="grid items-center gap-8 lg:grid-cols-12">
-      <div class="order-2 lg:order-1 lg:col-span-7">
-        <div class="lumi-stage-frame relative aspect-[3/2] w-full">
-          <Picture
-            src={shotLabLight}
-            alt={isZh ? "微光实验室实机界面" : "Lumi Lab preview"}
-            widths={[640, 1024]}
-            sizes="(max-width: 1024px) 100vw, 600px"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            loading="lazy"
-            class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
-          />
-          <Picture
-            src={shotLabDark}
-            alt={isZh ? "微光实验室暗色界面" : "Lumi Lab dark preview"}
-            widths={[640, 1024]}
-            sizes="(max-width: 1024px) 100vw, 600px"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            loading="lazy"
-            class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-          />
-        </div>
-      </div>
-
-      <div class="order-1 lg:order-2 lg:col-span-5">
+  {/* 02 · 一站式内容发现（含一键机翻）与安全回滚兜底 */}
+  <div class="mt-6 grid gap-6 lg:grid-cols-12">
+    <article
+      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
+      data-lift
+    >
+      <div>
         <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
-          {isZh ? "02 · 微光实验室（BETA）" : "02 · LUMI LAB (BETA)"}
+          {isZh ? "02 · 双平台资源发现与一键机翻" : "02 · UNIFIED DISCOVER & TRANSLATION"}
         </p>
-        <h3 class="mt-2.5 text-2xl font-black tracking-[-0.025em] text-[var(--fg)] sm:text-3xl">
-          {isZh ? "5 个顺手小工具，专治整合包烦恼" : "5 handy built-in tools for everyday modpack headaches"}
+        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+          {isZh ? "Modrinth 与 CurseForge 一起搜，详情一键看懂" : "Search both platforms side by side"}
         </h3>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)] sm:text-[15px]">
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
           {
             isZh
-              ? "不用上网到处找零散工具，全部离线内置在启动器里。点下面切换，看看它们怎么帮你省时间："
-              : "All built straight into Lumi and completely offline. Click each tool below to see what it solves:"
+              ? "同名资源自动合并、缺什么前置一次补齐；资源详情支持一键中文机翻并保留排版，下载完的受限文件自动认领归位。"
+              : "Deduplicated results with auto dependencies, inline translation on project pages, and automatic matching for creator-restricted files."
           }
         </p>
-
-        {/* 5 大工坊互动切换槽 */}
-        <div
-          role="tablist"
-          aria-label={isZh ? "微光实验室工具列表" : "Lumi Lab tools"}
-          class="lumi-seg-well mt-5 flex flex-wrap !rounded-[var(--r-row)]"
-        >
-          {
-            labStudios.map((studio, idx) => (
-              <button
-                type="button"
-                role="tab"
-                data-lab-tab={studio.id}
-                data-lab-badge={studio.badge}
-                data-lab-title={studio.title}
-                data-lab-detail={studio.detail}
-                aria-selected={idx === 0 ? "true" : "false"}
-                class="lumi-seg-item cursor-pointer px-3 py-1.5 text-xs font-semibold"
-              >
-                {studio.tab}
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="lumi-mat-well mt-3.5 p-4">
-          <span
-            id="lumi-lab-badge"
-            class="inline-block rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]"
-          >
-            {labStudios[0].badge}
-          </span>
-          <p id="lumi-lab-title" class="mt-2 text-sm font-bold text-[var(--fg)]">
-            {labStudios[0].title}
-          </p>
-          <p id="lumi-lab-detail" class="mt-1.5 text-xs leading-relaxed text-[var(--fg-muted)]">
-            {labStudios[0].detail}
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* 中部双列：03 改动时间线回滚 + 04 双平台统一发现 */}
-  <div class="mt-6 grid gap-6 lg:grid-cols-12">
-    {/* 03 · 改动时间线与一键撤回 */}
-    <article
-      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
-      data-lift
-      style="--reveal-delay: 40ms"
-    >
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
-          {h.features[2].eyebrow}
-        </p>
-        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
-          {h.features[2].title}
-        </h3>
-        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
-          {h.features[2].description}
-        </p>
-
-        {/* 时间线回滚演示 */}
-        <div id="lumi-rollback-widget" data-state="broken" class="lumi-mat-well mt-5 p-4">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span
-                  data-rb-dot
-                  class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--warning)] transition-colors"
-                ></span>
-                <p data-rb-title class="truncate text-xs font-bold text-[var(--fg)] sm:text-sm">
-                  {
-                    isZh
-                      ? "启动前发现：刚刚升级的模组和加载器冲突"
-                      : "Preflight caught: new mod clashes with your loader"
-                  }
-                </p>
-              </div>
-              <p data-rb-detail class="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
-                {
-                  isZh
-                    ? "时间线已自动保存昨天正常游玩的快照，点一下即可退回。"
-                    : "Timeline saved yesterday's working snapshot automatically — step back in one click."
-                }
-              </p>
-            </div>
-            <button
-              type="button"
-              id="lumi-rollback-btn"
-              data-label-revert={isZh ? "一键撤回" : "Roll back"}
-              data-label-reset={isZh ? "再试一次" : "Try again"}
-              data-title-broken={isZh
-                ? "启动前发现：刚刚升级的模组和加载器冲突"
-                : "Preflight caught: new mod clashes with your loader"}
-              data-detail-broken={isZh
-                ? "时间线已自动保存昨天正常游玩的快照，点一下即可退回。"
-                : "Timeline saved yesterday's working snapshot automatically — step back in one click."}
-              data-title-ok={isZh
-                ? "已回到昨天能正常进游戏的快照"
-                : "Restored yesterday's working snapshot"}
-              data-detail-ok={isZh
-                ? "冲突模组已自动还原，Java 版本也已自动匹配好，现在可以直接点启动。"
-                : "Conflicting mod reverted and Java matched automatically — ready to launch."}
-              class="lumi-btn-solid shrink-0 cursor-pointer px-3.5 py-1.5 text-xs font-semibold"
-            >
-              {isZh ? "一键撤回" : "Roll back"}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-5 overflow-hidden rounded-[var(--r-row)] border border-[var(--line-hairline)] aspect-[3/2]">
-        <Picture
-          src={shotInstanceDetailLight}
-          alt={h.features[2].title}
-          widths={[480, 820]}
-          sizes="(max-width: 1024px) 100vw, 520px"
-          formats={["avif", "webp"]}
-          fallbackFormat="webp"
-          loading="lazy"
-          class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
-        />
-        <Picture
-          src={shotInstanceDetailDark}
-          alt={h.features[2].title}
-          widths={[480, 820]}
-          sizes="(max-width: 1024px) 100vw, 520px"
-          formats={["avif", "webp"]}
-          fallbackFormat="webp"
-          loading="lazy"
-          class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-        />
-      </div>
-    </article>
-
-    {/* 04 · 模组、整合包与数据包一站搞定 */}
-    <article
-      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
-      data-lift
-      style="--reveal-delay: 100ms"
-    >
-      <div>
-        <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
-          {h.features[3].eyebrow}
-        </p>
-        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
-          {h.features[3].title}
-        </h3>
-        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
-          {h.features[3].description}
-        </p>
-
-        {/* 4 场景切换演示 */}
-        <div class="mt-5">
-          <div class="lumi-seg-well flex flex-wrap !rounded-[var(--r-row)]" role="tablist">
-            {
-              discoverPresets.map((p, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  data-disc-tab={p.id}
-                  data-disc-badge={p.badge}
-                  data-disc-title={p.title}
-                  data-disc-detail={p.detail}
-                  aria-selected={idx === 0 ? "true" : "false"}
-                  class="lumi-seg-item cursor-pointer px-3 py-1 text-xs font-semibold"
-                >
-                  {p.tab}
-                </button>
-              ))
-            }
-          </div>
-          <div class="lumi-mat-well mt-3 p-3.5">
-            <span
-              id="lumi-disc-badge"
-              class="inline-block rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--accent-text)]"
-            >
-              {discoverPresets[0].badge}
-            </span>
-            <p id="lumi-disc-title" class="mt-1.5 text-sm font-bold text-[var(--fg)]">
-              {discoverPresets[0].title}
-            </p>
-            <p id="lumi-disc-detail" class="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
-              {discoverPresets[0].detail}
-            </p>
-          </div>
-        </div>
       </div>
 
       <div class="mt-5 overflow-hidden rounded-[var(--r-row)] border border-[var(--line-hairline)] aspect-[3/2]">
         <Picture
           src={shotDiscoverLight}
-          alt={h.features[3].title}
+          alt={isZh ? "统一资源发现页" : "Unified Discover browser"}
           widths={[480, 820]}
           sizes="(max-width: 1024px) 100vw, 520px"
           formats={["avif", "webp"]}
@@ -371,7 +156,52 @@ const initialSyncOn = interactiveSyncItems.filter((i) => i.on).length;
         />
         <Picture
           src={shotDiscoverDark}
-          alt={h.features[3].title}
+          alt={isZh ? "统一资源发现页（深色）" : "Unified Discover browser (dark)"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+        />
+      </div>
+    </article>
+
+    <article
+      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
+      data-lift
+      style="--reveal-delay: 60ms"
+    >
+      <div>
+        <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
+          {isZh ? "03 · 时间线回滚与本机同步" : "03 · TIMELINE UNDO & LOCAL SYNC"}
+        </p>
+        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+          {isZh ? "改坏模组一键撤回，常用配置本机共享" : "Step back any mod change, sync locally"}
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
+          {
+            isZh
+              ? "每次增删升级自动记入时间线，进不去游戏点一下退回昨天；按键、服务器、资源包和光影纯本机跨实例同步，不经过云端。"
+              : "Every mod change leaves a rollback snapshot alongside automatic world backups, while keybinds, servers, and packs sync locally without cloud accounts."
+          }
+        </p>
+      </div>
+
+      <div class="mt-5 overflow-hidden rounded-[var(--r-row)] border border-[var(--line-hairline)] aspect-[3/2]">
+        <Picture
+          src={shotInstanceDetailLight}
+          alt={isZh ? "实例管理与时间线回滚" : "Instance content and timeline"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+        />
+        <Picture
+          src={shotInstanceDetailDark}
+          alt={isZh ? "实例管理与时间线回滚（深色）" : "Instance content and timeline (dark)"}
           widths={[480, 820]}
           sizes="(max-width: 1024px) 100vw, 520px"
           formats={["avif", "webp"]}
@@ -383,79 +213,95 @@ const initialSyncOn = interactiveSyncItems.filter((i) => i.on).length;
     </article>
   </div>
 
-  {/* 05 · 纯本机跨实例同步 */}
-  <div class="lumi-reveal lumi-mat-panel mt-6 overflow-hidden p-6 sm:p-8 lg:p-10">
-    <div class="grid items-center gap-8 lg:grid-cols-12">
-      <div class="lg:col-span-5">
+  {/* 04 · 好友联机串门与微光实验室 */}
+  <div class="mt-6 grid gap-6 lg:grid-cols-12">
+    <article
+      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
+      data-lift
+    >
+      <div>
         <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
-          {h.features[4].eyebrow}
+          {isZh ? "04 · LUMI 好友联机" : "04 · LUMI LINK CO-OP"}
         </p>
-        <h3 class="mt-2.5 text-2xl font-black tracking-[-0.025em] text-[var(--fg)] sm:text-3xl">
-          {h.features[4].title}
+        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+          {isZh ? "发个房间码，好友直接进你的单人世界" : "Share a room code to play together"}
         </h3>
-        <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
-          {h.features[4].description}
-        </p>
-
-        <div class="mt-5 space-y-2">
-          {
-            interactiveSyncItems.map((item) => (
-              <button
-                type="button"
-                role="switch"
-                data-sync-toggle={item.id}
-                aria-checked={item.on ? "true" : "false"}
-                class="lumi-mat-well flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left hover:border-[var(--accent)]"
-              >
-                <div class="min-w-0">
-                  <p class="text-xs font-bold text-[var(--fg)] sm:text-sm">{item.label}</p>
-                  <p class="text-[11px] text-[var(--fg-muted)]">{item.detail}</p>
-                </div>
-                <span class="lumi-switch" aria-checked={item.on ? "true" : "false"} aria-hidden="true">
-                  <span class="lumi-switch-thumb" />
-                </span>
-              </button>
-            ))
-          }
-        </div>
-        <p
-          id="lumi-sync-counter"
-          data-tpl-zh="已选 {n} / 4 项 · 纯本机同步，不传云端，新旧整合包一起省心"
-          data-tpl-en="{n} of 4 enabled · Syncs locally on your machine with no cloud"
-          class="lumi-tabular mt-3 text-xs font-medium text-[var(--accent-text)]"
-        >
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
           {
             isZh
-              ? `已选 ${initialSyncOn} / 4 项 · 纯本机同步，不传云端，新旧整合包一起省心`
-              : `${initialSyncOn} of 4 enabled · Syncs locally on your machine with no cloud`
+              ? "游戏内「对局域网开放」即可生成房间码，直连优先、受限自动中转，带正版门禁与一键核对双方模组清单。"
+              : "Open to LAN, copy a room code, and connect via P2P with automatic relay fallback, official account gating, and modpack checks."
           }
         </p>
       </div>
 
-      <div class="lg:col-span-7">
-        <div class="lumi-stage-frame aspect-[3/2] w-full">
-          <Picture
-            src={shotInstanceSyncLight}
-            alt={h.features[4].title}
-            widths={[640, 1024]}
-            sizes="(max-width: 1024px) 100vw, 600px"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            loading="lazy"
-            class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
-          />
-          <Picture
-            src={shotInstanceSyncDark}
-            alt={h.features[4].title}
-            widths={[640, 1024]}
-            sizes="(max-width: 1024px) 100vw, 600px"
-            formats={["avif", "webp"]}
-            fallbackFormat="webp"
-            loading="lazy"
-            class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-          />
-        </div>
+      <div class="mt-5 overflow-hidden rounded-[var(--r-row)] border border-[var(--line-hairline)] aspect-[3/2]">
+        <Picture
+          src={shotLinkLight}
+          alt={isZh ? "Lumi 联机好友串门界面" : "Lumi Link friend co-op"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+        />
+        <Picture
+          src={shotLinkDark}
+          alt={isZh ? "Lumi 联机好友串门界面（深色）" : "Lumi Link friend co-op (dark)"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+        />
       </div>
-    </div>
+    </article>
+
+    <article
+      class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
+      data-lift
+      style="--reveal-delay: 60ms"
+    >
+      <div>
+        <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
+          {isZh ? "05 · 微光实验室（BETA）" : "05 · LUMI LAB (BETA)"}
+        </p>
+        <h3 class="mt-2 text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+          {isZh ? "把整合包排错与实用工具放进需要时再打开的工坊" : "Quiet built-in tools ready when you need them"}
+        </h3>
+        <p class="mt-2.5 text-sm leading-relaxed text-[var(--fg-muted)]">
+          {
+            isZh
+              ? "内置二分排错、模组比对、键位冲突雷达、坐标种子与传送门防串门图谱、离线指令工坊、光影资源包透视及世界修护等工坊。"
+              : "Includes mod crash bisect, server mod diff, keybind radar, coord & portal anti-cross-link atlas, offline command workshop, pack inspector, and world repair."
+          }
+        </p>
+      </div>
+
+      <div class="mt-5 overflow-hidden rounded-[var(--r-row)] border border-[var(--line-hairline)] aspect-[3/2]">
+        <Picture
+          src={shotLabLight}
+          alt={isZh ? "微光实验室工坊界面" : "Lumi Lab studio"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+        />
+        <Picture
+          src={shotLabDark}
+          alt={isZh ? "微光实验室工坊界面（深色）" : "Lumi Lab studio (dark)"}
+          widths={[480, 820]}
+          sizes="(max-width: 1024px) 100vw, 520px"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          loading="lazy"
+          class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+        />
+      </div>
+    </article>
   </div>
 </section>

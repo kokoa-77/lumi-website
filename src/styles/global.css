@@ -38,28 +38,9 @@
   }
 }
 
-/* 插画用的备用令牌（与 tokens.css 同步） */
-[data-theme="light"] {
-  --lumi-art-back: var(--art-back);
-  --lumi-art-front: var(--art-front);
-  --lumi-art-stroke: var(--art-stroke);
-  --lumi-art-fill-light: var(--art-fill-light);
-  --lumi-art-fill-mid: var(--art-fill-mid);
-  --lumi-art-line: var(--art-line);
-}
-
-[data-theme="dark"] {
-  --lumi-art-back: var(--art-back);
-  --lumi-art-front: var(--art-front);
-  --lumi-art-stroke: var(--art-stroke);
-  --lumi-art-fill-light: var(--art-fill-light);
-  --lumi-art-fill-mid: var(--art-fill-mid);
-  --lumi-art-line: var(--art-line);
-}
-
 /* ===== 1. 桌面端 3.4 四层材质原语（白瓷 / 黑曜石） ===== */
 
-/* 浮层：导航岛、气泡提示，单视口最多 2 处模糊 */
+/* 浮层：导航岛，单视口最多 2 处模糊 */
 .lumi-mat-float {
   color: var(--fg);
   background-color: var(--mat-float-glass-balanced);
@@ -84,7 +65,7 @@ html[data-fx="lite"] .lumi-mat-float {
   -webkit-backdrop-filter: none;
 }
 
-/* 面板：大内容板、窗口壳、下载工坊容器 */
+/* 面板：大内容板、窗口壳、下载主卡容器 */
 .lumi-mat-panel {
   color: var(--fg);
   background-color: var(--mat-panel-solid);
@@ -98,7 +79,7 @@ html[data-fx="lite"] .lumi-mat-float {
     var(--mat-panel-shadow);
 }
 
-/* 卡片：功能卡、架构卡、社区卡、FAQ 项（带光标微光追光） */
+/* 卡片：功能卡、架构卡、社区卡、FAQ 项 */
 .lumi-mat-card {
   position: relative;
   color: var(--fg);
@@ -114,27 +95,7 @@ html[data-fx="lite"] .lumi-mat-float {
   transition:
     background-color var(--motion-toggle) var(--motion-ease-out),
     border-color var(--motion-toggle) var(--motion-ease-out),
-    box-shadow var(--motion-enter) var(--motion-ease-out),
-    transform var(--motion-enter) var(--motion-ease-out);
-}
-
-.lumi-mat-card[data-lift]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--accent) 13%, transparent) 0%,
-    transparent 66%
-  );
-  transition: opacity 240ms var(--motion-ease-out);
-}
-
-.lumi-mat-card[data-lift]:hover::before {
-  opacity: 1;
+    box-shadow var(--motion-enter) var(--motion-ease-out);
 }
 
 .lumi-mat-card[data-lift]:hover,
@@ -144,10 +105,9 @@ html[data-fx="lite"] .lumi-mat-float {
   box-shadow:
     inset 0 1px 0 var(--mat-card-sheen),
     var(--mat-card-shadow-hover);
-  transform: translateY(-2px);
 }
 
-/* 凹井：分段底槽、内嵌列表、SHA-256 与命令槽 */
+/* 凹井：分段底槽、内嵌列表、SHA-256 与摘要栏 */
 .lumi-mat-well {
   color: var(--fg);
   background-color: var(--mat-well-bg);
@@ -159,7 +119,7 @@ html[data-fx="lite"] .lumi-mat-float {
   transition: border-color var(--motion-press) var(--motion-ease-out);
 }
 
-/* 兼容子页类名，全部收口到 3.4 材质 */
+/* 兼容子页类名，收口到 3.4 材质 */
 .lumi-panel {
   color: var(--fg);
   background-color: var(--mat-card-bg);
@@ -200,7 +160,7 @@ html[data-fx="lite"] .lumi-mat-float {
   scale: var(--press-scale);
 }
 
-/* 实心釉面主按钮（与桌面端 lumi-btn-solid 一致） */
+/* 实心釉面主按钮 */
 .lumi-btn-solid {
   background-color: var(--accent);
   color: var(--on-accent);
@@ -219,21 +179,18 @@ html[data-fx="lite"] .lumi-mat-float {
   transition:
     background-color var(--motion-toggle) var(--motion-ease-out),
     box-shadow var(--motion-toggle) var(--motion-ease-out),
-    transform var(--motion-press) var(--motion-ease-out),
     scale var(--motion-press) var(--motion-ease-out);
 }
 
 .lumi-btn-solid:hover {
   background-color: var(--accent-hover);
-  transform: translateY(-1px);
 }
 
 .lumi-btn-solid:active {
-  transform: translateY(0);
   scale: var(--press-scale);
 }
 
-/* 描边白瓷/黑曜石次按钮（与桌面端 lumi-btn-line 一致） */
+/* 描边白瓷/黑曜石次按钮 */
 .lumi-btn-line {
   color: var(--fg);
   background-color: var(--mat-card-bg);
@@ -335,7 +292,7 @@ html[data-fx="lite"] .lumi-mat-float {
     var(--mat-card-shadow);
 }
 
-/* ===== 3. 微光氛围、展示台 3D 微倾与光标追光 ===== */
+/* ===== 3. 微光氛围与实机窗口框 ===== */
 .lumi-hero-canvas {
   position: relative;
   background:
@@ -343,33 +300,6 @@ html[data-fx="lite"] .lumi-mat-float {
     radial-gradient(50% 38% at 84% 12%, var(--ambient-bleed) 0%, transparent 74%),
     radial-gradient(46% 36% at 16% 18%, var(--ambient-bleed) 0%, transparent 74%), var(--bg);
   transition: background var(--motion-page) var(--motion-ease-in-out);
-}
-
-/* 轻盈星尘微光粒子（仅动 transform 与 opacity，低配和减少动效自动关闭） */
-.lumi-mote {
-  position: absolute;
-  border-radius: var(--r-pill);
-  pointer-events: none;
-  background: radial-gradient(circle, var(--mote) 0%, var(--mote-core) 48%, transparent 74%);
-  will-change: transform, opacity;
-  animation: lumi-float var(--dur, 13s) var(--motion-ease-in-out) infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes lumi-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate3d(var(--dx, 10px), var(--dy, -16px), 0) scale(1.18);
-    opacity: 0.88;
-  }
-}
-
-html[data-fx="lite"] .lumi-mote {
-  display: none;
 }
 
 .lumi-hero-ambient {
@@ -381,56 +311,6 @@ html[data-fx="lite"] .lumi-mote {
     transparent 76%
   );
   transition: background var(--motion-page) var(--motion-ease-in-out);
-}
-
-.lumi-stage-perspective {
-  perspective: 1600px;
-}
-
-.lumi-3d-stage {
-  border-radius: var(--r-dialog);
-  border: 1px solid var(--mat-panel-edge);
-  border-top-color: var(--mat-panel-edge-top);
-  border-bottom-color: var(--mat-panel-edge-bottom);
-  box-shadow:
-    inset 0 1px 0 var(--mat-panel-sheen),
-    var(--mat-panel-shadow);
-  background-color: var(--mat-panel-solid);
-  overflow: hidden;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition:
-    transform 240ms var(--motion-ease-out),
-    border-color var(--motion-toggle) var(--motion-ease-out),
-    box-shadow var(--motion-enter) var(--motion-ease-out);
-  will-change: transform;
-}
-
-.lumi-3d-stage:hover {
-  border-color: var(--mat-card-edge-hover);
-}
-
-.lumi-stage-sheen {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 15;
-  opacity: 0;
-  background:
-    radial-gradient(
-      480px circle at var(--sx, 50%) var(--sy, 35%),
-      color-mix(in oklab, var(--accent) 16%, transparent) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      360px circle at var(--sx, 50%) var(--sy, 35%),
-      var(--mat-panel-specular) 0%,
-      transparent 55%
-    );
-  transition: opacity 260ms var(--motion-ease-out);
-}
-
-.lumi-3d-stage:hover .lumi-stage-sheen {
-  opacity: 1;
 }
 
 /* 展示台分段页签的世界色相微光点 */
@@ -468,27 +348,17 @@ html[data-fx="lite"] .lumi-mote {
     var(--mat-panel-shadow);
   background-color: var(--mat-panel-solid);
   overflow: hidden;
+  transition: border-color var(--motion-toggle) var(--motion-ease-out);
+}
+
+.lumi-window-frame:hover {
+  border-color: var(--mat-card-edge-hover);
 }
 
 .lumi-subpage-hero {
   position: relative;
   border-bottom: 1px solid var(--line-hairline);
   background: radial-gradient(72% 110% at 50% 0%, var(--ambient-bleed) 0%, transparent 70%);
-}
-
-/* 顶部细滚动进度条 */
-.lumi-scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 80;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background-color: var(--accent);
-  pointer-events: none;
-  will-change: transform;
 }
 
 .lumi-hairline-accent {
@@ -510,13 +380,13 @@ html[data-fx="lite"] .lumi-mote {
   text-wrap: balance;
 }
 
-/* ===== 4. 滚动淡入与折叠面板 ===== */
+/* ===== 4. 克制滚动揭示与原生折叠箭头 ===== */
 html.lumi-js .lumi-reveal {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 10px, 0);
   transition:
-    opacity 300ms var(--motion-ease-out),
-    transform 340ms var(--motion-ease-out);
+    opacity 240ms var(--motion-ease-out),
+    transform 260ms var(--motion-ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -527,123 +397,19 @@ html.lumi-js .lumi-reveal.is-visible {
 
 html[data-fx="lite"].lumi-js .lumi-reveal {
   transform: none;
-  transition: opacity 160ms var(--motion-ease-out);
+  transition: opacity 140ms var(--motion-ease-out);
 }
 
-.lumi-acc-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 260ms var(--motion-ease-out),
-    opacity 200ms var(--motion-ease-out);
+details > summary::-webkit-details-marker {
+  display: none;
 }
 
-.lumi-acc-item[data-open="true"] .lumi-acc-body {
-  grid-template-rows: 1fr;
-  opacity: 1;
+.lumi-faq-arrow {
+  transition: transform 180ms var(--motion-ease-out);
 }
 
-.lumi-acc-inner {
-  overflow: hidden;
-}
-
-.lumi-acc-arrow {
-  transition: transform 220ms var(--motion-ease-out);
-}
-
-.lumi-acc-item[data-open="true"] .lumi-acc-arrow {
+details.lumi-faq-item[open] .lumi-faq-arrow {
   transform: rotate(90deg);
-}
-
-/* ===== 5. 生态墙滚动与提示 ===== */
-.lumi-eco-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  z-index: 70;
-  transform: translate(-50%, 14px) scale(0.97);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 200ms var(--motion-ease-out),
-    transform 240ms var(--motion-ease-out);
-}
-
-.lumi-eco-toast[data-visible="true"] {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-}
-
-.lumi-marquee {
-  mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%);
-}
-
-.lumi-marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 0.625rem;
-  animation: lumi-marquee-scroll var(--marquee-dur, 46s) linear infinite;
-}
-
-.lumi-marquee-reverse {
-  animation-direction: reverse;
-}
-
-.lumi-marquee:hover .lumi-marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes lumi-marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.lumi-eco-pill {
-  background-color: var(--mat-card-bg);
-  border: 1px solid var(--mat-card-edge);
-  border-top-color: var(--mat-card-edge-top);
-  border-bottom-color: var(--mat-card-edge-bottom);
-  box-shadow:
-    inset 0 1px 0 var(--mat-card-sheen),
-    var(--mat-card-shadow);
-}
-
-/* 演示开关 */
-.lumi-switch {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  width: 36px;
-  height: 20px;
-  border-radius: var(--r-pill);
-  background-color: var(--line);
-  padding: 2px;
-  transition: background-color var(--motion-toggle) var(--motion-ease-out);
-  flex-shrink: 0;
-}
-
-.lumi-switch[aria-checked="true"] {
-  background-color: var(--accent);
-}
-
-.lumi-switch-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: var(--r-pill);
-  background-color: var(--surface);
-  box-shadow: var(--mat-card-shadow);
-  transform: translateX(0);
-  transition: transform 200ms var(--motion-ease-out);
-}
-
-.lumi-switch[aria-checked="true"] .lumi-switch-thumb {
-  transform: translateX(16px);
 }
 
 .lumi-no-scrollbar {
@@ -655,17 +421,14 @@ html[data-fx="lite"].lumi-js .lumi-reveal {
   display: none;
 }
 
-/* ===== 6. 减少动效 ===== */
+/* ===== 5. 减少动效 ===== */
 @media (prefers-reduced-motion: reduce) {
-  .lumi-mote,
-  .lumi-marquee-track {
-    animation: none;
-  }
-
-  .lumi-3d-stage,
   html.lumi-js .lumi-reveal {
     transform: none;
     opacity: 1;
+    transition: none;
+  }
+  .lumi-faq-arrow {
     transition: none;
   }
 }

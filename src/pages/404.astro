@@ -4,7 +4,7 @@ import "../styles/global.css";
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light" data-fx="rich">
+<html lang="en" data-theme="light" data-fx="rich" data-page="404">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,43 +12,7 @@ import "../styles/global.css";
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <script is:inline>
-      (() => {
-        try {
-          const saved = localStorage.getItem("lumi-theme");
-          if (saved === "dark" || saved === "light") {
-            document.documentElement.dataset.theme = saved;
-          }
-          const rawAccent = sessionStorage.getItem("lumi-accent");
-          if (rawAccent) {
-            const acc = JSON.parse(rawAccent);
-            const root = document.documentElement;
-            if (acc.h) root.style.setProperty("--accent-h", String(acc.h));
-            if (acc.ll) root.style.setProperty("--accent-l-light", String(acc.ll));
-            if (acc.lc) root.style.setProperty("--accent-c-light", String(acc.lc));
-            if (acc.dl) root.style.setProperty("--accent-l-dark", String(acc.dl));
-            if (acc.dc) root.style.setProperty("--accent-c-dark", String(acc.dc));
-          }
-          const savedLang = localStorage.getItem("lumi-lang");
-          const langs =
-            navigator.languages && navigator.languages.length
-              ? navigator.languages
-              : [navigator.language || ""];
-          const prefersZh = langs.some((l) => String(l).toLowerCase().startsWith("zh"));
-          const isZh =
-            location.pathname.startsWith("/zh") ||
-            savedLang === "zh" ||
-            (savedLang !== "en" && prefersZh);
-          if (isZh) {
-            document.documentElement.lang = "zh-CN";
-            document.documentElement.dataset.lang404 = "zh";
-            document.title = "404 — 找不到这个页面 · Lumi Launcher";
-          }
-        } catch {
-          // 读不到语言设置时保持英文
-        }
-      })();
-    </script>
+    <script is:inline src="/scripts/boot.js"></script>
   </head>
   <body class="flex min-h-screen flex-col">
     <header class="mx-auto flex w-full max-w-5xl items-center justify-between px-4 pt-5 sm:px-6">
@@ -81,7 +45,7 @@ import "../styles/global.css";
           Page not found
         </h1>
         <p id="lumi-404-desc" class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
-          The link may be outdated or moved. Head back to Lumi's homepage or jump to the download section.
+          The link may be outdated or moved. Head back to Lumi's homepage or jump to the download page.
         </p>
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
           <a
@@ -93,7 +57,7 @@ import "../styles/global.css";
           </a>
           <a
             id="lumi-404-dl"
-            href="/#download"
+            href="/download/"
             class="lumi-btn-line px-6 py-2.5 text-sm font-semibold no-underline"
           >
             Go to Downloads
@@ -111,21 +75,20 @@ import "../styles/global.css";
       </p>
     </footer>
 
-    <script is:inline>
-      (() => {
-        const sw = document.getElementById("lumi-404-switch");
-        if (sw) {
-          sw.addEventListener("click", () => {
-            try {
-              localStorage.setItem(
-                "lumi-lang",
-                document.documentElement.dataset.lang404 === "zh" ? "en" : "zh",
-              );
-            } catch {}
-          });
-        }
-        if (document.documentElement.dataset.lang404 !== "zh") return;
-        const set = (id, text, href) => {
+    <script>
+      const sw = document.getElementById("lumi-404-switch");
+      if (sw) {
+        sw.addEventListener("click", () => {
+          try {
+            localStorage.setItem(
+              "lumi-lang",
+              document.documentElement.dataset.lang404 === "zh" ? "en" : "zh",
+            );
+          } catch {}
+        });
+      }
+      if (document.documentElement.dataset.lang404 === "zh") {
+        const set = (id: string, text: string | null, href?: string) => {
           const el = document.getElementById(id);
           if (!el) return;
           if (text !== null) el.textContent = text;
@@ -134,12 +97,12 @@ import "../styles/global.css";
         set("lumi-404-brand", null, "/zh/");
         set("lumi-404-switch", "English Home", "/");
         set("lumi-404-title", "找不到这个页面");
-        set("lumi-404-desc", "你访问的地址可能已过期或移动，可以返回首页或直接前往下载区。");
+        set("lumi-404-desc", "你访问的地址可能已过期或移动，可以返回首页或直接前往下载页。");
         set("lumi-404-home", "返回首页", "/zh/");
-        set("lumi-404-dl", "前往下载", "/zh/#download");
+        set("lumi-404-dl", "前往下载", "/zh/download/");
         const footZh = document.getElementById("lumi-404-foot-zh");
         if (footZh) footZh.hidden = false;
-      })();
+      }
     </script>
   </body>
 </html>

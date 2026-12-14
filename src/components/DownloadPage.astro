@@ -1,0 +1,669 @@
+---
+import { getDict } from "../data/i18n";
+import type { Locale, ReleaseBinary } from "../data/site";
+import {
+  formatBytes,
+  formatDate,
+  getReleases,
+  LINKS,
+  localizedPath,
+  primaryDownloadHref,
+} from "../data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === "zh";
+const t = getDict(locale);
+const d = t.download;
+const { latest } = getReleases();
+const kindLabel = t.releaseKind[latest.kind];
+const changelogHref = `${localizedPath(locale, "/changelog")}#${latest.anchor}`;
+const privacyHref = localizedPath(locale, "/privacy");
+const checksumsHref = latest.checksumsSitePath || latest.checksumsUrl;
+
+const platforms = latest.platforms;
+const binHref = (bin: ReleaseBinary | null) => primaryDownloadHref(bin, latest.htmlUrl);
+
+interface DownloadOption {
+  id: string;
+  os: "windows" | "macos" | "linux";
+  osLabel: string;
+  arch: string;
+  format: string;
+  title: string;
+  desc: string;
+  recommended: boolean;
+  href: string;
+  fileName: string;
+  size: string;
+  sha256: string;
+  verifyCmd: string;
+}
+
+const options: DownloadOption[] = [];
+
+if (latest.installer) {
+  options.push({
+    id: "win-x64-setup",
+    os: "windows",
+    osLabel: "Windows",
+    arch: "x64",
+    format: isZh ? "安装版 (.exe)" : "Installer (.exe)",
+    title: isZh ? "Windows 安装版 (x64)" : "Windows Installer (x64)",
+    desc: isZh
+      ? "推荐 · 支持签名自动更新与双击导入 .mrpack"
+      : "Recommended · Signed auto-updates & .mrpack file association",
+    recommended: true,
+    href: binHref(latest.installer),
+    fileName: latest.installer.name,
+    size: formatBytes(latest.installer.size),
+    sha256: latest.installer.sha256,
+    verifyCmd: `Get-FileHash .\\${latest.installer.name} -Algorithm SHA256`,
+  });
+}
+
+if (latest.portable) {
+  options.push({
+    id: "win-x64-portable",
+    os: "windows",
+    osLabel: "Windows",
+    arch: "x64",
+    format: isZh ? "便携版 (.zip)" : "Portable (.zip)",
+    title: isZh ? "Windows 绿色便携版 (x64)" : "Windows Portable (x64)",
+    desc: isZh
+      ? "免安装，解压后数据保存在同级 LumiData 文件夹"
+      : "Extract & run Lumi.exe; all data stays in adjacent LumiData",
+    recommended: false,
+    href: binHref(latest.portable),
+    fileName: latest.portable.name,
+    size: formatBytes(latest.portable.size),
+    sha256: latest.portable.sha256,
+    verifyCmd: `Get-FileHash .\\${latest.portable.name} -Algorithm SHA256`,
+  });
+}
+
+if (platforms?.windowsArm64Installer) {
+  const b = platforms.windowsArm64Installer;
+  options.push({
+    id: "win-arm64-setup",
+    os: "windows",
+    osLabel: "Windows",
+    arch: "ARM64",
+    format: isZh ? "安装版 (.exe)" : "Installer (.exe)",
+    title: isZh ? "Windows 安装版 (ARM64)" : "Windows Installer (ARM64)",
+    desc: isZh ? "适用于 Snapdragon X 等 Windows ARM64 设备" : "For Windows on ARM64 devices",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `Get-FileHash .\\${b.name} -Algorithm SHA256`,
+  });
+}
+
+if (platforms?.windowsArm64Portable) {
+  const b = platforms.windowsArm64Portable;
+  options.push({
+    id: "win-arm64-portable",
+    os: "windows",
+    osLabel: "Windows",
+    arch: "ARM64",
+    format: isZh ? "便携版 (.zip)" : "Portable (.zip)",
+    title: isZh ? "Windows 便携版 (ARM64)" : "Windows Portable (ARM64)",
+    desc: isZh ? "ARM64 绿色免安装压缩包" : "Portable archive for Windows ARM64",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `Get-FileHash .\\${b.name} -Algorithm SHA256`,
+  });
+}
+
+if (platforms?.macosUniversal) {
+  const b = platforms.macosUniversal;
+  options.push({
+    id: "mac-universal",
+    os: "macos",
+    osLabel: "macOS",
+    arch: "Universal",
+    format: isZh ? "磁盘映像 (.dmg)" : "Universal (.dmg)",
+    title: isZh ? "macOS 通用安装包 (.dmg)" : "macOS Universal (.dmg)",
+    desc: isZh
+      ? "原生兼容 Apple Silicon (M1–M4) 与 Intel Mac (macOS 11+)"
+      : "Native for Apple Silicon (M1–M4) and Intel Macs (macOS 11+)",
+    recommended: true,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `shasum -a 256 ~/Downloads/${b.name}`,
+  });
+}
+
+if (platforms?.linuxX64AppImage) {
+  const b = platforms.linuxX64AppImage;
+  options.push({
+    id: "linux-x64-appimage",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "x64",
+    format: "AppImage",
+    title: isZh ? "Linux AppImage (x64)" : "Linux AppImage (x64)",
+    desc: isZh
+      ? "推荐 · 全发行版通用，带签名自动更新"
+      : "Recommended · Distro-agnostic portable image with auto-updates",
+    recommended: true,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+if (platforms?.linuxArm64AppImage) {
+  const b = platforms.linuxArm64AppImage;
+  options.push({
+    id: "linux-arm64-appimage",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "ARM64",
+    format: "AppImage",
+    title: isZh ? "Linux AppImage (ARM64)" : "Linux AppImage (ARM64)",
+    desc: isZh ? "适用于 64 位 ARM Linux 桌面" : "Portable image for 64-bit ARM Linux",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+if (platforms?.linuxX64Deb) {
+  const b = platforms.linuxX64Deb;
+  options.push({
+    id: "linux-x64-deb",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "amd64",
+    format: ".deb",
+    title: "Ubuntu / Debian (.deb · amd64)",
+    desc: isZh
+      ? "适用于 Ubuntu、Debian、Pop!_OS 与 Mint"
+      : "Native package for Ubuntu, Debian, Pop!_OS & Mint",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+if (platforms?.linuxArm64Deb) {
+  const b = platforms.linuxArm64Deb;
+  options.push({
+    id: "linux-arm64-deb",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "arm64",
+    format: ".deb",
+    title: "Ubuntu / Debian (.deb · arm64)",
+    desc: isZh ? "ARM64 架构 Debian / Ubuntu 系统包" : "Native ARM64 package for Debian / Ubuntu",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+if (platforms?.linuxX64Rpm) {
+  const b = platforms.linuxX64Rpm;
+  options.push({
+    id: "linux-x64-rpm",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "x86_64",
+    format: ".rpm",
+    title: "Fedora / openSUSE (.rpm · x86_64)",
+    desc: isZh
+      ? "适用于 Fedora、openSUSE 与 RHEL 系发行版"
+      : "Native package for Fedora, openSUSE & RHEL",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+if (platforms?.linuxArm64Rpm) {
+  const b = platforms.linuxArm64Rpm;
+  options.push({
+    id: "linux-arm64-rpm",
+    os: "linux",
+    osLabel: "Linux",
+    arch: "aarch64",
+    format: ".rpm",
+    title: "Fedora / openSUSE (.rpm · aarch64)",
+    desc: isZh
+      ? "ARM64 架构 Fedora / openSUSE 系统包"
+      : "Native ARM64 package for Fedora / openSUSE",
+    recommended: false,
+    href: binHref(b),
+    fileName: b.name,
+    size: formatBytes(b.size),
+    sha256: b.sha256,
+    verifyCmd: `sha256sum ./${b.name}`,
+  });
+}
+
+const defaultOption: DownloadOption = options[0] ?? {
+  id: "fallback",
+  os: "windows",
+  osLabel: "Windows",
+  arch: "x64",
+  format: isZh ? "安装版" : "Installer",
+  title: "Lumi Launcher",
+  desc: "",
+  recommended: true,
+  href: latest.htmlUrl,
+  fileName: `LumiLauncher_${latest.version}`,
+  size: "",
+  sha256: "",
+  verifyCmd: `Get-FileHash .\\LumiLauncher_${latest.version}_x64-setup.exe -Algorithm SHA256`,
+};
+
+const winOptions = options.filter((o) => o.os === "windows");
+const macOptions = options.filter((o) => o.os === "macos");
+const linuxOptions = options.filter((o) => o.os === "linux");
+const optionsJson = JSON.stringify(options);
+---
+
+<section
+  id="lumi-dl-root"
+  data-options={optionsJson}
+  data-version={latest.tag}
+  class="lumi-hero-canvas min-h-[calc(100vh-14rem)] pb-20 pt-32 sm:pt-36"
+>
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    {/* 顶部极简标题 */}
+    <div class="text-center">
+      <p class="text-xs font-bold tracking-[0.18em] text-[var(--accent-text)] uppercase">
+        {isZh ? "官方下载" : "DOWNLOADS"}
+      </p>
+      <h1 class="lumi-balance mt-2.5 text-3xl font-black tracking-[-0.03em] text-[var(--fg)] sm:text-5xl">
+        {d.title}
+      </h1>
+      <p class="lumi-balance mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--fg-muted)] sm:text-base">
+        {d.subtitle}
+      </p>
+      <div class="mt-4 flex justify-center">
+        <a
+          href={changelogHref}
+          class="lumi-mat-card lumi-pill lumi-tabular inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-text)] no-underline"
+        >
+          <span>{latest.tag}</span>
+          <span class="text-[var(--fg-muted)]">·</span>
+          <span>{kindLabel}</span>
+          <span class="text-[var(--fg-muted)]">·</span>
+          <span class="text-[var(--fg-muted)]">{formatDate(latest.publishedAt, locale)}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    {/* 单焦点下载主卡（白瓷 / 黑曜石面板） */}
+    <div class="lumi-mat-panel mt-9 p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-black tracking-[-0.02em] text-[var(--fg)] sm:text-2xl">
+            {isZh ? "下载已就绪" : "Download Ready"}
+          </h2>
+          <p class="mt-1 text-xs text-[var(--fg-muted)]">
+            {isZh ? "来自官方公开流水线的最新构建。" : "Latest official build from our public release pipeline."}
+          </p>
+          <p id="lumi-dl-detected" class="mt-2 text-xs font-medium text-[var(--fg-muted)]">
+            {
+              isZh
+                ? "默认预选 Windows (x64)，可在下方切换系统或架构"
+                : "Windows (x64) selected by default — switch platform or architecture below"
+            }
+          </p>
+        </div>
+
+        {/* 当前平台图标微章 */}
+        <div
+          class="lumi-mat-well flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--r-row)] text-[var(--accent-text)]"
+          aria-hidden="true"
+        >
+          <span data-dl-os-icon="windows" class="inline-flex">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z" />
+            </svg>
+          </span>
+          <span data-dl-os-icon="macos" hidden class="inline-flex">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16.4 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8s-1.6-.8-2.7-.7c-1.4 0-2.6.8-3.3 2-1.4 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.5 2 1 0 1.4-.7 2.6-.7s1.5.7 2.6.6c1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2-.8-2-3Zm-2-6.1c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z" />
+            </svg>
+          </span>
+          <span data-dl-os-icon="linux" hidden class="inline-flex">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="m8 10 3 2-3 2M13 14h3" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      {/* 4 格信息摘要凹井 */}
+      <dl class="lumi-mat-well mt-6 grid grid-cols-2 divide-y divide-[var(--line-hairline)] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        <div class="px-4 py-3">
+          <dt class="text-[11px] font-medium text-[var(--fg-muted)]">{isZh ? "平台" : "Platform"}</dt>
+          <dd id="lumi-dl-cell-platform" class="mt-0.5 text-sm font-bold text-[var(--fg)]">
+            {defaultOption.osLabel}
+          </dd>
+        </div>
+        <div class="px-4 py-3">
+          <dt class="text-[11px] font-medium text-[var(--fg-muted)]">{isZh ? "架构" : "Architecture"}</dt>
+          <dd id="lumi-dl-cell-arch" class="lumi-tabular mt-0.5 text-sm font-bold text-[var(--fg)]">
+            {defaultOption.arch}
+          </dd>
+        </div>
+        <div class="px-4 py-3">
+          <dt class="text-[11px] font-medium text-[var(--fg-muted)]">{isZh ? "安装格式" : "Format"}</dt>
+          <dd id="lumi-dl-cell-format" class="mt-0.5 text-sm font-bold text-[var(--fg)]">
+            {defaultOption.format}
+          </dd>
+        </div>
+        <div class="px-4 py-3">
+          <dt class="text-[11px] font-medium text-[var(--fg-muted)]">{isZh ? "版本与大小" : "Version"}</dt>
+          <dd id="lumi-dl-cell-version" class="lumi-tabular mt-0.5 text-sm font-bold text-[var(--fg)]">
+            {defaultOption.size ? `${latest.tag} · ${defaultOption.size}` : latest.tag}
+          </dd>
+        </div>
+      </dl>
+
+      {/* 通栏釉面主下载按钮 */}
+      <a
+        id="lumi-dl-primary"
+        href={defaultOption.href}
+        download={defaultOption.fileName}
+        data-direct-download={defaultOption.fileName}
+        class="lumi-btn-solid mt-6 inline-flex h-12 w-full items-center justify-center gap-2.5 px-6 text-[15px] font-bold no-underline"
+      >
+        <svg class="h-4.5 w-4.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span id="lumi-dl-primary-label">
+          {isZh ? `下载 ${defaultOption.osLabel} ${defaultOption.format}` : `Download ${defaultOption.osLabel} ${defaultOption.format}`}
+        </span>
+      </a>
+
+      <p id="lumi-dl-primary-meta" class="lumi-tabular mt-2 text-center font-mono text-[11px] text-[var(--fg-muted)]">
+        {defaultOption.fileName}
+      </p>
+
+      {/* 当前文件 SHA-256 指纹条 */}
+      {
+        defaultOption.sha256 && (
+          <div
+            id="lumi-dl-sha-row"
+            class="lumi-mat-well mt-4 flex items-center justify-between gap-3 px-3.5 py-2 text-xs"
+          >
+            <code id="lumi-dl-sha-code" class="truncate text-[var(--fg-muted)]" title={defaultOption.sha256}>
+              SHA-256: {defaultOption.sha256.slice(0, 20)}…
+            </code>
+            <button
+              type="button"
+              id="lumi-dl-sha-copy"
+              data-copy-value={defaultOption.sha256}
+              data-copy-label={d.copyBtn}
+              data-copied-label={d.copiedBtn}
+              class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+            >
+              {d.copyBtn}
+            </button>
+          </div>
+        )
+      }
+
+      {/* 分隔线 + 更改下载选项（无 JS 时默认展开，有 JS 时收起） */}
+      <details id="lumi-dl-options" open class="mt-6 border-t border-[var(--line-hairline)] pt-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-2 text-xs font-semibold text-[var(--fg-muted)] hover:text-[var(--fg)]">
+          <span class="inline-flex items-center gap-2">
+            <svg class="h-4 w-4 text-[var(--accent-text)]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7h10M18 7h2M14 5v4M4 17h4M12 17h8M8 15v4M4 12h16"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>{isZh ? "更改下载选项（切换系统 / 架构 / 便携版）" : "Change download options (OS / architecture / format)"}</span>
+          </span>
+          <span class="text-[11px] text-[var(--accent-text)]">▾</span>
+        </summary>
+
+        <div class="mt-4 space-y-4">
+          <div class="flex justify-center sm:justify-start">
+            <div class="lumi-seg-well" role="tablist" aria-label={isZh ? "选择操作系统" : "Operating system"}>
+              <button
+                type="button"
+                role="tab"
+                data-dl-os-tab="windows"
+                aria-selected="true"
+                class="lumi-seg-item cursor-pointer px-4 py-1.5 text-xs font-bold"
+              >
+                Windows
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-dl-os-tab="macos"
+                aria-selected="false"
+                class="lumi-seg-item cursor-pointer px-4 py-1.5 text-xs font-bold"
+              >
+                macOS
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-dl-os-tab="linux"
+                aria-selected="false"
+                class="lumi-seg-item cursor-pointer px-4 py-1.5 text-xs font-bold"
+              >
+                Linux
+              </button>
+            </div>
+          </div>
+
+          {/* Windows 列表 */}
+          <div data-dl-os-panel="windows" class="grid gap-2.5 sm:grid-cols-2">
+            {
+              winOptions.map((opt, idx) => (
+                <button
+                  type="button"
+                  data-dl-option-id={opt.id}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                >
+                  <div class="flex w-full items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
+                    <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
+                  </div>
+                  <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
+                </button>
+              ))
+            }
+          </div>
+
+          {/* macOS 列表 */}
+          <div data-dl-os-panel="macos" class="grid gap-2.5">
+            {
+              macOptions.map((opt) => (
+                <button
+                  type="button"
+                  data-dl-option-id={opt.id}
+                  aria-pressed="false"
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                >
+                  <div class="flex w-full items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
+                    <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
+                  </div>
+                  <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
+                </button>
+              ))
+            }
+          </div>
+
+          {/* Linux 列表 */}
+          <div data-dl-os-panel="linux" class="grid gap-2.5 sm:grid-cols-2">
+            {
+              linuxOptions.map((opt) => (
+                <button
+                  type="button"
+                  data-dl-option-id={opt.id}
+                  aria-pressed="false"
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                >
+                  <div class="flex w-full items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
+                    <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
+                  </div>
+                  <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </details>
+    </div>
+
+    {/* 卡片下方辅助链接与透明校验指引 */}
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[var(--fg-muted)]">
+      <a
+        href={LINKS.releases}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-[var(--fg)] no-underline hover:text-[var(--accent-text)]"
+      >
+        {isZh ? "在 GitHub 查看全部发布 ↗" : "View all releases on GitHub ↗"}
+      </a>
+      <a
+        href={checksumsHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="no-underline hover:text-[var(--accent-text)]"
+      >
+        SHA256SUMS.txt ↗
+      </a>
+      <a href={changelogHref} class="no-underline hover:text-[var(--accent-text)]">
+        {t.nav.changelog}
+      </a>
+      <a href={privacyHref} class="no-underline hover:text-[var(--accent-text)]">
+        {t.nav.privacy}
+      </a>
+    </div>
+
+    {/* 校验优先 + 透明系统拦截说明 */}
+    <details class="lumi-mat-card mt-5 p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-bold text-[var(--fg)] sm:text-sm">
+        <span>
+          {isZh ? "完整性校验与首次运行指引（SHA-256 · SmartScreen / Gatekeeper）" : "Integrity Check & First-Run Guide (SHA-256 · SmartScreen / Gatekeeper)"}
+        </span>
+        <span class="text-xs text-[var(--accent-text)]">▾</span>
+      </summary>
+
+      <div class="mt-4 space-y-4 border-t border-[var(--line-hairline)] pt-4 text-xs leading-relaxed text-[var(--fg-muted)]">
+        <div>
+          <p class="font-semibold text-[var(--fg)]">
+            {isZh ? "1. 先核对文件 SHA-256 哈希" : "1. Verify SHA-256 checksum first"}
+          </p>
+          <p class="mt-1">
+            {isZh
+              ? "下载后在终端执行下方命令，确认输出与页面上方 SHA-256 或 SHA256SUMS.txt 完全一致："
+              : "Run the command below and confirm the hash matches the SHA-256 shown above or SHA256SUMS.txt:"}
+          </p>
+          <div class="lumi-mat-well mt-2 flex items-center justify-between gap-2 px-3 py-2 text-[11px]">
+            <code id="lumi-dl-verify-code" class="truncate text-[var(--fg)]">{defaultOption.verifyCmd}</code>
+            <button
+              type="button"
+              id="lumi-dl-verify-copy"
+              data-copy-value={defaultOption.verifyCmd}
+              data-copy-label={d.copyBtn}
+              data-copied-label={d.copiedBtn}
+              class="shrink-0 cursor-pointer font-semibold text-[var(--accent-text)] hover:underline"
+            >
+              {d.copyBtn}
+            </button>
+          </div>
+        </div>
+
+        <div data-dl-guide="windows" class="space-y-1.5">
+          <p class="font-semibold text-[var(--fg)]">
+            {isZh ? "2. Windows 首次运行说明" : "2. Windows first-run note"}
+          </p>
+          <p>
+            {isZh
+              ? "Windows 安装包暂未接入商业代码签名，首次运行可能出现 SmartScreen 提示。确认哈希无误后，点击「更多信息 → 仍要运行」即可。安装版内置 Ed25519 签名自动更新校验。"
+              : "Windows builds are not commercially code-signed yet, so SmartScreen may prompt on first launch. Once SHA-256 matches, click More info → Run anyway. Installed builds verify Ed25519 signatures on automatic updates."}
+          </p>
+        </div>
+
+        <div data-dl-guide="macos" hidden class="space-y-1.5">
+          <p class="font-semibold text-[var(--fg)]">
+            {isZh ? "2. macOS 首次运行说明" : "2. macOS first-run note"}
+          </p>
+          <p>
+            {isZh
+              ? "开源预览版尚未接入苹果公证。将 Lumi.app 拖入「应用程序」后，如系统提示无法验证开发者，请在终端运行一次："
+              : "Preview builds are not Apple-notarized yet. After dragging Lumi.app into Applications, run once in Terminal:"}
+          </p>
+          <code class="block rounded-[var(--r-badge)] bg-[var(--mat-well-bg)] px-3 py-1.5 text-[11px] text-[var(--fg)]">
+            xattr -cr /Applications/Lumi.app
+          </code>
+        </div>
+
+        <div data-dl-guide="linux" hidden class="space-y-1.5">
+          <p class="font-semibold text-[var(--fg)]">
+            {isZh ? "2. Linux 运行说明" : "2. Linux run note"}
+          </p>
+          <p>
+            {isZh
+              ? "AppImage 下载后赋予执行权限即可运行（需要 WebKitGTK 4.1）："
+              : "Mark AppImage executable before running (requires WebKitGTK 4.1):"}
+          </p>
+          <code class="block rounded-[var(--r-badge)] bg-[var(--mat-well-bg)] px-3 py-1.5 text-[11px] text-[var(--fg)]">
+            chmod +x ./LumiLauncher_*.AppImage &amp;&amp; ./LumiLauncher_*.AppImage
+          </code>
+        </div>
+
+        <p class="text-[11px]">
+          {isZh
+            ? "运行要求：Windows 10/11、macOS 11+ 或 64 位 Linux；拥有 Minecraft: Java Edition 的正版 Microsoft 账户；Java 由启动器自动识别或下载。"
+            : "Requirements: Windows 10/11, macOS 11+, or 64-bit Linux; an official Microsoft account with Minecraft: Java Edition; Java is detected or installed automatically."}
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  import "../scripts/download-page";
+</script>

@@ -1,5 +1,1 @@
-# 旧的 /download 地址 301 跳到首页的下载区
-/download /#download 301
-/download/ /#download 301
-/zh/download /zh/#download 301
-/zh/download/ /zh/#download 301
+# 独立下载页 /download/ 与 /zh/download/ 由静态页面直接提供，不再 301 跳转回首页。

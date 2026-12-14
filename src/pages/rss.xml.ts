@@ -8,7 +8,8 @@ export function GET(context: APIContext) {
 
   return rss({
     title: "Lumi Launcher Releases",
-    description: "Official release notes for Lumi Launcher (Minecraft: Java Edition for Windows).",
+    description:
+      "Official release notes for Lumi Launcher (cross-platform Minecraft: Java Edition launcher).",
     site,
     // 链接本身已经带斜杠，再让库补一个会补到 #锚点后面
     trailingSlash: false,
