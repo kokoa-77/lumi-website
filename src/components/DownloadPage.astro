@@ -496,18 +496,19 @@ const optionsJson = JSON.stringify(options);
           <div data-dl-os-panel="windows" class="grid gap-2.5 sm:grid-cols-2">
             {
               winOptions.map((opt, idx) => (
-                <button
-                  type="button"
+                <a
+                  href={opt.href}
+                  download={opt.fileName}
                   data-dl-option-id={opt.id}
-                  aria-pressed={idx === 0 ? "true" : "false"}
-                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                  aria-current={idx === 0 ? "true" : undefined}
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left no-underline hover:border-[var(--accent)]"
                 >
                   <div class="flex w-full items-center justify-between gap-2">
                     <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
                     <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
                   </div>
                   <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
-                </button>
+                </a>
               ))
             }
           </div>
@@ -516,18 +517,18 @@ const optionsJson = JSON.stringify(options);
           <div data-dl-os-panel="macos" class="grid gap-2.5">
             {
               macOptions.map((opt) => (
-                <button
-                  type="button"
+                <a
+                  href={opt.href}
+                  download={opt.fileName}
                   data-dl-option-id={opt.id}
-                  aria-pressed="false"
-                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left no-underline hover:border-[var(--accent)]"
                 >
                   <div class="flex w-full items-center justify-between gap-2">
                     <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
                     <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
                   </div>
                   <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
-                </button>
+                </a>
               ))
             }
           </div>
@@ -536,18 +537,18 @@ const optionsJson = JSON.stringify(options);
           <div data-dl-os-panel="linux" class="grid gap-2.5 sm:grid-cols-2">
             {
               linuxOptions.map((opt) => (
-                <button
-                  type="button"
+                <a
+                  href={opt.href}
+                  download={opt.fileName}
                   data-dl-option-id={opt.id}
-                  aria-pressed="false"
-                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left hover:border-[var(--accent)]"
+                  class="lumi-mat-card flex cursor-pointer flex-col justify-between p-4 text-left no-underline hover:border-[var(--accent)]"
                 >
                   <div class="flex w-full items-center justify-between gap-2">
                     <span class="text-xs font-bold text-[var(--fg)]">{opt.title}</span>
                     <span class="lumi-tabular text-[11px] text-[var(--fg-muted)]">{opt.size}</span>
                   </div>
                   <p class="mt-1 text-[11px] leading-relaxed text-[var(--fg-muted)]">{opt.desc}</p>
-                </button>
+                </a>
               ))
             }
           </div>
@@ -626,7 +627,7 @@ const optionsJson = JSON.stringify(options);
           </p>
         </div>
 
-        <div data-dl-guide="macos" hidden class="space-y-1.5">
+        <div data-dl-guide="macos" class="space-y-1.5">
           <p class="font-semibold text-[var(--fg)]">
             {isZh ? "2. macOS 首次运行说明" : "2. macOS first-run note"}
           </p>
@@ -640,7 +641,7 @@ const optionsJson = JSON.stringify(options);
           </code>
         </div>
 
-        <div data-dl-guide="linux" hidden class="space-y-1.5">
+        <div data-dl-guide="linux" class="space-y-1.5">
           <p class="font-semibold text-[var(--fg)]">
             {isZh ? "2. Linux 运行说明" : "2. Linux run note"}
           </p>

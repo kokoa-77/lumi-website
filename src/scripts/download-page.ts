@@ -1,3 +1,5 @@
+import { type DetectedPlatform, detectPlatformFrom } from "../lib/platformDetect";
+
 type OsKey = "windows" | "macos" | "linux";
 
 interface DownloadOption {
@@ -16,37 +18,29 @@ interface DownloadOption {
   verifyCmd: string;
 }
 
-async function detectPlatform(): Promise<{ os: OsKey; isArm: boolean; archCertain: boolean }> {
+async function detectPlatform(): Promise<DetectedPlatform> {
   const nav = navigator as Navigator & {
     userAgentData?: {
       platform?: string;
+      mobile?: boolean;
       getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string }>;
     };
   };
-  const ua = (navigator.userAgent || "").toLowerCase();
-  const plat = (nav.userAgentData?.platform || "").toLowerCase();
-
-  let os: OsKey = "windows";
-  if (plat.includes("mac") || ua.includes("mac os x")) {
-    os = "macos";
-  } else if ((plat.includes("linux") || ua.includes("linux")) && !ua.includes("android")) {
-    os = "linux";
-  }
-
-  let isArm = /arm64|aarch64|woa64/i.test(ua);
-  let archCertain = isArm || os === "macos";
-
+  let architecture: string | undefined;
   try {
     const entropy = await nav.userAgentData?.getHighEntropyValues?.(["architecture"]);
-    if (entropy?.architecture) {
-      isArm = entropy.architecture.toLowerCase().includes("arm");
-      archCertain = true;
-    }
+    architecture = entropy?.architecture;
   } catch {
     // 浏览器不支持高熵架构读取时保持默认识别
   }
 
-  return { os, isArm, archCertain };
+  return detectPlatformFrom({
+    userAgent: navigator.userAgent || "",
+    platform: nav.userAgentData?.platform || navigator.platform || "",
+    architecture,
+    mobile: nav.userAgentData?.mobile,
+    maxTouchPoints: navigator.maxTouchPoints,
+  });
 }
 
 const root = document.getElementById("lumi-dl-root");
@@ -66,8 +60,8 @@ if (root) {
   const osBadgeIcons = Array.from(document.querySelectorAll<HTMLElement>("[data-dl-os-icon]"));
   const osTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-dl-os-tab]"));
   const osPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-dl-os-panel]"));
-  const optionButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>("[data-dl-option-id]"),
+  const optionLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-dl-option-id]"),
   );
 
   const cellPlatform = document.getElementById("lumi-dl-cell-platform");
@@ -142,11 +136,15 @@ if (root) {
       verifyCopyBtn.dataset.copyValue = opt.verifyCmd;
     }
 
-    for (const btn of optionButtons) {
-      const selected = btn.dataset.dlOptionId === opt.id;
-      btn.setAttribute("aria-pressed", selected ? "true" : "false");
-      btn.classList.toggle("border-[var(--accent)]", selected);
-      btn.classList.toggle("bg-[var(--accent-soft)]", selected);
+    for (const link of optionLinks) {
+      const selected = link.dataset.dlOptionId === opt.id;
+      if (selected) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+      link.classList.toggle("border-[var(--accent)]", selected);
+      link.classList.toggle("bg-[var(--accent-soft)]", selected);
     }
   };
 
@@ -180,10 +178,24 @@ if (root) {
     });
   }
 
-  for (const btn of optionButtons) {
-    btn.addEventListener("click", () => {
-      const found = options.find((o) => o.id === btn.dataset.dlOptionId);
-      if (found) applyOption(found);
+  for (const link of optionLinks) {
+    link.addEventListener("click", (ev) => {
+      // 保留中键/Ctrl/Cmd/Shift 点击与右键复制链接等原生 <a> 行为
+      if (
+        ev.defaultPrevented ||
+        ev.button !== 0 ||
+        ev.metaKey ||
+        ev.ctrlKey ||
+        ev.shiftKey ||
+        ev.altKey
+      ) {
+        return;
+      }
+      const found = options.find((o) => o.id === link.dataset.dlOptionId);
+      if (found) {
+        ev.preventDefault();
+        applyOption(found);
+      }
     });
   }
 
@@ -206,8 +218,28 @@ if (root) {
     });
   }
 
-  // 自动识别访客平台并预选（未知架构时明确说明默认 x64，绝不静默误导）
+  // 自动识别访客平台并预选（移动端/未知系统明确提示，绝不冒充当前设备）
   detectPlatform().then(({ os, isArm, archCertain }) => {
+    if (os === "mobile") {
+      if (options[0]) applyOption(options[0]);
+      if (detectedEl) {
+        detectedEl.textContent = isZh
+          ? "当前为移动设备 — Lumi 为桌面端启动器，可在电脑打开或在下方选择目标系统"
+          : "Mobile device detected — Lumi is a desktop launcher; open on PC or choose a platform below";
+      }
+      return;
+    }
+
+    if (os === "unknown") {
+      if (options[0]) applyOption(options[0]);
+      if (detectedEl) {
+        detectedEl.textContent = isZh
+          ? "默认展示 Windows (x64)，请在下方选择适合你设备的系统与架构"
+          : "Showing Windows (x64) by default — pick your platform and architecture below";
+      }
+      return;
+    }
+
     const preferred = findPreferredForOs(os, isArm) || options[0];
     if (preferred) {
       applyOption(preferred);

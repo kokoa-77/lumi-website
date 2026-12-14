@@ -95,6 +95,25 @@ function checkPageJsBudget(relHtml) {
   return totalGzip;
 }
 
+function checkDownloadNoJsFallback(relHtml) {
+  const html = fs.readFileSync(path.join(DIST, relHtml), "utf8");
+  if (!/<details\b[^>]*\bid=["']lumi-dl-options["'][^>]*\bopen\b/i.test(html)) {
+    throw new Error(`${relHtml}: #lumi-dl-options must default to open for no-JS visitors`);
+  }
+  if (/<button\b[^>]*\bdata-dl-option-id=/i.test(html)) {
+    throw new Error(`${relHtml}: download options must be <a href> links, not <button>`);
+  }
+  for (const id of ["win-x64-portable", "mac-universal", "linux-x64-appimage"]) {
+    const re = new RegExp(
+      `<a\\b[^>]*\\bhref=["'][^"']+["'][^>]*\\bdata-dl-option-id=["']${id}["']`,
+      "i",
+    );
+    if (!re.test(html)) {
+      throw new Error(`${relHtml}: missing direct <a href> download link for option ${id}`);
+    }
+  }
+}
+
 function main() {
   if (!fs.existsSync(DIST)) {
     throw new Error("dist/ does not exist. Run `pnpm build` first.");
@@ -105,6 +124,10 @@ function main() {
     if (!fs.existsSync(full)) {
       throw new Error(`Missing required built file: dist/${rel}`);
     }
+  }
+
+  for (const rel of ["download/index.html", "zh/download/index.html"]) {
+    checkDownloadNoJsFallback(rel);
   }
 
   for (const page of HOME_PAGES) {
