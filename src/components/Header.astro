@@ -296,15 +296,24 @@ const navLinks = [
     }
   }
 
+  try {
+    const saved = localStorage.getItem("lumi-theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.dataset.lumiTheme = saved;
+      document.documentElement.dataset.theme = saved;
+    }
+  } catch {}
+
   const toggle = document.getElementById("lumi-theme-toggle");
   if (toggle) {
     toggle.addEventListener("click", (ev) => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.lumiTheme = next;
+      try {
+        localStorage.setItem("lumi-theme", next);
+      } catch {}
       const applyTheme = () => {
         document.documentElement.dataset.theme = next;
-        try {
-          localStorage.setItem("lumi-theme", next);
-        } catch {}
       };
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const startVt = document.startViewTransition?.bind(document);
@@ -316,10 +325,17 @@ const navLinks = [
         root.style.setProperty("--iris-x", `${x}px`);
         root.style.setProperty("--iris-y", `${y}px`);
         root.dataset.irisTransition = "true";
-        const vt = startVt(applyTheme);
-        vt.finished.finally(() => {
+        try {
+          const vt = startVt(applyTheme);
+          vt.finished
+            .catch(() => {})
+            .finally(() => {
+              delete root.dataset.irisTransition;
+            });
+        } catch {
           delete root.dataset.irisTransition;
-        });
+          applyTheme();
+        }
       } else {
         applyTheme();
       }

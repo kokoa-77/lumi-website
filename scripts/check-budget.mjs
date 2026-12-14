@@ -83,7 +83,7 @@ function checkPageJsBudget(relHtml) {
     if (/^https?:\/\//i.test(src)) {
       throw new Error(`External script URL forbidden on landing page (${relHtml}): ${src}`);
     }
-    const clean = src.replace(/^\//, "");
+    const clean = src.replace(/^\//, "").replace(/[?#].*$/, "");
     if (seen.has(clean)) continue;
     seen.add(clean);
     const assetPath = path.join(DIST, clean);
