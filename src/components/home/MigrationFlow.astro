@@ -9,10 +9,24 @@ interface Props {
 
 const { data } = Astro.props;
 const { isZh, h, compatChips } = data;
+
+const defaultHint = isZh
+  ? "直连原目录不复制，或一键导入为独立实例"
+  : "Link folders with zero copy, or import cleanly";
 ---
 
-<section id="migration" class="lumi-reveal mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
-  <div class="mx-auto max-w-2xl text-center">
+<section
+  id="migration"
+  class="lumi-reveal relative mx-auto max-w-6xl scroll-mt-24 overflow-x-clip px-4 py-14 sm:px-6 sm:py-20"
+>
+  <div
+    aria-hidden="true"
+    class="lumi-watermark pointer-events-none absolute top-4 left-2 z-0 text-[clamp(3.6rem,10.5vw,8rem)]"
+  >
+    02 // MIGRATE
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-2xl text-center">
     <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
       {h.migrationEyebrow}
     </p>
@@ -24,9 +38,32 @@ const { isZh, h, compatChips } = data;
     </p>
   </div>
 
-  <div class="mt-10 grid items-center gap-6 lg:grid-cols-11">
+  <div class="relative z-10 mt-10 grid items-center gap-6 lg:grid-cols-11">
+    {/* 桌面端 SVG 动态光流导轨层 */}
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1100 180"
+      preserveAspectRatio="none"
+      class="pointer-events-none absolute inset-x-0 top-1/2 -z-10 hidden h-44 w-full -translate-y-1/2 lg:block"
+    >
+      <path d="M 320 90 C 415 90, 440 90, 505 90" class="lumi-conduit-track" />
+      <path
+        id="lumi-conduit-left"
+        d="M 320 90 C 415 90, 440 90, 505 90"
+        class="lumi-conduit-flow"
+        data-dir="ltr"
+      />
+      <path d="M 780 90 C 685 90, 660 90, 595 90" class="lumi-conduit-track" />
+      <path
+        id="lumi-conduit-right"
+        d="M 780 90 C 685 90, 660 90, 595 90"
+        class="lumi-conduit-flow"
+        data-dir="rtl"
+      />
+    </svg>
+
     {/* 左：原地关联 */}
-    <div class="lumi-mat-card p-6 sm:p-7 lg:col-span-4" data-lift>
+    <div class="lumi-mat-card p-6 sm:p-7 lg:col-span-4" data-lift data-spotlight>
       <span class="inline-block rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-bold text-[var(--accent-text)]">
         {h.migrationLinkTitle}
       </span>
@@ -34,29 +71,47 @@ const { isZh, h, compatChips } = data;
       <div class="mt-5 flex flex-wrap gap-2">
         {
           h.migrationLinkList.map((name) => (
-            <span class="lumi-mat-well !rounded-full px-3 py-1 text-xs font-semibold text-[var(--fg)]">
+            <button
+              type="button"
+              data-migrate-chip
+              data-migrate-side="left"
+              data-migrate-hint={isZh
+                ? `直接读取 ${name} 的原有目录，0 MB 额外拷贝`
+                : `Directly links your existing ${name} folder — 0 MB copied`}
+              class="lumi-mat-well lumi-migrate-chip cursor-pointer !rounded-full px-3 py-1 text-xs font-semibold text-[var(--fg)]"
+            >
               {name}
-            </span>
+            </button>
           ))
         }
       </div>
     </div>
 
-    {/* 中：Lumi 徽标 */}
+    {/* 中：Lumi 发光核心 */}
     <div class="flex flex-col items-center justify-center py-3 lg:col-span-3">
-      <div class="lumi-mat-panel flex h-22 w-22 items-center justify-center p-4">
-        <img src="/favicon.svg" alt="Lumi" width="56" height="56" class="h-14 w-14 rounded-2xl" />
+      <div class="relative">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -inset-4 rounded-full bg-[var(--glow)] opacity-55 blur-xl"
+        ></div>
+        <div class="lumi-mat-panel relative flex h-22 w-22 items-center justify-center p-4">
+          <img src="/favicon.svg" alt="Lumi" width="56" height="56" class="h-14 w-14 rounded-2xl" />
+        </div>
       </div>
-      <p class="mt-3.5 max-w-[220px] text-center text-xs font-semibold leading-relaxed text-[var(--fg)]">
+      <p class="mt-3.5 max-w-[230px] text-center text-xs font-semibold leading-relaxed text-[var(--fg)]">
         {isZh ? "直接关联 · 不复制文件" : "Direct link · Nothing copied"}
       </p>
-      <p class="mt-1 text-center text-[11px] text-[var(--fg-muted)]">
-        {isZh ? "可以和旧启动器一直同时使用" : "Keep using both launchers"}
+      <p
+        id="lumi-migrate-hint"
+        data-default-hint={defaultHint}
+        class="mt-1 min-h-[2.2em] max-w-[240px] text-center text-[11px] leading-snug text-[var(--accent-text)]"
+      >
+        {defaultHint}
       </p>
     </div>
 
     {/* 右：独立导入 */}
-    <div class="lumi-mat-card p-6 sm:p-7 lg:col-span-4" data-lift>
+    <div class="lumi-mat-card p-6 sm:p-7 lg:col-span-4" data-lift data-spotlight>
       <span class="inline-block rounded-[var(--r-badge)] bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-bold text-[var(--accent-text)]">
         {h.migrationImportTitle}
       </span>
@@ -64,17 +119,25 @@ const { isZh, h, compatChips } = data;
       <div class="mt-5 flex flex-wrap gap-2">
         {
           h.migrationImportList.map((name) => (
-            <span class="lumi-mat-well !rounded-full px-3 py-1 text-xs font-semibold text-[var(--fg)]">
+            <button
+              type="button"
+              data-migrate-chip
+              data-migrate-side="right"
+              data-migrate-hint={isZh
+                ? `一键导入 ${name} 的模组与配置为独立实例，原启动器不受影响`
+                : `Cleanly imports ${name} modpacks into Lumi without touching the original app`}
+              class="lumi-mat-well lumi-migrate-chip cursor-pointer !rounded-full px-3 py-1 text-xs font-semibold text-[var(--fg)]"
+            >
               {name}
-            </span>
+            </button>
           ))
         }
       </div>
     </div>
   </div>
 
-  {/* 静态克制兼容标签带（替代原 3 行无限滚动跑马灯） */}
-  <div class="mt-8 flex flex-wrap items-center justify-center gap-2">
+  {/* 静态克制兼容标签带 */}
+  <div class="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-2">
     <span class="mr-1 text-xs font-semibold text-[var(--fg-muted)]">
       {isZh ? "支持加载器与整合包：" : "Supported loaders & packs:"}
     </span>

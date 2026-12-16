@@ -1,0 +1,75 @@
+---
+import type { Locale } from "../../data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === "zh";
+
+const sections = [
+  { id: "stage", code: "00", tag: "STAGE", label: isZh ? "世界舞台" : "Stage" },
+  { id: "features", code: "01", tag: "CORE", label: isZh ? "核心体验" : "Experience" },
+  { id: "migration", code: "02", tag: "MIGRATE", label: isZh ? "无痛搬家" : "Migrate" },
+  { id: "craft", code: "03", tag: "CRAFT", label: isZh ? "安心透明" : "Security" },
+  { id: "faq", code: "04", tag: "FAQ", label: isZh ? "问答社区" : "FAQ" },
+];
+---
+
+<aside
+  id="lumi-section-rail"
+  aria-label={isZh ? "页面章节导航" : "Section navigation"}
+  class="lumi-section-rail pointer-events-none fixed right-3.5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-3 xl:flex"
+>
+  <div class="pointer-events-auto flex flex-col items-end text-right">
+    <div class="flex items-baseline gap-1 leading-none">
+      <span
+        id="lumi-rail-current"
+        class="lumi-tabular text-lg font-black tracking-tight text-[var(--accent-text)]"
+      >
+        00
+      </span>
+      <span class="lumi-tabular text-[10px] font-semibold text-[var(--fg-muted)]">/ 04</span>
+    </div>
+    <span
+      id="lumi-rail-tag"
+      class="mt-1 text-[9px] font-bold tracking-[0.2em] text-[var(--fg-muted)] uppercase"
+    >
+      STAGE
+    </span>
+  </div>
+
+  <div class="relative flex flex-col items-end py-2">
+    <div class="lumi-rail-track absolute right-[3px] top-0 bottom-0" aria-hidden="true">
+      <div id="lumi-rail-fill" class="lumi-rail-fill"></div>
+    </div>
+
+    <nav class="pointer-events-auto relative z-10 flex flex-col items-end gap-4">
+      {
+        sections.map((sec, idx) => (
+          <a
+            href={`#${sec.id}`}
+            data-rail-target={sec.id}
+            data-rail-code={sec.code}
+            data-rail-tag={sec.tag}
+            aria-current={idx === 0 ? "true" : undefined}
+            aria-label={`${sec.code} ${sec.label}`}
+            class="lumi-rail-node group py-0.5 text-[10px] font-semibold text-[var(--fg-muted)] no-underline"
+          >
+            <span
+              class="lumi-mat-float pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-[var(--fg)] opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+            >
+              {sec.code} · {sec.label}
+            </span>
+            <span class="lumi-rail-dot shrink-0" aria-hidden="true" />
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <span class="text-[8px] font-bold tracking-[0.22em] text-[var(--fg-muted)] opacity-70 uppercase">
+    SCROLL
+  </span>
+</aside>

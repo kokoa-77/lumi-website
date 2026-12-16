@@ -9,6 +9,169 @@
   --iris-y: 28px;
   --web-motion-overlay: 220ms;
   --web-shadow-dialog: var(--mat-panel-shadow);
+  --web-split: 50%;
+}
+
+/* 精密微光展馆：官网专属语义变量（独立于桌面端同步的 tokens.css） */
+[data-theme="light"] {
+  --web-grid-line: oklch(22% 0.012 var(--day-h) / 0.045);
+  --web-crosshair-line: oklch(22% 0.012 var(--day-h) / 0.14);
+  --web-watermark-fg: oklch(22% 0.015 var(--day-h) / 0.036);
+  --web-spotlight-glow: oklch(
+    var(--accent-l-light) max(var(--accent-c-light), 0.12) var(--accent-h) /
+    0.13
+  );
+  --web-spotlight-edge: oklch(
+    var(--accent-l-light) max(var(--accent-c-light), 0.12) var(--accent-h) /
+    0.24
+  );
+  --web-rail-track: oklch(22% 0.012 var(--day-h) / 0.12);
+}
+
+[data-theme="dark"] {
+  --web-grid-line: oklch(100% 0 0 / 0.038);
+  --web-crosshair-line: oklch(100% 0 0 / 0.14);
+  --web-watermark-fg: oklch(100% 0 0 / 0.042);
+  --web-spotlight-glow: oklch(
+    var(--accent-l-dark) max(var(--accent-c-dark), 0.13) var(--accent-h) /
+    0.14
+  );
+  --web-spotlight-edge: oklch(
+    var(--accent-l-dark) max(var(--accent-c-dark), 0.13) var(--accent-h) /
+    0.28
+  );
+  --web-rail-track: oklch(100% 0 0 / 0.14);
+  --web-hero-glow-dark-1: oklch(48% 0.135 var(--accent-h) / 0.24);
+  --web-hero-glow-dark-2: oklch(36% 0.095 var(--accent-h) / 0.14);
+}
+
+/* 48px 建筑制图微网格 + 径向柔化遮罩 */
+.lumi-blueprint-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--web-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--web-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(85% 75% at 50% 35%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 35%, #000 35%, transparent 92%);
+}
+
+/* 精密十字准星角标 */
+.lumi-crosshair {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+}
+
+.lumi-crosshair::before,
+.lumi-crosshair::after {
+  content: "";
+  position: absolute;
+  background: var(--web-crosshair-line);
+}
+
+.lumi-crosshair::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+
+.lumi-crosshair::after {
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+}
+
+/* 巨幅裁切水印字 */
+.lumi-watermark {
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-code);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  color: var(--web-watermark-fg);
+  white-space: nowrap;
+}
+
+/* 右侧悬浮章节坐标轨（仅宽屏显示） */
+.lumi-section-rail {
+  font-family: var(--font-code);
+}
+
+.lumi-rail-track {
+  position: relative;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--web-rail-track) 15%,
+    var(--web-rail-track) 85%,
+    transparent 100%
+  );
+}
+
+.lumi-rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: calc(var(--rail-progress, 0) * 100%);
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  transition: height var(--motion-enter) var(--motion-ease-out);
+}
+
+.lumi-rail-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.lumi-rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  transition:
+    transform var(--motion-toggle) var(--motion-ease-out),
+    background-color var(--motion-toggle) var(--motion-ease-out),
+    border-color var(--motion-toggle) var(--motion-ease-out),
+    box-shadow var(--motion-toggle) var(--motion-ease-out);
+}
+
+.lumi-rail-node[aria-current="true"] .lumi-rail-dot {
+  transform: scale(1.28);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
+}
+
+/* FAQ 手风琴丝滑展开（现代浏览器渐进增强） */
+@supports (interpolate-size: allow-keywords) {
+  details.lumi-faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  details.lumi-faq-item::details-content {
+    opacity: 0;
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      content-visibility 240ms allow-discrete,
+      opacity 220ms var(--motion-ease-out),
+      block-size 240ms var(--motion-ease-out);
+  }
+
+  details.lumi-faq-item[open]::details-content {
+    opacity: 1;
+    block-size: auto;
+  }
 }
 
 /* 顶部悬浮导航岛滚动收束态 */
@@ -104,4 +267,15 @@
   .lumi-popover-menu {
     transition: none;
   }
+  .lumi-rail-fill,
+  .lumi-rail-dot {
+    transition: none;
+  }
+  details.lumi-faq-item::details-content {
+    transition: none;
+  }
+}
+
+html[data-fx="lite"] .lumi-blueprint-grid {
+  opacity: 0.6;
 }

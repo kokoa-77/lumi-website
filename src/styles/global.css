@@ -107,6 +107,38 @@ html[data-fx="lite"] .lumi-mat-float {
     var(--mat-card-shadow-hover);
 }
 
+/* 高配卡片指针追光（利用 tokens.css 中已注册的 --mx / --my） */
+.lumi-mat-card[data-spotlight] {
+  overflow: hidden;
+}
+
+.lumi-mat-card[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-fx="lite"]) .lumi-mat-card[data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      var(--web-spotlight-glow),
+      transparent 68%
+    );
+    transition: opacity var(--motion-enter) var(--motion-ease-out);
+  }
+
+  html:not([data-fx="lite"]) .lumi-mat-card[data-spotlight]:hover::before,
+  html:not([data-fx="lite"]) .lumi-mat-card[data-spotlight]:focus-within::before {
+    opacity: 1;
+  }
+}
+
 /* 凹井：分段底槽、内嵌列表、SHA-256 与摘要栏 */
 .lumi-mat-well {
   color: var(--fg);
@@ -296,10 +328,18 @@ html[data-fx="lite"] .lumi-mat-float {
 .lumi-hero-canvas {
   position: relative;
   background:
-    radial-gradient(72% 46% at 50% 0%, var(--glow) 0%, transparent 74%),
+    radial-gradient(68% 42% at 50% 0%, var(--glow) 0%, transparent 72%),
     radial-gradient(50% 38% at 84% 12%, var(--ambient-bleed) 0%, transparent 74%),
     radial-gradient(46% 36% at 16% 18%, var(--ambient-bleed) 0%, transparent 74%), var(--bg);
   transition: background var(--motion-page) var(--motion-ease-in-out);
+}
+
+/* 黑曜石深色专属极光晕：低明度高纯度彩光 + 顶部暗角收边，消除灰雾感 */
+[data-theme="dark"] .lumi-hero-canvas {
+  background:
+    radial-gradient(70% 34% at 50% -2%, var(--web-hero-glow-dark-1) 0%, transparent 70%),
+    radial-gradient(48% 36% at 82% 14%, var(--web-hero-glow-dark-2) 0%, transparent 74%),
+    radial-gradient(44% 34% at 18% 18%, var(--web-hero-glow-dark-2) 0%, transparent 74%), var(--bg);
 }
 
 .lumi-hero-ambient {
@@ -311,6 +351,15 @@ html[data-fx="lite"] .lumi-mat-float {
     transparent 76%
   );
   transition: background var(--motion-page) var(--motion-ease-in-out);
+}
+
+[data-theme="dark"] .lumi-hero-ambient {
+  background: radial-gradient(
+    70% 58% at 50% 48%,
+    var(--web-hero-glow-dark-1) 0%,
+    var(--web-hero-glow-dark-2) 48%,
+    transparent 74%
+  );
 }
 
 /* 展示台分段页签的世界色相微光点 */
@@ -353,6 +402,134 @@ html[data-fx="lite"] .lumi-mat-float {
 
 .lumi-window-frame:hover {
   border-color: var(--mat-card-edge-hover);
+}
+
+/* 01 昼夜对比拖拽滑块 */
+.lumi-compare-stage {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  --split: 50%;
+}
+
+.lumi-compare-light {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  will-change: clip-path;
+}
+
+.lumi-compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  z-index: 15;
+  width: 36px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lumi-compare-stage.is-snapping .lumi-compare-light,
+.lumi-compare-stage.is-snapping .lumi-compare-handle {
+  transition:
+    clip-path 300ms var(--motion-ease-out),
+    left 300ms var(--motion-ease-out);
+}
+
+.lumi-compare-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--accent) 18%,
+    var(--accent) 82%,
+    transparent
+  );
+  box-shadow: 0 0 12px var(--glow);
+}
+
+.lumi-compare-knob {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  color: var(--fg);
+  background-color: var(--mat-panel-solid);
+  border: 1px solid var(--mat-card-edge-hover);
+  box-shadow:
+    inset 0 1px 0 var(--mat-card-sheen),
+    0 4px 14px oklch(0% 0 0 / 0.24),
+    0 0 0 3px var(--accent-soft);
+  transition: transform var(--motion-press) var(--motion-ease-out);
+}
+
+.lumi-compare-handle:hover .lumi-compare-knob,
+.lumi-compare-handle:focus-visible .lumi-compare-knob {
+  transform: scale(1.08);
+}
+
+/* 迁移区 SVG 动态光流 */
+.lumi-conduit-track {
+  stroke: var(--line);
+  stroke-width: 1.25;
+  fill: none;
+}
+
+.lumi-conduit-flow {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 10 26;
+  fill: none;
+  opacity: 0.55;
+  animation: lumi-flow-dash 2.2s linear infinite;
+  transition:
+    opacity var(--motion-toggle) var(--motion-ease-out),
+    stroke-width var(--motion-toggle) var(--motion-ease-out);
+}
+
+.lumi-conduit-flow[data-dir="rtl"] {
+  animation-direction: reverse;
+}
+
+.lumi-conduit-flow.is-hot {
+  opacity: 1;
+  stroke-width: 2.6;
+  animation-duration: 1.05s;
+}
+
+@keyframes lumi-flow-dash {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+.lumi-migrate-chip {
+  transition:
+    border-color var(--motion-toggle) var(--motion-ease-out),
+    background-color var(--motion-toggle) var(--motion-ease-out),
+    color var(--motion-toggle) var(--motion-ease-out),
+    transform var(--motion-press) var(--motion-ease-out);
+}
+
+.lumi-migrate-chip:hover,
+.lumi-migrate-chip:focus-visible {
+  border-color: var(--line-accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  transform: translateY(-1px);
 }
 
 .lumi-subpage-hero {
@@ -431,4 +608,19 @@ details.lumi-faq-item[open] .lumi-faq-arrow {
   .lumi-faq-arrow {
     transition: none;
   }
+  .lumi-conduit-flow {
+    animation: none;
+    stroke-dasharray: none;
+    opacity: 0.45;
+  }
+  .lumi-compare-stage.is-snapping .lumi-compare-light,
+  .lumi-compare-stage.is-snapping .lumi-compare-handle {
+    transition: none;
+  }
+}
+
+html[data-fx="lite"] .lumi-conduit-flow {
+  animation: none;
+  stroke-dasharray: none;
+  opacity: 0.45;
 }

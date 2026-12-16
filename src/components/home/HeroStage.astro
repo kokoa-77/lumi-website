@@ -25,7 +25,24 @@ const {
 const heroLines = h.heroHeadline.split("\n");
 ---
 
-<section class="lumi-hero-canvas overflow-x-clip pb-16 pt-32 sm:pb-24 md:pt-32">
+<section
+  id="stage"
+  class="lumi-hero-canvas relative overflow-x-clip pb-16 pt-32 sm:pb-24 md:pt-32"
+>
+  {/* 建筑制图微网格 + 轻量 Canvas 微光尘埃场 + 裁切水印 */}
+  <div class="lumi-blueprint-grid absolute inset-0 z-0" aria-hidden="true"></div>
+  <canvas
+    id="lumi-hero-motes"
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 h-full w-full"
+  ></canvas>
+  <div
+    aria-hidden="true"
+    class="lumi-watermark pointer-events-none absolute -top-6 left-1/2 z-0 -translate-x-1/2 text-[clamp(4.5rem,14vw,11rem)] opacity-75"
+  >
+    LUMI // 00
+  </div>
+
   <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
     {/* 顶部双微章 */}
     <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
@@ -157,13 +174,16 @@ const heroLines = h.heroHeadline.split("\n");
       </div>
     </div>
 
-    {/* 实机展示台：切换世界标签 → 整页主色平滑自适应（无浮夸 3D 倾角） */}
+    {/* 双模实机展示台：默认高清 0ms 瞬开 + 顶部色相 HUD + 一键原地激活真实 /demo-app/ */}
     <div class="relative mx-auto mt-10 max-w-5xl sm:mt-13">
       <div
         class="lumi-hero-ambient absolute -inset-x-10 -inset-y-8 -z-10"
         aria-hidden="true"
       >
       </div>
+
+      <span class="lumi-crosshair pointer-events-none absolute -top-3 -left-3 hidden md:block" aria-hidden="true"></span>
+      <span class="lumi-crosshair pointer-events-none absolute -top-3 -right-3 hidden md:block" aria-hidden="true"></span>
 
       {/* 场景切换分段栏 */}
       <div class="mb-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
@@ -183,6 +203,8 @@ const heroLines = h.heroHeadline.split("\n");
                 data-light-c={sc.lightC}
                 data-dark-l={sc.darkL}
                 data-dark-c={sc.darkC}
+                data-label-light={sc.label}
+                data-label-dark={sc.labelDark || sc.label}
                 data-caption={sc.caption}
                 data-caption-dark={sc.captionDark || sc.caption}
                 aria-selected={idx === 0 ? "true" : "false"}
@@ -211,86 +233,84 @@ const heroLines = h.heroHeadline.split("\n");
       </div>
 
       {/* 实机 3:2 窗口舞台 */}
-      <div>
-        <a
-          href={demoHref}
-          aria-label={isZh ? "点击封面进入 Lumi 浏览器在线试玩" : "Click preview to open Lumi interactive demo"}
-          class="lumi-window-frame group relative block aspect-[3/2] w-full no-underline"
-        >
-          {
-            showcaseMedia.map((item, idx) => (
-              <div
-                data-showcase-panel={item.id}
-                class:list={[
-                  "absolute inset-0 transition-opacity duration-300",
-                  idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
-                ]}
-              >
-                <Picture
-                  src={item.lightImg}
-                  alt={item.alt}
-                  widths={[640, 960, 1200]}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  formats={["avif", "webp"]}
-                  fallbackFormat="webp"
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchpriority={idx === 0 ? "high" : undefined}
-                  class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
-                />
-                <Picture
-                  src={item.darkImg}
-                  alt={item.alt}
-                  widths={[640, 960, 1200]}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  formats={["avif", "webp"]}
-                  fallbackFormat="webp"
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchpriority={idx === 0 ? "high" : undefined}
-                  class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
-                />
-              </div>
-            ))
-          }
-
-          <div class="pointer-events-none absolute inset-x-0 bottom-4 z-20 hidden justify-center md:flex">
-            <span
-              class="lumi-mat-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--fg)] opacity-0 translate-y-1.5 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+      <a
+        href={demoHref}
+        aria-label={isZh ? "点击封面进入 Lumi 浏览器在线试玩" : "Click preview to open Lumi interactive demo"}
+        class="lumi-window-frame group relative block aspect-[3/2] w-full no-underline"
+      >
+        {
+          showcaseMedia.map((item, idx) => (
+            <div
+              data-showcase-panel={item.id}
+              class:list={[
+                "absolute inset-0 transition-opacity duration-300",
+                idx === 0 ? "opacity-100" : "pointer-events-none opacity-0",
+              ]}
             >
-              <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-              <span>
-                {isZh ? "点击画面，立即在浏览器里在线试玩" : "Click preview to launch interactive demo"}
-              </span>
-              <span aria-hidden="true">↗</span>
-            </span>
-          </div>
-        </a>
+              <Picture
+                src={item.lightImg}
+                alt={item.alt}
+                widths={[640, 960, 1200]}
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchpriority={idx === 0 ? "high" : undefined}
+                class="block h-full w-full object-cover [html[data-theme='dark']_&]:hidden"
+              />
+              <Picture
+                src={item.darkImg}
+                alt={item.alt}
+                widths={[640, 960, 1200]}
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchpriority={idx === 0 ? "high" : undefined}
+                class="hidden h-full w-full object-cover [html[data-theme='dark']_&]:block"
+              />
+            </div>
+          ))
+        }
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--fg-muted)]">
-          <span class="inline-flex items-center gap-2">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-            <span>
-              {
-                isZh
-                  ? "切换上方标签可体验随世界变换的界面主色；点击实机画面可直接在线试玩"
-                  : "Switch tabs above to preview adaptive world colors, or click the window for the live demo"
-              }
-            </span>
-          </span>
-          <a
-            href={demoHref}
-            class="lumi-btn-line hidden items-center gap-2 px-4 py-1.5 text-xs font-semibold no-underline md:inline-flex"
+        <div class="pointer-events-none absolute inset-x-0 bottom-4 z-20 hidden justify-center md:flex">
+          <span
+            class="lumi-mat-panel inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--fg)] opacity-0 translate-y-1.5 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
           >
             <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-            <span>{isZh ? "进入浏览器实时试玩 →" : "Launch Live Demo →"}</span>
-          </a>
+            <span>
+              {isZh ? "点击画面，立即在浏览器里在线试玩" : "Click preview to launch interactive demo"}
+            </span>
+            <span aria-hidden="true">↗</span>
+          </span>
         </div>
+      </a>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-[var(--fg-muted)]">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>
+            {
+              isZh
+                ? "切换上方标签可体验随世界变换的界面主色；点击实机画面可直接在线试玩"
+                : "Switch tabs above to preview adaptive world colors, or click the window for the live demo"
+            }
+          </span>
+        </span>
+        <a
+          href={demoHref}
+          class="lumi-btn-line hidden items-center gap-2 px-4 py-1.5 text-xs font-semibold no-underline md:inline-flex"
+        >
+          <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+          <span>{isZh ? "进入浏览器实时试玩 →" : "Launch Live Demo →"}</span>
+        </a>
       </div>
 
       {/* 首屏 4 项亮点卡 */}
       <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {
           heroStats.map((st) => (
-            <div class="lumi-mat-card px-4 py-3.5 text-left" data-lift>
+            <div class="lumi-mat-card px-4 py-3.5 text-left" data-lift data-spotlight>
               <dt class="lumi-tabular text-base font-black tracking-tight text-[var(--fg)] sm:text-lg">
                 {st.value}
               </dt>

@@ -6,6 +6,7 @@ import CraftPillars from "./home/CraftPillars.astro";
 import FaqCommunity from "./home/FaqCommunity.astro";
 import HeroStage from "./home/HeroStage.astro";
 import MigrationFlow from "./home/MigrationFlow.astro";
+import SectionRail from "./home/SectionRail.astro";
 
 interface Props {
   locale: Locale;
@@ -15,6 +16,7 @@ const { locale } = Astro.props;
 const data = getHomeData(locale);
 ---
 
+<SectionRail locale={locale} />
 <HeroStage locale={locale} data={data} />
 <BentoShowcase locale={locale} data={data} />
 <MigrationFlow locale={locale} data={data} />

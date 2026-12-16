@@ -25,8 +25,18 @@ const {
 } = data;
 ---
 
-<section id="features" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
-  <div class="mx-auto max-w-2xl text-center">
+<section
+  id="features"
+  class="relative mx-auto max-w-6xl scroll-mt-24 overflow-x-clip px-4 py-14 sm:px-6 sm:py-20"
+>
+  <div
+    aria-hidden="true"
+    class="lumi-watermark pointer-events-none absolute top-4 right-2 z-0 text-[clamp(3.8rem,11vw,8.5rem)]"
+  >
+    01 // CORE
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-2xl text-center">
     <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
       {isZh ? "核心体验" : "CORE EXPERIENCE"}
     </p>
@@ -38,8 +48,8 @@ const {
     </p>
   </div>
 
-  {/* 01 · 打开直达你的世界（白瓷 / 黑曜石 + 随世界变色） */}
-  <div class="lumi-reveal lumi-mat-panel mt-12 overflow-hidden p-6 sm:p-8 lg:p-10">
+  {/* 01 · 打开直达你的世界（可拖拽白瓷 / 黑曜石昼夜对比舞台） */}
+  <div class="lumi-reveal lumi-mat-panel relative z-10 mt-12 overflow-hidden p-6 sm:p-8 lg:p-10">
     <div class="grid items-center gap-8 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
@@ -63,51 +73,52 @@ const {
         </ul>
 
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <div class="lumi-seg-well" role="group" aria-label={isZh ? "切换预览明暗" : "Toggle preview theme"}>
+          <div
+            class="lumi-seg-well"
+            role="group"
+            aria-label={isZh ? "切换昼夜对比视角" : "Toggle porcelain and obsidian preview"}
+          >
             <button
               type="button"
-              data-spot-toggle="light"
-              aria-pressed="true"
-              class="lumi-seg-item cursor-pointer px-3.5 py-1.5 text-xs font-semibold"
+              data-spot-split="100"
+              aria-pressed="false"
+              class="lumi-seg-item cursor-pointer px-3 py-1.5 text-xs font-semibold"
             >
-              {isZh ? "白瓷浅色" : "Porcelain Light"}
+              {isZh ? "白瓷浅色" : "Porcelain"}
             </button>
             <button
               type="button"
-              data-spot-toggle="dark"
-              aria-pressed="false"
-              class="lumi-seg-item cursor-pointer px-3.5 py-1.5 text-xs font-semibold"
+              data-spot-split="50"
+              aria-pressed="true"
+              class="lumi-seg-item cursor-pointer px-3 py-1.5 text-xs font-semibold"
             >
-              {isZh ? "黑曜深色" : "Obsidian Dark"}
+              {isZh ? "拖动对比" : "Split"}
+            </button>
+            <button
+              type="button"
+              data-spot-split="0"
+              aria-pressed="false"
+              class="lumi-seg-item cursor-pointer px-3 py-1.5 text-xs font-semibold"
+            >
+              {isZh ? "黑曜深色" : "Obsidian"}
             </button>
           </div>
           <span class="text-xs text-[var(--fg-muted)]">
-            {isZh ? "换世界，整套光色跟着变" : "Accent shifts with every world"}
+            {isZh ? "左右拖动右侧分割线" : "Drag divider to compare"}
           </span>
         </div>
       </div>
 
       <div class="lg:col-span-7">
-        <div class="lumi-stage-frame relative aspect-[3/2] w-full">
-          <div data-spot-theme="light" class="absolute inset-0 transition-opacity duration-300 opacity-100">
-            <Picture
-              src={shotSpotlightLight}
-              alt={h.features[0].title}
-              widths={[640, 1024]}
-              sizes="(max-width: 1024px) 100vw, 600px"
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              loading="lazy"
-              class="block h-full w-full object-cover"
-            />
-          </div>
-          <div
-            data-spot-theme="dark"
-            class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
-          >
+        <div
+          id="lumi-compare-stage"
+          class="lumi-stage-frame lumi-compare-stage is-snapping relative aspect-[3/2] w-full"
+        >
+          {/* 底层：黑曜石深色 */}
+          <div class="absolute inset-0">
             <Picture
               src={shotSpotlightDark}
-              alt={`${h.features[0].title} (Dark)`}
+              alt={`${h.features[0].title} (${isZh ? "黑曜石深色" : "Obsidian Dark"})`}
               widths={[640, 1024]}
               sizes="(max-width: 1024px) 100vw, 600px"
               formats={["avif", "webp"]}
@@ -115,17 +126,66 @@ const {
               loading="lazy"
               class="block h-full w-full object-cover"
             />
+            <span
+              class="pointer-events-none absolute right-3 bottom-3 rounded-full border border-white/15 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-white/90 backdrop-blur-xs"
+            >
+              {isZh ? "OBSIDIAN · 黑曜" : "OBSIDIAN"}
+            </span>
+          </div>
+
+          {/* 上层：白瓷浅色（由 --split 裁剪） */}
+          <div class="lumi-compare-light absolute inset-0">
+            <Picture
+              src={shotSpotlightLight}
+              alt={`${h.features[0].title} (${isZh ? "白瓷浅色" : "Porcelain Light"})`}
+              widths={[640, 1024]}
+              sizes="(max-width: 1024px) 100vw, 600px"
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              loading="lazy"
+              class="block h-full w-full object-cover"
+            />
+            <span
+              class="pointer-events-none absolute bottom-3 left-3 rounded-full border border-black/10 bg-white/80 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-slate-900 backdrop-blur-xs"
+            >
+              {isZh ? "PORCELAIN · 白瓷" : "PORCELAIN"}
+            </span>
+          </div>
+
+          {/* 拖拽分割手柄 */}
+          <div
+            id="lumi-compare-handle"
+            role="slider"
+            tabindex="0"
+            aria-label={isZh ? "白瓷浅色与黑曜石深色对比滑块" : "Porcelain vs Obsidian comparison slider"}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+            class="lumi-compare-handle"
+          >
+            <span class="lumi-compare-knob" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m8 7-4 5 4 5M16 7l4 5-4 5"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  {/* 02 · 一站式内容发现（含一键机翻）与安全回滚兜底 */}
-  <div class="mt-6 grid gap-6 lg:grid-cols-12">
+  {/* 02 · 03 对称双卡 */}
+  <div class="relative z-10 mt-6 grid gap-6 lg:grid-cols-12">
     <article
       class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
       data-lift
+      data-spotlight
     >
       <div>
         <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
@@ -170,6 +230,7 @@ const {
     <article
       class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
       data-lift
+      data-spotlight
       style="--reveal-delay: 60ms"
     >
       <div>
@@ -213,11 +274,12 @@ const {
     </article>
   </div>
 
-  {/* 04 · 好友联机串门与微光实验室 */}
-  <div class="mt-6 grid gap-6 lg:grid-cols-12">
+  {/* 04 · 05 对称双卡 */}
+  <div class="relative z-10 mt-6 grid gap-6 lg:grid-cols-12">
     <article
       class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
       data-lift
+      data-spotlight
     >
       <div>
         <p class="text-xs font-bold tracking-[0.14em] text-[var(--accent-text)] uppercase">
@@ -262,6 +324,7 @@ const {
     <article
       class="lumi-reveal lumi-mat-card flex flex-col justify-between p-6 sm:p-7 lg:col-span-6"
       data-lift
+      data-spotlight
       style="--reveal-delay: 60ms"
     >
       <div>

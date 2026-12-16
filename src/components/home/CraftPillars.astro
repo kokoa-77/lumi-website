@@ -11,8 +11,18 @@ const { data } = Astro.props;
 const { isZh, h, privacyHref } = data;
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-  <div class="lumi-reveal lumi-mat-panel p-6 sm:p-8 lg:p-10">
+<section
+  id="craft"
+  class="relative mx-auto max-w-6xl scroll-mt-24 overflow-x-clip px-4 py-14 sm:px-6 sm:py-20"
+>
+  <div
+    aria-hidden="true"
+    class="lumi-watermark pointer-events-none absolute top-4 right-2 z-0 text-[clamp(3.6rem,10.5vw,8rem)]"
+  >
+    03 // CRAFT
+  </div>
+
+  <div class="lumi-reveal lumi-mat-panel relative z-10 overflow-hidden p-6 sm:p-8 lg:p-10">
     <div class="grid items-start gap-8 lg:grid-cols-12">
       <div class="lg:col-span-5">
         <p class="text-xs font-bold tracking-[0.16em] text-[var(--accent-text)] uppercase">
@@ -40,7 +50,7 @@ const { isZh, h, privacyHref } = data;
       <div class="grid gap-3.5 sm:grid-cols-2 lg:col-span-7">
         {
           h.securityItems.map((item) => (
-            <div class="lumi-mat-card p-5" data-lift>
+            <div class="lumi-mat-card p-5" data-lift data-spotlight>
               <h3 class="text-sm font-bold text-[var(--fg)]">{item.title}</h3>
               <p class="mt-2 text-xs leading-relaxed text-[var(--fg-muted)]">{item.desc}</p>
             </div>
