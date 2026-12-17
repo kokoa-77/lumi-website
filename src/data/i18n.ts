@@ -136,6 +136,8 @@ export interface Dict {
     viewOnGithub: string;
     downloadThis: string;
     assetsHeading: string;
+    assetsExpand: string;
+    assetsCollapse: string;
     emptyNotice: string;
   };
   privacy: {
@@ -521,6 +523,8 @@ const EN: Dict = {
     viewOnGithub: "View on GitHub",
     downloadThis: "Download",
     assetsHeading: "Release Files",
+    assetsExpand: "Expand",
+    assetsCollapse: "Collapse",
     emptyNotice: "No release notes provided for this build.",
   },
   privacy: {
@@ -898,6 +902,8 @@ const ZH: Dict = {
     viewOnGithub: "在 GitHub 查看",
     downloadThis: "前往下载",
     assetsHeading: "该版本安装包",
+    assetsExpand: "展开",
+    assetsCollapse: "收起",
     emptyNotice: "该版本暂无附加更新说明。",
   },
   privacy: {

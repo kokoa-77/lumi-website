@@ -152,13 +152,15 @@
   box-shadow: 0 0 10px var(--glow);
 }
 
-/* FAQ 手风琴丝滑展开（现代浏览器渐进增强） */
+/* FAQ 与安装包清单手风琴丝滑展开（现代浏览器渐进增强） */
 @supports (interpolate-size: allow-keywords) {
-  details.lumi-faq-item {
+  details.lumi-faq-item,
+  details.lumi-assets-details {
     interpolate-size: allow-keywords;
   }
 
-  details.lumi-faq-item::details-content {
+  details.lumi-faq-item::details-content,
+  details.lumi-assets-details::details-content {
     opacity: 0;
     block-size: 0;
     overflow-y: clip;
@@ -168,7 +170,8 @@
       block-size 240ms var(--motion-ease-out);
   }
 
-  details.lumi-faq-item[open]::details-content {
+  details.lumi-faq-item[open]::details-content,
+  details.lumi-assets-details[open]::details-content {
     opacity: 1;
     block-size: auto;
   }
@@ -271,7 +274,8 @@
   .lumi-rail-dot {
     transition: none;
   }
-  details.lumi-faq-item::details-content {
+  details.lumi-faq-item::details-content,
+  details.lumi-assets-details::details-content {
     transition: none;
   }
 }

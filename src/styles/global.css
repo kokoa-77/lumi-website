@@ -589,6 +589,27 @@ details.lumi-faq-item[open] .lumi-faq-arrow {
   transform: rotate(90deg);
 }
 
+.lumi-assets-chevron {
+  transition: transform 180ms var(--motion-ease-out);
+}
+
+details.lumi-assets-details[open] .lumi-assets-chevron {
+  transform: rotate(180deg);
+}
+
+details.lumi-assets-details[open] .lumi-assets-label-expand {
+  display: none;
+}
+
+details.lumi-assets-details:not([open]) .lumi-assets-label-collapse {
+  display: none;
+}
+
+details.lumi-assets-details > summary:hover .lumi-assets-toggle {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
 .lumi-no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -605,7 +626,8 @@ details.lumi-faq-item[open] .lumi-faq-arrow {
     opacity: 1;
     transition: none;
   }
-  .lumi-faq-arrow {
+  .lumi-faq-arrow,
+  .lumi-assets-chevron {
     transition: none;
   }
   .lumi-conduit-flow {
